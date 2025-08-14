@@ -1,5 +1,12 @@
 module.exports = {
-  arrowParens: 'avoid',
+  printWidth: 140,
+  tabWidth: 2,
+  useTabs: false,
+  semi: true,
   singleQuote: true,
-  trailingComma: 'all',
+  trailingComma: 'es5',
+  bracketSpacing: true,
+  arrowParens: 'avoid',
+  jsxBracketSameLine: true,
+  proseWrap: 'always',
 };

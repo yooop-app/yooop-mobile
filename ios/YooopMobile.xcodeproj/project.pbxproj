@@ -7,11 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		041516D65BAB429796AFF7D9 /* PlusJakartaSans-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2E94F533BB047E3B45BDF1E /* PlusJakartaSans-ExtraLight.ttf */; };
+		049E6858F3CE45C9865BA07C /* PlusJakartaSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8EF1E9B117954B8285625ED8 /* PlusJakartaSans-BoldItalic.ttf */; };
+		051B93CE16E748EF9D364FB6 /* PlusJakartaSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FEE40DC392C548F3A23DEBF6 /* PlusJakartaSans-Bold.ttf */; };
+		0AABC7B75CE540BAB3127588 /* PlusJakartaSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E5E25302F56B4257A4A90979 /* PlusJakartaSans-Italic.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-YooopMobile.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-YooopMobile.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		2AEAC8202B4744218042D90D /* PlusJakartaSans-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9D3E1D79F7A244FABE5A57F0 /* PlusJakartaSans-ExtraBoldItalic.ttf */; };
+		38FEFF572DFE48B09B545F7E /* PlusJakartaSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 77A176B92DF543DD9E852915 /* PlusJakartaSans-MediumItalic.ttf */; };
 		485443AEA3D38828616784A2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		61A4B6ABD95C430A8D67F0DC /* PlusJakartaSans-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A8E7A2A4151A442881F9A6B1 /* PlusJakartaSans-ExtraLightItalic.ttf */; };
+		69117DAB160947E58F2A1827 /* PlusJakartaSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 38C5CDE1941849A98A27BE66 /* PlusJakartaSans-Light.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		897DD71E9E094396928BD24A /* PlusJakartaSans-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B9BF349451B041D68E0F16C6 /* PlusJakartaSans-SemiBoldItalic.ttf */; };
+		9121BA53C9B64A4393743781 /* PlusJakartaSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 26BC87D2BD144A559D340F9A /* PlusJakartaSans-ExtraBold.ttf */; };
+		C642275BC47F4910B6FB2EAB /* PlusJakartaSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 39A02C2046B443A3B1D40E70 /* PlusJakartaSans-Medium.ttf */; };
+		CDA434C7A34B4156A577613C /* PlusJakartaSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 440739E58BEB4E97A722C67A /* PlusJakartaSans-SemiBold.ttf */; };
+		E2A4C549BEFB49FAB697F705 /* PlusJakartaSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 457EC0B4AE7E48A6BA024962 /* PlusJakartaSans-Regular.ttf */; };
+		FB19E294D5744FFA9D762B6C /* PlusJakartaSans-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 39335F4F75D043FBAA27B834 /* PlusJakartaSans-LightItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,12 +33,26 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = YooopMobile/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = YooopMobile/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = YooopMobile/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		26BC87D2BD144A559D340F9A /* PlusJakartaSans-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-ExtraBold.ttf"; path = "../assets/fonts/PlusJakartaSans-ExtraBold.ttf"; sourceTree = "<group>"; };
+		38C5CDE1941849A98A27BE66 /* PlusJakartaSans-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-Light.ttf"; path = "../assets/fonts/PlusJakartaSans-Light.ttf"; sourceTree = "<group>"; };
+		39335F4F75D043FBAA27B834 /* PlusJakartaSans-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-LightItalic.ttf"; path = "../assets/fonts/PlusJakartaSans-LightItalic.ttf"; sourceTree = "<group>"; };
+		39A02C2046B443A3B1D40E70 /* PlusJakartaSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-Medium.ttf"; path = "../assets/fonts/PlusJakartaSans-Medium.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-YooopMobile.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YooopMobile.debug.xcconfig"; path = "Target Support Files/Pods-YooopMobile/Pods-YooopMobile.debug.xcconfig"; sourceTree = "<group>"; };
+		440739E58BEB4E97A722C67A /* PlusJakartaSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-SemiBold.ttf"; path = "../assets/fonts/PlusJakartaSans-SemiBold.ttf"; sourceTree = "<group>"; };
+		457EC0B4AE7E48A6BA024962 /* PlusJakartaSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-Regular.ttf"; path = "../assets/fonts/PlusJakartaSans-Regular.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-YooopMobile.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YooopMobile.release.xcconfig"; path = "Target Support Files/Pods-YooopMobile/Pods-YooopMobile.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-YooopMobile.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-YooopMobile.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = YooopMobile/AppDelegate.swift; sourceTree = "<group>"; };
+		77A176B92DF543DD9E852915 /* PlusJakartaSans-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-MediumItalic.ttf"; path = "../assets/fonts/PlusJakartaSans-MediumItalic.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = YooopMobile/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8EF1E9B117954B8285625ED8 /* PlusJakartaSans-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-BoldItalic.ttf"; path = "../assets/fonts/PlusJakartaSans-BoldItalic.ttf"; sourceTree = "<group>"; };
+		9D3E1D79F7A244FABE5A57F0 /* PlusJakartaSans-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-ExtraBoldItalic.ttf"; path = "../assets/fonts/PlusJakartaSans-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		A8E7A2A4151A442881F9A6B1 /* PlusJakartaSans-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-ExtraLightItalic.ttf"; path = "../assets/fonts/PlusJakartaSans-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
+		B9BF349451B041D68E0F16C6 /* PlusJakartaSans-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-SemiBoldItalic.ttf"; path = "../assets/fonts/PlusJakartaSans-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		E5E25302F56B4257A4A90979 /* PlusJakartaSans-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-Italic.ttf"; path = "../assets/fonts/PlusJakartaSans-Italic.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F2E94F533BB047E3B45BDF1E /* PlusJakartaSans-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-ExtraLight.ttf"; path = "../assets/fonts/PlusJakartaSans-ExtraLight.ttf"; sourceTree = "<group>"; };
+		FEE40DC392C548F3A23DEBF6 /* PlusJakartaSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PlusJakartaSans-Bold.ttf"; path = "../assets/fonts/PlusJakartaSans-Bold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +79,28 @@
 			name = YooopMobile;
 			sourceTree = "<group>";
 		};
+		163E66FFDAB94CD183C3AD51 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FEE40DC392C548F3A23DEBF6 /* PlusJakartaSans-Bold.ttf */,
+				8EF1E9B117954B8285625ED8 /* PlusJakartaSans-BoldItalic.ttf */,
+				26BC87D2BD144A559D340F9A /* PlusJakartaSans-ExtraBold.ttf */,
+				9D3E1D79F7A244FABE5A57F0 /* PlusJakartaSans-ExtraBoldItalic.ttf */,
+				F2E94F533BB047E3B45BDF1E /* PlusJakartaSans-ExtraLight.ttf */,
+				A8E7A2A4151A442881F9A6B1 /* PlusJakartaSans-ExtraLightItalic.ttf */,
+				E5E25302F56B4257A4A90979 /* PlusJakartaSans-Italic.ttf */,
+				38C5CDE1941849A98A27BE66 /* PlusJakartaSans-Light.ttf */,
+				39335F4F75D043FBAA27B834 /* PlusJakartaSans-LightItalic.ttf */,
+				39A02C2046B443A3B1D40E70 /* PlusJakartaSans-Medium.ttf */,
+				77A176B92DF543DD9E852915 /* PlusJakartaSans-MediumItalic.ttf */,
+				457EC0B4AE7E48A6BA024962 /* PlusJakartaSans-Regular.ttf */,
+				440739E58BEB4E97A722C67A /* PlusJakartaSans-SemiBold.ttf */,
+				B9BF349451B041D68E0F16C6 /* PlusJakartaSans-SemiBoldItalic.ttf */,
+			);
+			name = Resources;
+			path = "";
+			sourceTree = "<group>";
+		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -75,6 +125,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				163E66FFDAB94CD183C3AD51 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -161,6 +212,20 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				485443AEA3D38828616784A2 /* PrivacyInfo.xcprivacy in Resources */,
+				051B93CE16E748EF9D364FB6 /* PlusJakartaSans-Bold.ttf in Resources */,
+				049E6858F3CE45C9865BA07C /* PlusJakartaSans-BoldItalic.ttf in Resources */,
+				9121BA53C9B64A4393743781 /* PlusJakartaSans-ExtraBold.ttf in Resources */,
+				2AEAC8202B4744218042D90D /* PlusJakartaSans-ExtraBoldItalic.ttf in Resources */,
+				041516D65BAB429796AFF7D9 /* PlusJakartaSans-ExtraLight.ttf in Resources */,
+				61A4B6ABD95C430A8D67F0DC /* PlusJakartaSans-ExtraLightItalic.ttf in Resources */,
+				0AABC7B75CE540BAB3127588 /* PlusJakartaSans-Italic.ttf in Resources */,
+				69117DAB160947E58F2A1827 /* PlusJakartaSans-Light.ttf in Resources */,
+				FB19E294D5744FFA9D762B6C /* PlusJakartaSans-LightItalic.ttf in Resources */,
+				C642275BC47F4910B6FB2EAB /* PlusJakartaSans-Medium.ttf in Resources */,
+				38FEFF572DFE48B09B545F7E /* PlusJakartaSans-MediumItalic.ttf in Resources */,
+				E2A4C549BEFB49FAB697F705 /* PlusJakartaSans-Regular.ttf in Resources */,
+				CDA434C7A34B4156A577613C /* PlusJakartaSans-SemiBold.ttf in Resources */,
+				897DD71E9E094396928BD24A /* PlusJakartaSans-SemiBoldItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
