@@ -1,0 +1,102 @@
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { COLORS } from '../../styles/Theme';
+import { Community, Feed, Profile } from '../../screens';
+import BottomNavigationItem from './BottomNavigationItem';
+import { Platform } from 'react-native';
+
+const BottomStack = createBottomTabNavigator();
+const CommunityStack = createNativeStackNavigator();
+const FeedStack = createNativeStackNavigator();
+const ProfileStack = createNativeStackNavigator();
+
+const StacksHeaderOptions = {
+  headerShown: false,
+  contentStyle: { backgroundColor: COLORS.white },
+};
+
+const CommunityStackScreens = () => (
+  <CommunityStack.Navigator screenOptions={StacksHeaderOptions}>
+    <CommunityStack.Screen name="Community" component={Community} />
+  </CommunityStack.Navigator>
+);
+
+const FeedStackScreens = () => (
+  <FeedStack.Navigator screenOptions={StacksHeaderOptions}>
+    <FeedStack.Screen name="Feed" component={Feed} />
+  </FeedStack.Navigator>
+);
+
+const ProfileStackScreens = () => (
+  <ProfileStack.Navigator screenOptions={StacksHeaderOptions}>
+    <ProfileStack.Screen name="Profile" component={Profile} />
+  </ProfileStack.Navigator>
+);
+
+const createTabBarIcon =
+  (name: string) =>
+  ({ focused }: { focused: boolean }) =>
+    <BottomNavigationItem name={name} isFocused={focused} />;
+
+const NavigatorScreenOptions = {
+  headerShown: false,
+  tabBarAllowFontScaling: false,
+  headerTitleAllowFontScaling: false,
+  tabBarInactiveTintColor: COLORS.black,
+  tabBarActiveTintColor: COLORS.black,
+  tabBarLabelStyle: {
+    fontFamily: 'Inter-Regular',
+    fontSize: 12,
+  },
+  tabBarStyle: {
+    backgroundColor: COLORS.white,
+    ...Platform.select({
+      android: {
+        paddingTop: 12,
+        height: 80,
+      },
+      ios: {
+        paddingTop: 12,
+        height: 100,
+      },
+    }),
+    shadowColor: COLORS.black,
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+    shadowOpacity: 0.37,
+    shadowRadius: 7.49,
+    elevation: 12,
+  },
+};
+
+const BottomNavigation = () => {
+  return (
+    <BottomStack.Navigator initialRouteName="Community" screenOptions={NavigatorScreenOptions}>
+      <BottomStack.Screen
+        name="Community"
+        component={CommunityStackScreens}
+        options={{
+          tabBarIcon: createTabBarIcon('Community'),
+        }}
+      />
+      <BottomStack.Screen
+        name="Feed"
+        component={FeedStackScreens}
+        options={{
+          tabBarIcon: createTabBarIcon('Feed'),
+        }}
+      />
+      <BottomStack.Screen
+        name="Profile"
+        component={ProfileStackScreens}
+        options={{
+          tabBarIcon: createTabBarIcon('Profile'),
+        }}
+      />
+    </BottomStack.Navigator>
+  );
+};
+
+export default BottomNavigation;

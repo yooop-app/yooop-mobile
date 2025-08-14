@@ -1,17 +1,81 @@
-import { StatusBar, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { SessionService } from './services';
+import { useAtom } from 'jotai';
+import { sessionStore } from './store';
+import { setLogoutCallback } from './services/API';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { COLORS } from './styles/Theme';
+import { DefaultTheme, NavigationContainer, Theme } from '@react-navigation/native';
+import { Landing, Login, Redirects, Register, SplashScreen } from './screens';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { BottomNavigation } from './components';
 
-function App() {
-  return (
-    <View style={styles.container}>
-      <StatusBar barStyle='dark-content' backgroundColor='#FFFFFF' />
-    </View>
-  );
-}
+const queryClient = new QueryClient();
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+const AuthStack = createNativeStackNavigator();
+const AppStack = createNativeStackNavigator();
+
+const stacksHeaderOptions = {
+  headerShown: false,
+  contentStyle: { backgroundColor: COLORS.white },
+};
+
+const AuthStackScreens = () => (
+  <AuthStack.Navigator initialRouteName="Landing" screenOptions={stacksHeaderOptions}>
+    <AuthStack.Screen name="Landing" component={Landing} />
+    <AuthStack.Screen name="Register" component={Register} />
+    <AuthStack.Screen name="Login" component={Login} />
+  </AuthStack.Navigator>
+);
+
+const AppStackScreens = () => (
+  <AppStack.Navigator initialRouteName="Redirects" screenOptions={stacksHeaderOptions}>
+    <AppStack.Screen name="Redirects" component={Redirects} />
+    <AppStack.Screen name="BottomNavigationScreens" component={BottomNavigation} />
+  </AppStack.Navigator>
+);
+
+const navigationThemeConfig: Theme = {
+  ...DefaultTheme,
+  dark: false,
+  colors: {
+    ...DefaultTheme.colors,
+    background: COLORS.white,
+    text: COLORS.black,
   },
-});
+};
+
+const App = () => {
+  const [session, setSession] = useAtom(sessionStore);
+  const [showSplash, setShowSplash] = useState<boolean>(true);
+
+  const initialLoad = async () => {
+    const userSession = await SessionService.getUserSession();
+    if (userSession !== null) setSession(userSession);
+  };
+
+  const logout = () => setSession(null);
+
+  useEffect(() => {
+    initialLoad();
+    // Force logout user if something is wrong with token
+    setLogoutCallback(logout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <SafeAreaProvider>
+        <KeyboardProvider>
+          <NavigationContainer theme={navigationThemeConfig}>
+            {showSplash ? <SplashScreen onFinish={() => setShowSplash(false)} /> : !session ? <AuthStackScreens /> : <AppStackScreens />}
+          </NavigationContainer>
+        </KeyboardProvider>
+      </SafeAreaProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
