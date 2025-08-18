@@ -1,6 +1,5 @@
-import { ActivityIndicator, ColorValue, StatusBar, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ColorValue, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS } from '../styles/Theme';
 import { CustomText } from '../components';
 import { ReactNode } from 'react';
 import { Layout } from '../styles';
@@ -15,7 +14,6 @@ interface ScreenLoadingProps {
 const ScreenLoading = ({ loaderSize, loaderColor, text, children }: ScreenLoadingProps) => {
   return (
     <SafeAreaView style={Layout.flex}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
       {children}
 
       <View style={styles.loader}>
