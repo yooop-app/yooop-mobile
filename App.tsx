@@ -11,6 +11,7 @@ import { Landing, Login, Redirects, Register, SplashScreen } from './screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomNavigation } from './components';
+import { StatusBar } from 'react-native';
 
 const queryClient = new QueryClient();
 
@@ -68,6 +69,7 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
+        <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
         <KeyboardProvider>
           <NavigationContainer theme={navigationThemeConfig}>
             {showSplash ? <SplashScreen onFinish={() => setShowSplash(false)} /> : !session ? <AuthStackScreens /> : <AppStackScreens />}
