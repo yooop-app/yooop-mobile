@@ -5,8 +5,12 @@ import background from '../../assets/images/background_inverted.png';
 import { Button, CustomText } from '../../components';
 import { COLORS, SPACES } from '../../styles/Theme';
 import landingImage from '../../assets/images/landing_image.png';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../../types/navigationTypes';
 
 const Landing = () => {
+  const navigation = useNavigation<NavigationProps<'Landing'>>();
+
   return (
     <SafeAreaView edges={['left', 'right']} style={Layout.flex}>
       <ImageBackground source={background} style={Layout.flex} resizeMode="cover">
@@ -21,8 +25,8 @@ const Landing = () => {
               {'The world’s largest global community for women to\n connect, collaborate and create new opportunities.'}
             </CustomText>
 
-            <Button title="Step up" onPress={() => ''} />
-            <Button type="outline" title="Step in" onPress={() => ''} />
+            <Button title="Step up" onPress={() => navigation.navigate('Register')} />
+            <Button type="outline" title="Step in" onPress={() => navigation.navigate('Login')} />
           </View>
         </ScrollView>
       </ImageBackground>
