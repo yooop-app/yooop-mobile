@@ -34,7 +34,7 @@ const AuthStackScreens = () => (
 const AppStackScreens = () => (
   <AppStack.Navigator initialRouteName="Redirects" screenOptions={stacksHeaderOptions}>
     <AppStack.Screen name="Redirects" component={Redirects} />
-    <AppStack.Screen name="BottomNavigationScreens" component={BottomNavigation} />
+    <AppStack.Screen name="BottomNavigation" component={BottomNavigation} />
   </AppStack.Navigator>
 );
 

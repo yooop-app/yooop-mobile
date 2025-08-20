@@ -41,7 +41,16 @@ sizes.forEach(size => {
 export const COLORS = {
   white: '#FFFFFF',
   black: '#000000',
-  darkGray: '#5D5D5D'
+  textBlack: '#141414',
+  darkGray: '#5D5D5D',
+  midGray: '#828282',
+  lightGray: '#F0F0F0',
+  gray: '#B2B2B2',
+  pink: '#CFA6FC',
+  peach: '#F2B6AD',
+  lightBlue: '#8BD2DE',
+  warning: '#EF4B2E',
+  red: '#FF7070',
 };
 
 export const SIZES = {
