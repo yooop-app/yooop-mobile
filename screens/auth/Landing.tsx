@@ -20,9 +20,9 @@ const Landing = () => {
           </View>
 
           <View style={Layout.safePaddingHorizontal}>
-            <CustomText style={styles.title}>{'Empower Your Future:\n Connect, Learn, and Grow'}</CustomText>
+            <CustomText style={styles.title}>{'Empower Your Future: Connect, Learn, and Grow'}</CustomText>
             <CustomText style={styles.subtitle}>
-              {'The world’s largest global community for women to\n connect, collaborate and create new opportunities.'}
+              {'The world’s largest global community for women to connect, collaborate and create new opportunities.'}
             </CustomText>
 
             <Button title="Step up" onPress={() => navigation.navigate('Register')} />

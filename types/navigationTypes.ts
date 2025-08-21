@@ -19,9 +19,13 @@ export type RootStackParamList = {
   Register: undefined;
   Login: undefined;
   ForgotPassword: undefined;
+  ForgotPasswordSuccess: undefined;
+  ResetPassword: undefined;
   Redirects: undefined;
   BottomNavigation: NavigatorScreenParams<BottomTabParamList>;
   Profile: undefined;
+  Header: undefined;
+  HeaderNavigation: undefined;
 };
 
 // Define a type for the navigation prop

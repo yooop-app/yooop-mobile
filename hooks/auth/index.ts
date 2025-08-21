@@ -1,5 +1,5 @@
 import { useRegister } from './useRegister';
 import { useLogin } from './useLogin';
-import useLogout from './useLogout';
+import { useForgotPassword } from './useForgotPassword';
 
-export { useRegister, useLogin, useLogout };
+export { useRegister, useLogin, useForgotPassword };
