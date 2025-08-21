@@ -2429,7 +2429,7 @@ PODS:
     - RNWorklets
     - SocketRocket
     - Yoga
-  - RNScreens (4.14.1):
+  - RNScreens (4.15.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -2457,10 +2457,10 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - RNScreens/common (= 4.14.1)
+    - RNScreens/common (= 4.15.0)
     - SocketRocket
     - Yoga
-  - RNScreens/common (4.14.1):
+  - RNScreens/common (4.15.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -2919,7 +2919,7 @@ SPEC CHECKSUMS:
   RNDeviceInfo: d863506092aef7e7af3a1c350c913d867d795047
   RNKeychain: 9c0d0b73682506249067e6b0a13ef65635c241fa
   RNReanimated: e8c97df80681b4a8c1737e3526f690db141156f7
-  RNScreens: 9924375d5b9bf84336fd113cee427ec082f3b384
+  RNScreens: b9f3001241e4afe6d359aa7a6be1e34280d7d4ca
   RNWorklets: 18d2a9a10588e4d51f42116f19e650d296ab8dbc
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 1c52fbd270869e556504def7e94fffbf67f53f7b

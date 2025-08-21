@@ -22,7 +22,7 @@ const Redirects = () => {
                 state: {
                   routes: [
                     {
-                      name: 'Community',
+                      name: 'CommunityTab',
                       state: {
                         routes: [{ name: 'Community' }],
                       },

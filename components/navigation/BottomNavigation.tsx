@@ -73,25 +73,28 @@ const NavigatorScreenOptions = {
 
 const BottomNavigation = () => {
   return (
-    <BottomStack.Navigator initialRouteName="Community" screenOptions={NavigatorScreenOptions}>
+    <BottomStack.Navigator initialRouteName="CommunityTab" screenOptions={NavigatorScreenOptions}>
       <BottomStack.Screen
-        name="Community"
+        name="CommunityTab"
         component={CommunityStackScreens}
         options={{
+          tabBarLabel: 'Community',
           tabBarIcon: createTabBarIcon('Community'),
         }}
       />
       <BottomStack.Screen
-        name="Feed"
+        name="FeedTab"
         component={FeedStackScreens}
         options={{
+          tabBarLabel: 'Feed',
           tabBarIcon: createTabBarIcon('Feed'),
         }}
       />
       <BottomStack.Screen
-        name="Profile"
+        name="ProfileTab"
         component={ProfileStackScreens}
         options={{
+          tabBarLabel: 'Profile',
           tabBarIcon: createTabBarIcon('Profile'),
         }}
       />
