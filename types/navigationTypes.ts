@@ -26,6 +26,7 @@ export type RootStackParamList = {
   Profile: undefined;
   Header: undefined;
   HeaderNavigation: undefined;
+  Terms: undefined;
 };
 
 // Define a type for the navigation prop

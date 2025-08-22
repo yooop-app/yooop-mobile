@@ -86,7 +86,7 @@ const Register = () => {
 
           <CustomText style={styles.termsInfo}>
             By tapping Continue, you agree to our Terms & Conditions.&nbsp;
-            <TouchableOpacity onPress={() => ''}>
+            <TouchableOpacity onPress={() => navigation.navigate('Terms')}>
               <CustomText style={styles.termsLink}>Learn more</CustomText>
             </TouchableOpacity>
           </CustomText>
@@ -149,8 +149,8 @@ const styles = StyleSheet.create({
     marginBottom: -3,
   },
   pageOffset: {
-    paddingBottom: 20
-  }
+    paddingBottom: 20,
+  },
 });
 
 export default Register;
