@@ -5,6 +5,7 @@ import Redirects from './Redirects';
 import { Community } from './community';
 import { Feed } from './feed';
 import { Profile } from './profile';
+import Terms from './Terms';
 
 export {
   SplashScreen,
@@ -19,4 +20,5 @@ export {
   Community,
   Feed,
   Profile,
+  Terms
 };
