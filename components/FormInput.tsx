@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   },
   input: {
     width: '100%',
-    fontFamily: 'Inter-Regular',
+    fontFamily: 'PlusJakartaSans-Regular',
     fontSize: 16,
     color: COLORS.black,
     height: 64,
@@ -164,8 +164,9 @@ const styles = StyleSheet.create({
     borderColor: COLORS.warning,
   },
   disabled: {
-    backgroundColor: COLORS.darkGray,
+    backgroundColor: COLORS.gray,
     pointerEvents: 'none',
+    color: COLORS.white
   },
   inputWithIcon: {
     paddingRight: 60,

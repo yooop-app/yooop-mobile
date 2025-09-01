@@ -4,8 +4,9 @@ import ScreenLoading from './ScreenLoading';
 import Redirects from './Redirects';
 import { Community } from './community';
 import { Feed } from './feed';
-import { Profile } from './profile';
+import { Profile, EditProfile, Settings } from './profile';
 import Terms from './Terms';
+import { CreatePost, CreateEvent } from './create';
 
 export {
   SplashScreen,
@@ -20,5 +21,9 @@ export {
   Community,
   Feed,
   Profile,
-  Terms
+  EditProfile,
+  Settings,
+  Terms,
+  CreatePost,
+  CreateEvent
 };

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { COLORS } from '../styles/Theme';
 import ScreenLoading from './ScreenLoading';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { useAtomValue } from 'jotai';
@@ -42,7 +41,7 @@ const Redirects = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <ScreenLoading loaderSize="small" loaderColor={COLORS.black} />;
+  return <ScreenLoading />;
 };
 
 export default Redirects;

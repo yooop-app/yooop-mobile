@@ -1,18 +1,30 @@
 import React from 'react';
-import { StyleSheet, View, Image } from 'react-native';
+import { StyleSheet, View, Image, TouchableOpacity } from 'react-native';
 
 import logo from '../../assets/images/logo.png';
 import CustomText from '../CustomText';
 import { COLORS } from '../../styles/Theme';
+import { Layout } from '../../styles';
+import settings from '../../assets/images/settings.png';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../../types';
 
 const Header = ({ title }: { title: string }) => {
+  const navigation = useNavigation<NavigationProps<'Header'>>();
+
   return (
     <View style={styles.container}>
       <Image source={logo} style={styles.logo} />
 
       <CustomText style={styles.title}>{title}</CustomText>
 
-      <View style={styles.hiddenElement} />
+      {title === 'My Profile' ? (
+        <TouchableOpacity style={[styles.hiddenElement, Layout.alignEnd]} onPress={() => navigation.navigate('Settings')}>
+          <Image source={settings} style={Layout.icon24} />
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.hiddenElement} />
+      )}
     </View>
   );
 };

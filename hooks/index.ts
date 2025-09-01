@@ -1,4 +1,4 @@
 import { useRegister, useLogin, useForgotPassword } from './auth';
-import { useLogout } from './profile';
+import { useLogout, useFetchProfile, useChangePassword, useEditProfile, useUploadPhoto } from './profile';
 
-export { useRegister, useLogin, useLogout, useForgotPassword };
+export { useRegister, useLogin, useLogout, useForgotPassword, useFetchProfile, useChangePassword, useEditProfile, useUploadPhoto };

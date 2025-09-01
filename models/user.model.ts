@@ -1,3 +1,9 @@
 export interface User {
-  _id: string;
+  avatarUrl?: string;
+  bio?: string;
+  industry?: string;
+  industryRole?: string;
+  locationName?: string;
+  name?: string;
+  _id?: string;
 }

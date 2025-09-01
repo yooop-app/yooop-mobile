@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CustomText } from '../components';
 import { ReactNode } from 'react';
 import { Layout } from '../styles';
+import { COLORS } from '../styles/Theme';
 
 interface ScreenLoadingProps {
   loaderSize?: number | 'small' | 'large';
@@ -17,7 +18,7 @@ const ScreenLoading = ({ loaderSize, loaderColor, text, children }: ScreenLoadin
       {children}
 
       <View style={styles.loader}>
-        <ActivityIndicator size={loaderSize} color={loaderColor} />
+        <ActivityIndicator size={loaderSize || 'small'} color={loaderColor || COLORS.black} />
         {text && <CustomText style={styles.text}>{text}</CustomText>}
       </View>
     </SafeAreaView>
