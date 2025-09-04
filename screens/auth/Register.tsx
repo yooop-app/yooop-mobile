@@ -19,6 +19,7 @@ const Register = () => {
   const {
     control,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -30,6 +31,28 @@ const Register = () => {
   const setSession = useSetAtom(sessionStore);
   const [error, setError] = useState<string | null>(null);
   const { mutate, isPending } = useRegister(setSession, setError);
+
+  const lowercaseRegex = /[a-z]/;
+  const uppercaseRegex = /[A-Z]/;
+  const numberRegex = /\d/;
+  const specialCharRegex = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~`]/;
+  const lengthRegex = /.{8,}/;
+
+  const validatePassword = (value: string) => {
+    return (
+      lowercaseRegex.test(value) &&
+      uppercaseRegex.test(value) &&
+      numberRegex.test(value) &&
+      specialCharRegex.test(value) &&
+      lengthRegex.test(value)
+    );
+  };
+
+  const hasLowercase = lowercaseRegex.test(watch('password'));
+  const hasUppercase = uppercaseRegex.test(watch('password'));
+  const hasNumber = numberRegex.test(watch('password'));
+  const hasSpecialChar = specialCharRegex.test(watch('password'));
+  const hasEightChars = lengthRegex.test(watch('password'));
 
   const onSubmit = ({ name, email, password }: UserCredentials) => {
     mutate({ name, email, password });
@@ -49,7 +72,7 @@ const Register = () => {
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Full Name" placeholder="Name Surname" value={value} onChangeText={onChange} isError={errors.name} />
+                <FormInput label="Full name" placeholder="Name Surname" value={value} onChangeText={onChange} isError={errors.name} />
               )}
               name="name"
             />
@@ -58,14 +81,14 @@ const Register = () => {
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Email" placeholder="example@email.com" value={value} onChangeText={onChange} isError={errors.email} />
+                <FormInput label="Email address" placeholder="example@email.com" value={value} onChangeText={onChange} isError={errors.email} />
               )}
               name="email"
             />
 
             <Controller
               control={control}
-              rules={{ required: true }}
+              rules={{ required: true, validate: value => validatePassword(value) }}
               render={({ field: { onChange, value } }) => (
                 <FormInput
                   label="Password"
@@ -80,6 +103,20 @@ const Register = () => {
               )}
               name="password"
             />
+
+            <View>
+              <CustomText style={[styles.validationText, hasLowercase && styles.validationTextOn]}>
+                At least one lowercase letter
+              </CustomText>
+              <CustomText style={[styles.validationText, hasUppercase && styles.validationTextOn]}>
+                At least one uppercase letter
+              </CustomText>
+              <CustomText style={[styles.validationText, hasNumber && styles.validationTextOn]}>At least one number</CustomText>
+              <CustomText style={[styles.validationText, hasSpecialChar && styles.validationTextOn]}>
+                At least one special character
+              </CustomText>
+              <CustomText style={[styles.validationText, hasEightChars && styles.validationTextOn]}>Minimum 8 characters</CustomText>
+            </View>
           </View>
 
           <Button title="Continue" loading={isPending} onPress={handleSubmit(onSubmit)} />
@@ -120,6 +157,15 @@ const styles = StyleSheet.create({
   form: {
     marginTop: 40,
     marginBottom: 34,
+  },
+  validationText: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 14,
+    color: COLORS.midGray,
+    marginBottom: 4,
+  },
+  validationTextOn: {
+    color: COLORS.pink,
   },
   termsInfo: {
     fontFamily: 'PlusJakartaSans-Regular',

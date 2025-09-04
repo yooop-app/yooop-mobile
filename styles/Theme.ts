@@ -50,7 +50,8 @@ export const COLORS = {
   peach: '#F2B6AD',
   lightBlue: '#8BD2DE',
   warning: '#EF4B2E',
-  red: '#FF7070',
+  red: '#DB3056',
+  apricot: '#FDE8E1',
 };
 
 export const SIZES = {

@@ -5,7 +5,6 @@ export type DeviceStackParamList = {
   Community: undefined;
   Feed: undefined;
   Profile: undefined;
-
 };
 
 export type BottomTabParamList = {
@@ -23,10 +22,15 @@ export type RootStackParamList = {
   ResetPassword: undefined;
   Redirects: undefined;
   BottomNavigation: NavigatorScreenParams<BottomTabParamList>;
-  Profile: undefined;
+  Profile: {id: string};
   Header: undefined;
   HeaderNavigation: undefined;
   Terms: undefined;
+  EditProfile: undefined;
+  Settings: undefined;
+  ChangePassword: undefined;
+  CreatePost: undefined;
+  CreateEvent: undefined;
 };
 
 // Define a type for the navigation prop

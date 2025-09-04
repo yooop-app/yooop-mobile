@@ -4,4 +4,7 @@ export interface UserCredentials {
   password?: string;
 }
 
-export interface ChangePasswordCredentials {}
+export interface ChangePasswordCredentials {
+  oldPassword?: string;
+  newPassword?: string;
+}

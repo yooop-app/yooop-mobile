@@ -1,32 +1,196 @@
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Layout } from '../../styles';
-import { CustomText, Header } from '../../components';
-import { useLogout } from '../../hooks';
-import { useSetAtom } from 'jotai';
-import { sessionStore } from '../../store';
+import { CustomText, Experience, Header, PostCard, TabSwitch } from '../../components';
+import { useFetchProfile } from '../../hooks';
+import LinearGradient from 'react-native-linear-gradient';
+import avatar from '../../assets/images/avatar.png';
+import { COLORS, SPACES } from '../../styles/Theme';
+import { useCallback, useState } from 'react';
+import add from '../../assets/images/add.png';
+import { useFocusEffect } from '@react-navigation/native';
+import { mapUserProfile } from './mappers';
+import ScreenLoading from '../ScreenLoading';
+import { FlashList } from '@shopify/flash-list';
+
+const PhotoModal = ({ isVisible, onPress }: { isVisible: boolean; onPress: (value: boolean) => void }) => (
+  <Modal animationType="fade" transparent={true} visible={isVisible}>
+    <TouchableOpacity style={styles.photoModalContainer} onPress={() => onPress(false)}>
+      <Image source={avatar} resizeMethod="resize" resizeMode="cover" style={styles.photoModalImage} />
+    </TouchableOpacity>
+  </Modal>
+);
 
 const Profile = () => {
-  const setSession = useSetAtom(sessionStore);
-  const logout = useLogout(setSession);
+  const [selectedTab, setSelectedTab] = useState<string>('Activity');
+  const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
+  const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching, refetch: refetchProfile } = useFetchProfile();
+  const user = mapUserProfile(profile);
 
-  const handleLogout = () => {
-    logout();
+  useFocusEffect(
+    useCallback(() => {
+      refetchProfile();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+  );
+
+  const handleTabSwitch = (value: string) => {
+    setSelectedTab(value);
   };
+
+  if (isProfilePending || isProfileFetching) {
+    return (
+      <SafeAreaView style={Layout.flex}>
+        <Header title="My Profile" />
+
+        <View style={Layout.flex}>
+          <ScreenLoading />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
       <Header title="My Profile" />
 
-      <ScrollView contentContainerStyle={Layout.flexGrow}>
-        <View style={Layout.safePadding}>
-          <TouchableOpacity onPress={handleLogout}>
-            <CustomText>Log out</CustomText>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
+      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} />
+
+      <FlashList
+        contentContainerStyle={Layout.safePadding}
+        ListHeaderComponent={
+          <>
+            <View style={styles.centered}>
+              <TouchableOpacity onPress={() => setIsPhotoModalVisible(true)}>
+                <LinearGradient
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  colors={[COLORS.pink, COLORS.peach]}
+                  style={styles.imageGradientContainer}>
+                  <View style={styles.imageContainer}>
+                    <Image source={user.avatarUrl ? { uri: user.avatarUrl } : avatar} style={styles.image} />
+                  </View>
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
+
+            <View style={[styles.centered, styles.info]}>
+              <CustomText style={styles.name}>{user.name}</CustomText>
+              <CustomText style={styles.location}>{user.locationName}</CustomText>
+              <View style={SPACES['mTop-24']}>
+                <CustomText style={styles.role}>{user.industry}</CustomText>
+                <CustomText style={styles.role}>{user.industryRole}</CustomText>
+              </View>
+            </View>
+
+            <View style={styles.section}>
+              <CustomText style={styles.sectionTitle}>About</CustomText>
+              <CustomText style={styles.sectionText}>{user.bio}</CustomText>
+            </View>
+
+            <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
+
+            {selectedTab === 'Experiences' && (
+              <TouchableOpacity style={styles.addBtn} onPress={() => ''}>
+                <CustomText style={styles.addBtnText}>Add new</CustomText>
+                <Image source={add} style={Layout.icon16} />
+              </TouchableOpacity>
+            )}
+          </>
+        }
+        data={selectedTab === 'Activity' ? [0, 1, 2, 3, 4] : [5, 6, 7, 8, 9]}
+        renderItem={({}) => (selectedTab === 'Activity' ? <Experience /> : <Experience />)}
+        // renderItem={({}) => (selectedTab === 'Activity' ? <PostCard post={} /> : <Experience />)}
+      />
     </SafeAreaView>
   );
 };
+
+const styles = StyleSheet.create({
+  imageGradientContainer: {
+    borderRadius: 100,
+    width: 132,
+    height: 132,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  imageContainer: {
+    width: 125,
+    height: 125,
+    backgroundColor: COLORS.white,
+    borderRadius: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  image: {
+    width: 114,
+    height: 114,
+    borderRadius: 100,
+  },
+  photoModalContainer: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    alignItems: 'center',
+  },
+  photoModalImage: {
+    width: 240,
+    height: 240,
+    borderRadius: 100,
+    marginTop: '40%',
+  },
+  centered: {
+    marginLeft: 'auto',
+    marginRight: 'auto',
+  },
+  info: {
+    marginTop: 16,
+    marginBottom: 52,
+  },
+  name: {
+    fontFamily: 'PlusJakartaSans-Bold',
+    fontSize: 24,
+    color: COLORS.black,
+    textAlign: 'center',
+  },
+  location: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 14,
+    color: COLORS.black,
+    textAlign: 'center',
+    marginTop: 4,
+  },
+  role: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 12,
+    color: COLORS.black,
+    textAlign: 'center',
+  },
+  section: {
+    marginBottom: 34,
+  },
+  sectionTitle: {
+    fontFamily: 'PlusJakartaSans-Bold',
+    fontSize: 14,
+    color: COLORS.black,
+    marginBottom: 4,
+  },
+  sectionText: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 14,
+    color: COLORS.black,
+  },
+  addBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginBottom: 16,
+  },
+  addBtnText: {
+    fontFamily: 'PlusJakartaSans-Bold',
+    fontSize: 16,
+    color: COLORS.darkGray,
+    marginRight: 8,
+  },
+});
 
 export default Profile;

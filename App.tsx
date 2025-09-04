@@ -7,11 +7,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { COLORS } from './styles/Theme';
 import { DefaultTheme, NavigationContainer, Theme } from '@react-navigation/native';
-import { ForgotPassword, ForgotPasswordSuccess, Landing, Login, Redirects, Register, ResetPassword, SplashScreen, Terms } from './screens';
+import { CreateEvent, CreatePost, EditProfile, ForgotPassword, ForgotPasswordSuccess, Landing, Login, Redirects, Register, ResetPassword, Settings, SplashScreen, Terms } from './screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomNavigation } from './components';
 import { StatusBar } from 'react-native';
+import ChangePassword from './screens/profile/ChangePassword';
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,11 @@ const AppStackScreens = () => (
   <AppStack.Navigator initialRouteName="Redirects" screenOptions={stacksHeaderOptions}>
     <AppStack.Screen name="Redirects" component={Redirects} />
     <AppStack.Screen name="BottomNavigation" component={BottomNavigation} />
+    <AppStack.Screen name="Settings" component={Settings} />
+    <AppStack.Screen name="EditProfile" component={EditProfile} />
+    <AppStack.Screen name="ChangePassword" component={ChangePassword} />
+    <AppStack.Screen name="CreatePost" component={CreatePost} />
+    <AppStack.Screen name="CreateEvent" component={CreateEvent} />
   </AppStack.Navigator>
 );
 

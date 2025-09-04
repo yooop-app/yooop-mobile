@@ -45,7 +45,7 @@ const NavigatorScreenOptions = {
   tabBarInactiveTintColor: COLORS.black,
   tabBarActiveTintColor: COLORS.black,
   tabBarLabelStyle: {
-    fontFamily: 'Inter-Regular',
+    fontFamily: 'PlusJakartaSans-Regular',
     fontSize: 12,
   },
   tabBarStyle: {
