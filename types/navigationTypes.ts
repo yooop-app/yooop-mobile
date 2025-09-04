@@ -1,5 +1,6 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { User } from '../models';
 
 export type DeviceStackParamList = {
   Community: undefined;
@@ -22,6 +23,8 @@ export type RootStackParamList = {
   ResetPassword: undefined;
   Redirects: undefined;
   BottomNavigation: NavigatorScreenParams<BottomTabParamList>;
+  Profile: undefined;
+  PublicProfile: { user: User['_id'] };
   Profile: {id: string};
   Header: undefined;
   HeaderNavigation: undefined;

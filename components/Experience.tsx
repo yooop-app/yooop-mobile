@@ -4,8 +4,20 @@ import CustomText from './CustomText';
 import edit from '../assets/images/edit.png';
 import { Layout } from '../styles';
 import briefcase from '../assets/images/briefcase.png';
+import { useAtomValue } from 'jotai';
+import { sessionStore } from '../store/SessionStore';
+import { Experience as ExperienceType } from '../models/experience.model';
 
-const Experience = () => {
+interface ExperienceProps {
+  experience: ExperienceType;
+}
+
+const Experience = ({ experience }: ExperienceProps) => {
+  const currentUser = useAtomValue(sessionStore);
+  const isOwnExperience = currentUser?._id === experience?.user?._id;
+
+  console.log('Experience', experience);
+
   return (
     <View style={styles.container}>
       <View style={Layout.row}>
@@ -13,16 +25,20 @@ const Experience = () => {
           <Image source={briefcase} style={Layout.icon24} />
         </View>
         <View style={SPACES['mLeft-16']}>
-          <CustomText style={styles.title}>Startup Founder</CustomText>
-          <CustomText style={[styles.text, styles.black]}>Tx-fusion</CustomText>
-          <CustomText style={styles.text}>Nov 2021 - Present</CustomText>
-          <CustomText style={styles.text}>Paris, France</CustomText>
+          <CustomText style={styles.title}>{experience?.user?.industryRole}</CustomText>
+          <CustomText style={[styles.text, styles.black]}>{experience?.companyName}</CustomText>
+          <CustomText style={styles.text}>
+            {experience?.startDate} - {experience?.currentWorkplace ? 'Present' : experience?.endDate}
+          </CustomText>
+          <CustomText style={styles.text}>{experience?.locationName}</CustomText>
         </View>
       </View>
 
-      <TouchableOpacity onPress={() => ''}>
-        <Image source={edit} style={Layout.icon24} />
-      </TouchableOpacity>
+      {isOwnExperience && (
+        <TouchableOpacity onPress={() => ''}>
+          <Image source={edit} style={Layout.icon24} />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

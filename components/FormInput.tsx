@@ -9,6 +9,8 @@ import CustomText from './CustomText';
 
 import eye from '../assets/images/eye_off.png';
 import eyeOn from '../assets/images/eye_on.png';
+import Search from '../assets/images/search.png';
+import Close from '../assets/images/close.png';
 import { FieldError } from 'react-hook-form';
 
 type FormInputProps = {
@@ -63,10 +65,10 @@ const FormInput = ({
         return eye;
       case 'EyeOn':
         return eyeOn;
-      // case 'Search':
-      //   return Search;
-      // case 'Close':
-      //   return Close;
+      case 'Search':
+        return Search;
+      case 'Close':
+        return Close;
       default:
         return null;
     }
@@ -82,40 +84,40 @@ const FormInput = ({
           colors={isFocused && !isError ? [COLORS.pink, COLORS.peach] : ['transparent', 'transparent']}
           style={styles.gradientContainer}>
           <View style={styles.innerContainer}> */}
-            <CustomTextInput
-              style={[
-                styles.input,
-                isFocused && !isError && styles.inputFocused,
-                isError && styles.inputError,
-                icon && styles.inputWithIcon,
-                disabled && styles.disabled,
-              ]}
-              placeholder={placeholder}
-              placeholderTextColor={COLORS.gray}
-              autoCapitalize={autoCapitalize || 'none'}
-              autoCorrect={autoCorrect || false}
-              spellCheck={spellCheck || false}
-              secureTextEntry={secureTextEntry || false}
-              keyboardType={keyboardType || 'default'}
-              value={value}
-              editable={editable}
-              onPressIn={() => onPressIn && onPressIn()}
-              onChangeText={text => onChangeText && onChangeText(text)}
-              maxLength={maxLength}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-              readOnly={readOnly}
-            />
-            {icon && (
-              <TouchableOpacity
-                hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
-                disabled={!icon.includes('Eye') && !icon.includes('Close')}
-                style={styles.iconPosition}
-                onPress={onIconPress}>
-                <Image source={showIcon(icon)} style={styles.icon} />
-              </TouchableOpacity>
-            )}
-          {/* </View> */}
+        <CustomTextInput
+          style={[
+            styles.input,
+            isFocused && !isError && styles.inputFocused,
+            isError && styles.inputError,
+            icon && styles.inputWithIcon,
+            disabled && styles.disabled,
+          ]}
+          placeholder={placeholder}
+          placeholderTextColor={COLORS.gray}
+          autoCapitalize={autoCapitalize || 'none'}
+          autoCorrect={autoCorrect || false}
+          spellCheck={spellCheck || false}
+          secureTextEntry={secureTextEntry || false}
+          keyboardType={keyboardType || 'default'}
+          value={value}
+          editable={editable}
+          onPressIn={() => onPressIn && onPressIn()}
+          onChangeText={text => onChangeText && onChangeText(text)}
+          maxLength={maxLength}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          readOnly={readOnly}
+        />
+        {icon && (
+          <TouchableOpacity
+            hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
+            disabled={!icon.includes('Eye') && !icon.includes('Close')}
+            style={styles.iconPosition}
+            onPress={onIconPress}>
+            <Image source={showIcon(icon)} style={styles.icon} />
+          </TouchableOpacity>
+        )}
+        {/* </View> */}
         {/* </LinearGradient> */}
       </View>
     </View>
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
   disabled: {
     backgroundColor: COLORS.gray,
     pointerEvents: 'none',
-    color: COLORS.white
+    color: COLORS.white,
   },
   inputWithIcon: {
     paddingRight: 60,
