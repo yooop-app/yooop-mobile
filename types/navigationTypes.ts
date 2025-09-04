@@ -25,6 +25,7 @@ export type RootStackParamList = {
   BottomNavigation: NavigatorScreenParams<BottomTabParamList>;
   Profile: undefined;
   PublicProfile: { user: User['_id'] };
+  Profile: {id: string};
   Header: undefined;
   HeaderNavigation: undefined;
   Terms: undefined;

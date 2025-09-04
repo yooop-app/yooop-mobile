@@ -1,9 +1,12 @@
 export interface User {
-  avatarUrl?: string;
+  _id: string;
+  name: string;
+  email?: string;
   bio?: string;
+  avatarUrl?: string;
+  resetToken?: string;
   industry?: string;
   industryRole?: string;
-  locationName?: string;
-  name?: string;
-  _id?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }

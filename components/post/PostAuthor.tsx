@@ -4,20 +4,35 @@ import { COLORS, SPACES } from '../../styles/Theme';
 import CustomText from '../CustomText';
 import { Layout } from '../../styles';
 import PostTag from './PostTag';
+import { getTimeAgo } from '../../utils';
 
-const PostAuthor = () => {
+interface PostAuthorProps {
+  category: string;
+  authorName?: string;
+  authorAvatar?: string;
+  timestamp?: string;
+}
+
+const PostAuthor = ({ category, authorName, authorAvatar, timestamp }: PostAuthorProps) => {
   return (
     <View style={styles.container}>
       <View style={[Layout.row, Layout.alignCenter]}>
-        <Image source={avatar} style={styles.image} />
+        <Image
+          source={authorAvatar ? { uri: authorAvatar } : avatar}
+          style={styles.image}
+        />
 
         <View style={SPACES['mLeft-12']}>
-          <CustomText style={styles.name}>Miracle Carder</CustomText>
-          <CustomText style={styles.timestamp}>45 min ago</CustomText>
+          <CustomText style={styles.name}>
+            {authorName || ''}
+          </CustomText>
+          <CustomText style={styles.timestamp}>
+            {timestamp ? getTimeAgo(timestamp) : ''}
+          </CustomText>
         </View>
       </View>
 
-      <PostTag category='hostedEvent' />
+      <PostTag category={category} />
     </View>
   );
 };
@@ -32,6 +47,8 @@ const styles = StyleSheet.create({
   image: {
     width: 32,
     height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.lightGray,
   },
   name: {
     fontFamily: 'PlusJakartaSans-Bold',
