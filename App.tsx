@@ -7,7 +7,22 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { COLORS } from './styles/Theme';
 import { DefaultTheme, NavigationContainer, Theme } from '@react-navigation/native';
-import { CreateEvent, CreatePost, EditProfile, ForgotPassword, ForgotPasswordSuccess, Landing, Login, Redirects, Register, ResetPassword, Settings, SplashScreen, Terms } from './screens';
+import {
+  CreateEvent,
+  CreatePost,
+  EditProfile,
+  ForgotPassword,
+  ForgotPasswordSuccess,
+  Landing,
+  Login,
+  Redirects,
+  Register,
+  ResetPassword,
+  Settings,
+  SplashScreen,
+  Terms,
+} from './screens';
+import PublicProfile from './screens/public/PublicProfile';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomNavigation } from './components';
@@ -45,6 +60,7 @@ const AppStackScreens = () => (
     <AppStack.Screen name="ChangePassword" component={ChangePassword} />
     <AppStack.Screen name="CreatePost" component={CreatePost} />
     <AppStack.Screen name="CreateEvent" component={CreateEvent} />
+    <AppStack.Screen name="PublicProfile" component={PublicProfile} />
   </AppStack.Navigator>
 );
 

@@ -1683,7 +1683,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-keyboard-controller (1.18.5):
+  - react-native-keyboard-controller (1.18.6):
     - boost
     - DoubleConversion
     - fast_float
@@ -1702,7 +1702,7 @@ PODS:
     - React-hermes
     - React-ImageManager
     - React-jsi
-    - react-native-keyboard-controller/common (= 1.18.5)
+    - react-native-keyboard-controller/common (= 1.18.6)
     - React-NativeModulesApple
     - React-RCTFabric
     - React-renderercss
@@ -1713,7 +1713,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-keyboard-controller/common (1.18.5):
+  - react-native-keyboard-controller/common (1.18.6):
     - boost
     - DoubleConversion
     - fast_float
@@ -2979,7 +2979,7 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: 8ff9cb220a8efa625b5885996bd69e69db9edf02
   react-native-config: f1dde39f8468ad922fc7e8bd4308c8e6223d5ee8
   react-native-image-picker: e9d833df19e87e25e38ddc0be3bad92f57307765
-  react-native-keyboard-controller: e600ce00508e06620f6a6428f89502d91b2a2b8f
+  react-native-keyboard-controller: 519a2646dbb3f569c35a620af4308dc21fc0b9f4
   react-native-safe-area-context: 8ed800930eb7d0b6651218f69656e823d37b6ef7
   React-NativeModulesApple: 37c08c3c54db55854de816b0df0f3683832be35a
   React-oscompat: 56d6de59f9ae95cd006a1c40be2cde83bc06a4e1
@@ -3021,7 +3021,7 @@ SPEC CHECKSUMS:
   RNScreens: 26bb60cdb2ef2ca06fd87feefc495072f25982a7
   RNWorklets: 83e051db94475b21fa729851b0d3aa523cd6f67a
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  Yoga: 1c52fbd270869e556504def7e94fffbf67f53f7b
+  Yoga: a742cc68e8366fcfc681808162492bc0aa7a9498
 
 PODFILE CHECKSUM: da9e859134145bdee04dd5868635e9b79a10abd5
 
