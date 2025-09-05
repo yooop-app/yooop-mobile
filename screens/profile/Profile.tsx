@@ -8,10 +8,11 @@ import avatar from '../../assets/images/avatar.png';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { useCallback, useState } from 'react';
 import add from '../../assets/images/add.png';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { mapUserProfile } from './mappers';
 import ScreenLoading from '../ScreenLoading';
 import { FlashList } from '@shopify/flash-list';
+import { NavigationProps } from '../../types/navigationTypes';
 
 const PhotoModal = ({ isVisible, onPress }: { isVisible: boolean; onPress: (value: boolean) => void }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
@@ -26,6 +27,7 @@ const Profile = () => {
   const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
   const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching, refetch: refetchProfile } = useFetchProfile();
   const user = mapUserProfile(profile);
+  const navigation = useNavigation<NavigationProps<'AddExperience'>>();
 
   useFocusEffect(
     useCallback(() => {
@@ -91,7 +93,7 @@ const Profile = () => {
             <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
 
             {selectedTab === 'Experiences' && (
-              <TouchableOpacity style={styles.addBtn} onPress={() => ''}>
+              <TouchableOpacity style={styles.addBtn} onPress={() => navigation.navigate('AddExperience')}>
                 <CustomText style={styles.addBtnText}>Add new</CustomText>
                 <Image source={add} style={Layout.icon16} />
               </TouchableOpacity>

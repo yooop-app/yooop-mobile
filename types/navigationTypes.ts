@@ -1,6 +1,7 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { User } from '../models';
+import { Experience } from '../models/experience.model';
 
 export type DeviceStackParamList = {
   Community: undefined;
@@ -33,6 +34,8 @@ export type RootStackParamList = {
   ChangePassword: undefined;
   CreatePost: undefined;
   CreateEvent: undefined;
+  AddExperience: undefined;
+  EditExperience: { experience: Experience['_id'] };
 };
 
 // Define a type for the navigation prop

@@ -28,7 +28,7 @@ const UserCard = ({ user }: UserCardProps) => {
             <View style={styles.infoContent}>
               <Image source={eventLocation} style={Layout.icon16} />
 
-              <View style={SPACES['mLeft-8']}>
+              <View style={SPACES['mLeft-4']}>
                 <CustomText style={styles.text}>{user.locationName || 'No Location'}</CustomText>
               </View>
             </View>
