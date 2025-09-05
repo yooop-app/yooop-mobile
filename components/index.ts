@@ -8,8 +8,9 @@ import FormInputMultiline from './FormInputMultiline';
 import { ErrorBanner } from './banners';
 import TabSwitch from './TabSwitch';
 import Experience from './Experience';
-import { PostCard, PostAuthor, PostTag, PostEventInfo, PostActions } from './post';
+import { PostCard, PostAuthor, PostTag, PostEventInfo, PostActions, JobCard, FundingCard, EventCard } from './post';
 import UploadPhoto from './UploadPhoto';
+import ChipGroup from './ChipGroup';
 
 export {
   Button,
@@ -28,6 +29,10 @@ export {
   PostAuthor,
   PostTag,
   PostEventInfo,
+  JobCard,
+  FundingCard,
+  EventCard,
   PostActions,
-  UploadPhoto
+  UploadPhoto,
+  ChipGroup
 };

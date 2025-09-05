@@ -6,22 +6,28 @@ import repost from '../../assets/images/repost.png';
 import CustomText from '../CustomText';
 import { COLORS, SPACES } from '../../styles/Theme';
 
-const PostActions = () => {
+interface PostActionsProps {
+  likes?: number;
+  comments?: number;
+  shares?: number;
+}
+
+const PostActions = ({ likes = 0, comments = 0, shares = 0 }: PostActionsProps) => {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.action} onPress={() => ''}>
         <Image source={like} style={Layout.icon24} />
-        <CustomText style={styles.actionText}>24</CustomText>
+        <CustomText style={styles.actionText}>{likes}</CustomText>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.action} onPress={() => ''}>
         <Image source={comment} style={Layout.icon24} />
-        <CustomText style={styles.actionText}>3</CustomText>
+        <CustomText style={styles.actionText}>{comments}</CustomText>
       </TouchableOpacity>
 
       <TouchableOpacity style={[styles.action, SPACES['mRight-0']]} onPress={() => ''}>
         <Image source={repost} style={Layout.icon24} />
-        <CustomText style={styles.actionText}>17</CustomText>
+        <CustomText style={styles.actionText}>{shares}</CustomText>
       </TouchableOpacity>
     </View>
   );

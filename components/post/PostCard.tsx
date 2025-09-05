@@ -1,24 +1,47 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Image } from 'react-native';
 import { COLORS } from '../../styles/Theme';
 import CustomText from '../CustomText';
 import PostAuthor from './PostAuthor';
-import PostEventInfo from './PostEventInfo';
 import PostActions from './PostActions';
+import { Post } from '../../models';
 
+interface PostCardProps {
+  post: Post;
+}
 
-const PostCard = () => {
+const PostCard = ({ post }: PostCardProps) => {
   return (
     <View style={styles.container}>
-      <PostAuthor />
-      <CustomText style={styles.title}>Embrace AI in Your Workflow</CustomText>
-      <View style={styles.image} />
-      <CustomText style={styles.text}>
-        Just tested a new AI tool that automates repetitive tasks! Have you integrated AI into your daily routine? Let’s discuss! Show more
+      <PostAuthor
+        category={post.type}
+        authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post?.author?.name}
+        authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post?.author?.avatarUrl}
+        timestamp={post.createdAt}
+      />
+      <CustomText style={styles.title}>
+        {post.title}
       </CustomText>
 
-      <PostEventInfo />
+      {post.mediaUrls && post.mediaUrls.length > 0 ? (
+        <Image
+          source={{ uri: post.mediaUrls[0] }}
+          style={styles.image}
+          resizeMode="cover"
+        />
+      ) : (
+        <View style={styles.image} />
+      )}
+
+      <CustomText style={styles.text}>
+        {post.content}
+      </CustomText>
+
       <View style={styles.separator} />
-      <PostActions />
+      <PostActions
+        likes={post.likeCount}
+        comments={post.commentCount}
+        shares={post.repostsBy?.length || 0}
+      />
     </View>
   );
 };

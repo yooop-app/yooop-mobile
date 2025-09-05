@@ -7,6 +7,8 @@ const categoryColors: Record<string, { color1: string; color2: string }> = {
   post: { color1: '#CFA6FC', color2: '#FEC2B3' },
   event: { color1: '#7DD7E6', color2: '#89E5DA' },
   hostedEvent: { color1: '#234F82', color2: '#40C5E9' },
+  job: { color1: '#6FDB59', color2: '#5FB295' },
+  funding: { color1: '#8887C7', color2: '#8AC4D4' },
   // Add more categories as needed
   default: { color1: '#ccc', color2: '#888' }, // fallback colors
 };
@@ -22,6 +24,10 @@ const PostTag = ({ category }: { category: string }) => {
         return 'Event';
       case 'hostedEvent':
         return 'Hosted event';
+      case 'job':
+        return 'Jobs';
+      case 'funding':
+        return 'Funding';
       default:
         return 'Unknown';
     }
