@@ -6,12 +6,21 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
 import { COLORS } from '../../styles/Theme';
 import { useEffect, useState } from 'react';
-import { useEditProfile, useFetchProfile } from '../../hooks';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { mapUserProfile } from './mappers';
 import ScreenLoading from '../ScreenLoading';
-import { User } from '../../models';
+import { Experience, User } from '../../models';
+import CheckBox from '../../components/CheckBox';
+import { useEditExperience } from '../../hooks/profile/useEditExperience';
+import { useDeleteExperience } from '../../hooks/profile/useDeleteExperience';
+import QuestionModal from '../../components/modals/QuestionModal';
+import { NavigationProps } from '../../types';
 
 const EditExperience = () => {
+  const route = useRoute();
+  const { experience } = route.params as { experience: Experience };
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const navigation = useNavigation();
   const {
     control,
     handleSubmit,
@@ -20,23 +29,36 @@ const EditExperience = () => {
     setValue,
   } = useForm({
     defaultValues: {
-      name: '',
-      email: '',
-      role: '',
+      title: '',
       companyName: '',
-      industry: '',
-      location: '',
-      bio: '',
+      locationName: '',
+      currentWorkplace: false,
+      startDate: '2020-01-01',
+      endDate: '2022-01-01',
     },
   });
 
-  const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching } = useFetchProfile();
-  const { mutate: editProfile, isPending: isEditProfilePending } = useEditProfile();
-  const [photo, setPhoto] = useState<string>('');
+  const { mutate: editExperience, isPending: isEditExperiencePending } = useEditExperience();
+  const { mutate: deleteExperience, isPending: isDeleteExperiencePending } = useDeleteExperience();
 
-  const onSubmit = async ({ name, bio, avatarUrl, locationName }: User) => {
-    editProfile(
-      { name, bio, avatarUrl, locationName },
+  const onSubmit = async (data: {
+    title: string;
+    companyName: string;
+    locationName: string;
+    currentWorkplace: boolean;
+    startDate: string;
+    endDate: string;
+  }) => {
+    editExperience(
+      {
+        _id: experience._id,
+        title: data.title,
+        companyName: data.companyName,
+        locationName: data.locationName,
+        currentWorkplace: data.currentWorkplace,
+        startDate: data.startDate,
+        endDate: data.endDate,
+      },
       {
         onSuccess: () => {
           reset();
@@ -46,22 +68,30 @@ const EditExperience = () => {
   };
 
   useEffect(() => {
-    if (profile) {
-      const user = mapUserProfile(profile);
-      setPhoto(user.avatarUrl);
-      setValue('name', user.name as string);
-      setValue('email', user.email as string);
-      setValue('role', user.industryRole as string);
-      setValue('industry', user.industry as string);
-      setValue('location', user.locationName as string);
-      setValue('bio', user.bio as string);
+    if (experience) {
+      setValue('title', experience.title as string);
+      setValue('companyName', experience.companyName as string);
+      setValue('locationName', experience.locationName as string);
+      setValue('currentWorkplace', experience.currentWorkplace as boolean);
+      setValue('startDate', experience.startDate as string);
+      setValue('endDate', experience.endDate as string);
     }
-  }, [profile, setValue]);
+  }, [experience, setValue]);
 
-  if (isProfilePending || isProfileFetching) {
+  const handleDeleteAccount = () => {
+    console.log('EXPERIENCE >>>>>>', experience);
+    deleteExperience(experience._id, {
+      onSuccess: () => {
+        setIsDeleteModalVisible(false);
+        navigation.goBack();
+      },
+    });
+  };
+
+  if (!experience) {
     return (
       <SafeAreaView style={Layout.flex}>
-        <HeaderNavigation title="Edit Profile" />
+        <HeaderNavigation title="Edit experience" />
 
         <View style={Layout.flex}>
           <ScreenLoading />
@@ -72,91 +102,77 @@ const EditExperience = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Edit Profile" />
+      <HeaderNavigation title="Edit experience" />
 
       <KeyboardAwareScrollView contentContainerStyle={styles.pageOffset}>
         <View style={Layout.safePadding}>
           <View style={styles.form}>
-            <UploadPhoto initPhoto={photo} />
-
             <Controller
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Full name*" placeholder="" value={value} onChangeText={onChange} isError={errors.name} />
+                <FormInput label="Title*" placeholder="Ex: Sales manager" value={value} onChangeText={onChange} isError={errors.title} />
               )}
-              name="name"
+              name="title"
             />
 
             <Controller
               control={control}
-              disabled
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
                 <FormInput
-                  disabled
-                  editable={false}
-                  label="Email address*"
-                  placeholder=""
+                  label="Company name*"
+                  placeholder="Ex: Microsoft"
                   value={value}
                   onChangeText={onChange}
-                  isError={errors.email}
+                  isError={errors.companyName}
                 />
-              )}
-              name="email"
-            />
-
-            <Controller
-              control={control}
-              rules={{ required: false }}
-              render={({ field: { onChange, value } }) => (
-                <FormInput label="Role" placeholder="" value={value} onChangeText={onChange} isError={errors.role} />
-              )}
-              name="role"
-            />
-
-            <Controller
-              control={control}
-              rules={{ required: false }}
-              render={({ field: { onChange, value } }) => (
-                <FormInput label="Company name" placeholder="" value={value} onChangeText={onChange} isError={errors.companyName} />
               )}
               name="companyName"
             />
 
             <Controller
               control={control}
-              rules={{ required: false }}
+              rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Location" placeholder="" value={value} onChangeText={onChange} isError={errors.location} />
+                <FormInput
+                  label="Location*"
+                  placeholder="Ex: London, United Kingdom"
+                  value={value}
+                  onChangeText={onChange}
+                  isError={errors.locationName}
+                />
               )}
-              name="location"
+              name="locationName"
             />
 
             <Controller
               control={control}
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
-                <FormInputMultiline
-                  label="About/Description"
-                  numberOfLines={10}
-                  placeholder=""
-                  value={value}
-                  onChangeText={onChange}
-                  isError={errors.bio}
-                />
+                <CheckBox label="I currently work here" selected={value} onPress={() => onChange(!value)} />
               )}
-              name="bio"
+              name="currentWorkplace"
             />
           </View>
 
-          <Button title="Save" loading={isEditProfilePending} onPress={handleSubmit(onSubmit)} />
+          <Button title="Save" loading={isEditExperiencePending} onPress={handleSubmit(onSubmit)} />
 
-          <TouchableOpacity style={styles.btnDelete} onPress={() => ''}>
-            <CustomText style={styles.btnDeleteText}>Delete Account</CustomText>
+          <TouchableOpacity style={styles.btnDelete} onPress={() => setIsDeleteModalVisible(true)}>
+            <CustomText style={styles.btnDeleteText}>Delete experience</CustomText>
           </TouchableOpacity>
         </View>
       </KeyboardAwareScrollView>
+
+      <QuestionModal
+        isVisible={isDeleteModalVisible}
+        isDelete
+        title="Are you sure you want to delete this experience?"
+        btnSubmitTitle="Delete"
+        btnCloseTitle="Cancel"
+        onSubmit={handleDeleteAccount}
+        onClose={() => setIsDeleteModalVisible(false)}
+      />
     </SafeAreaView>
   );
 };

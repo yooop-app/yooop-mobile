@@ -20,6 +20,7 @@ import ScreenLoading from '../ScreenLoading';
 import { useFetchExperiences } from '../../hooks/community/useFetchExperiences';
 import { useFetchUserPost } from '../../hooks/community/useFetchUserPost';
 import { Experience as ExperienceType } from '../../models/experience.model';
+import { Post, User } from '../../models';
 
 const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
@@ -31,7 +32,7 @@ const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onP
 
 type PublicProfileRouteProp = RouteProp<RootStackParamList, 'PublicProfile'>;
 
-type ListItem = ExperienceType | any;
+type ListItem = ExperienceType | Post;
 
 const PublicProfile = () => {
   const route = useRoute<PublicProfileRouteProp>();
@@ -110,8 +111,7 @@ const PublicProfile = () => {
         data={selectedTab === 'Activity' ? userPosts?.results : experiences?.results}
         renderItem={({ item }: { item: ListItem }) => {
           if (selectedTab === 'Activity') {
-            // return <PostCard post={item} />;
-            return <PostCard />;
+            return <PostCard post={item as Post} />;
           } else {
             return <Experience experience={item as ExperienceType} />;
           }

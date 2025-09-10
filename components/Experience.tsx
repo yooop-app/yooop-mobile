@@ -7,14 +7,21 @@ import briefcase from '../assets/images/briefcase.png';
 import { useAtomValue } from 'jotai';
 import { sessionStore } from '../store/SessionStore';
 import { Experience as ExperienceType } from '../models/experience.model';
+import { format } from 'date-fns';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../types/navigationTypes';
 
 interface ExperienceProps {
   experience: ExperienceType;
 }
 
 const Experience = ({ experience }: ExperienceProps) => {
+  const navigation = useNavigation<NavigationProps<'EditExperience'>>();
   const currentUser = useAtomValue(sessionStore);
-  const isOwnExperience = currentUser?._id === experience?.user?._id;
+  const isOwnExperience = currentUser?._id === experience?.user;
+
+  console.log('CURRENT USER', currentUser);
+  console.log('IS OWN EXPERIENCE', isOwnExperience);
 
   console.log('Experience', experience);
 
@@ -25,17 +32,18 @@ const Experience = ({ experience }: ExperienceProps) => {
           <Image source={briefcase} style={Layout.icon24} />
         </View>
         <View style={SPACES['mLeft-16']}>
-          <CustomText style={styles.title}>{experience?.user?.industryRole}</CustomText>
+          <CustomText style={styles.title}>{experience?.title}</CustomText>
           <CustomText style={[styles.text, styles.black]}>{experience?.companyName}</CustomText>
           <CustomText style={styles.text}>
-            {experience?.startDate} - {experience?.currentWorkplace ? 'Present' : experience?.endDate}
+            {format(new Date(experience?.startDate), 'MM/dd/yyyy')} -{' '}
+            {experience?.currentWorkplace ? 'Present' : format(new Date(experience?.endDate), 'MM/dd/yyyy')}
           </CustomText>
           <CustomText style={styles.text}>{experience?.locationName}</CustomText>
         </View>
       </View>
 
       {isOwnExperience && (
-        <TouchableOpacity onPress={() => ''}>
+        <TouchableOpacity onPress={() => navigation.navigate('EditExperience', { experience })}>
           <Image source={edit} style={Layout.icon24} />
         </TouchableOpacity>
       )}

@@ -2,7 +2,7 @@ import { User } from './user.model';
 
 export interface Experience {
   _id: string;
-  user: User;
+  // user: User;
   title: string;
   companyName: string;
   description: string;
@@ -12,4 +12,5 @@ export interface Experience {
   endDate: string;
   createdAt: string;
   updatedAt: string;
+  user: string;
 }

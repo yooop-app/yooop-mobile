@@ -24,7 +24,7 @@ export type RootStackParamList = {
   ResetPassword: undefined;
   Redirects: undefined;
   BottomNavigation: NavigatorScreenParams<BottomTabParamList>;
-  PublicProfile: { user: User['_id'] };
+  PublicProfile: { user: string };
   Profile: { id: string };
   Header: undefined;
   HeaderNavigation: undefined;
@@ -35,7 +35,8 @@ export type RootStackParamList = {
   CreatePost: undefined;
   CreateEvent: undefined;
   AddExperience: undefined;
-  EditExperience: { experience: Experience['_id'] };
+  EditExperience: { experience: Experience };
+  AddPost: undefined;
 };
 
 // Define a type for the navigation prop

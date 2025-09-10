@@ -10,7 +10,9 @@ import TabSwitch from './TabSwitch';
 import Experience from './Experience';
 import { PostCard, PostAuthor, PostTag, PostEventInfo, PostActions, JobCard, FundingCard, EventCard } from './post';
 import UploadPhoto from './UploadPhoto';
+import UploadMedia from './UploadMedia';
 import ChipGroup from './ChipGroup';
+import FloatingActionButton from './FloatingActionButton';
 
 export {
   Button,
@@ -34,5 +36,7 @@ export {
   EventCard,
   PostActions,
   UploadPhoto,
-  ChipGroup
+  UploadMedia,
+  ChipGroup,
+  FloatingActionButton,
 };

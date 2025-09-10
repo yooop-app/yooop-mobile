@@ -1,21 +1,24 @@
-import { View } from "react-native";
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChipGroup, Header, PostCard, EventCard, JobCard, FundingCard } from '../../components';
 import { Layout } from '../../styles';
-import { FlashList } from "@shopify/flash-list";
-import { useCallback, useState } from "react";
-import { useFetchPosts } from "../../hooks/feed";
-import { useFocusEffect } from "@react-navigation/native";
-import ScreenLoading from "../ScreenLoading.tsx";
-import CustomText from "../../components/CustomText";
+import { FlashList } from '@shopify/flash-list';
+import { useCallback, useState } from 'react';
+import { useFetchPosts } from '../../hooks/feed';
+import { useFocusEffect } from '@react-navigation/native';
+import ScreenLoading from '../ScreenLoading.tsx';
+import CustomText from '../../components/CustomText';
 import { Post } from '../../models';
 import { Utils } from '../../utils';
 
 const Feed = () => {
   const [selectedType, setSelectedType] = useState<string>('all');
-  const { data: postData, isPending: isPostsPending, isFetching: isPostsFetching, refetch: refetchPosts } = useFetchPosts(
-    selectedType === 'all' ? undefined : { type: selectedType }
-  );
+  const {
+    data: postData,
+    isPending: isPostsPending,
+    isFetching: isPostsFetching,
+    refetch: refetchPosts,
+  } = useFetchPosts(selectedType === 'all' ? undefined : { type: selectedType });
   const posts: Post[] = postData?.results || [];
 
   const renderItem = ({ item }: { item: Post }) => {
@@ -37,7 +40,6 @@ const Feed = () => {
 
   useFocusEffect(
     useCallback(() => {
-
       refetchPosts();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
@@ -46,10 +48,10 @@ const Feed = () => {
   if (isPostsPending || isPostsFetching) {
     return (
       <SafeAreaView style={Layout.flex}>
-        <Header title="My Feed"/>
+        <Header title="My Feed" />
 
         <View style={Layout.flex}>
-          <ScreenLoading/>
+          <ScreenLoading />
         </View>
       </SafeAreaView>
     );
@@ -57,12 +59,12 @@ const Feed = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <Header title="My Feed"/>
+      <Header title="My Feed" />
       <ChipGroup
         scrollable
         data={Utils.postTypes}
-        itemKey='title'
-        itemValue='value'
+        itemKey="title"
+        itemValue="value"
         selected={selectedType}
         onSelect={(value: any) => {
           setSelectedType(value);

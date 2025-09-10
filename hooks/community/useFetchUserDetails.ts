@@ -3,12 +3,12 @@ import { API } from '../../services';
 import { useQuery } from '@tanstack/react-query';
 
 interface GetUserDetailsProps {
-  userId: string;
+  id: string;
 }
 
-const getUserDetails = async ({ userId }: GetUserDetailsProps) => {
+const getUserDetails = async ({ id }: GetUserDetailsProps) => {
   try {
-    const res = await API.get(`/users/${userId}`);
+    const res = await API.get(`/users/${id}`);
     return res?.data;
   } catch (error) {
     const axiosError = error as AxiosError<{ errorCode?: number }>;
@@ -23,10 +23,10 @@ const getUserDetails = async ({ userId }: GetUserDetailsProps) => {
   }
 };
 
-export const useFetchUserDetails = (userId: string) => {
+export const useFetchUserDetails = (id: string) => {
   return useQuery({
-    queryKey: ['userDetails', userId],
-    queryFn: () => getUserDetails({ userId }),
+    queryKey: ['userDetails', id],
+    queryFn: () => getUserDetails({ id }),
     refetchOnWindowFocus: true,
     refetchOnMount: true,
   });

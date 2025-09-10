@@ -28,12 +28,12 @@ const styles = StyleSheet.create({
   btn: {
     width: 16,
     height: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.darkGray,
   },
   btnActive: {
-    backgroundColor: COLORS.pink,
-    // borderColor: COLORS.pink,
+    backgroundColor: COLORS.apricot,
+    // borderColor: COLORS.peach,
   },
   btnError: {
     borderColor: COLORS.red,
