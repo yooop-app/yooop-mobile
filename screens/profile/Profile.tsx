@@ -42,10 +42,6 @@ const Profile = () => {
   const { data: experiences, isLoading: isExperiencesLoading, refetch: refetchExperiences } = useFetchExperiences(user?._id as string);
   const { data: userPosts, isLoading: isUserPostsLoading, refetch: refetchUserPosts } = useFetchUserPost(user?._id as string);
 
-  console.log('EXPERIENCES >>>>>>', experiences);
-  console.log('USER POSTS >>>>>>', userPosts);
-  console.log('USER DETAILS >>>>>>', userDetails);
-
   useFocusEffect(
     useCallback(() => {
       refetchProfile();
@@ -59,7 +55,7 @@ const Profile = () => {
     setSelectedTab(value);
   };
 
-  if (isProfilePending || isProfileFetching) {
+  if (isProfilePending || isProfileFetching || isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
       <SafeAreaView style={Layout.flex}>
         <Header title="My Profile" />

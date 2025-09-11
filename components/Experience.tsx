@@ -1,15 +1,17 @@
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useAtomValue } from 'jotai';
+
 import { COLORS, SPACES } from '../styles/Theme';
 import CustomText from './CustomText';
-import edit from '../assets/images/edit.png';
 import { Layout } from '../styles';
-import briefcase from '../assets/images/briefcase.png';
-import { useAtomValue } from 'jotai';
 import { sessionStore } from '../store/SessionStore';
-import { Experience as ExperienceType } from '../models/experience.model';
-import { format } from 'date-fns';
-import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../types/navigationTypes';
+
+import { Experience as ExperienceType } from '../models/experience.model';
+
+import briefcase from '../assets/images/briefcase.png';
+import edit from '../assets/images/edit.png';
 
 interface ExperienceProps {
   experience: ExperienceType;
@@ -20,10 +22,18 @@ const Experience = ({ experience }: ExperienceProps) => {
   const currentUser = useAtomValue(sessionStore);
   const isOwnExperience = currentUser?._id === experience?.user;
 
-  console.log('CURRENT USER', currentUser);
-  console.log('IS OWN EXPERIENCE', isOwnExperience);
+  const handleExperienceDate = (startDate: string, endDate: string) => {
+    const startMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(startDate));
+    const startYear = new Date(startDate).getFullYear();
+    const endMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(endDate));
+    const endYear = new Date(endDate).getFullYear();
 
-  console.log('Experience', experience);
+    if (experience?.currentWorkplace) {
+      return `${startMonth} ${startYear} - Present`;
+    } else {
+      return `${startMonth} ${startYear} - ${endMonth} ${endYear}`;
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -34,10 +44,7 @@ const Experience = ({ experience }: ExperienceProps) => {
         <View style={SPACES['mLeft-16']}>
           <CustomText style={styles.title}>{experience?.title}</CustomText>
           <CustomText style={[styles.text, styles.black]}>{experience?.companyName}</CustomText>
-          <CustomText style={styles.text}>
-            {format(new Date(experience?.startDate), 'MM/dd/yyyy')} -{' '}
-            {experience?.currentWorkplace ? 'Present' : format(new Date(experience?.endDate), 'MM/dd/yyyy')}
-          </CustomText>
+          <CustomText style={styles.text}>{handleExperienceDate(experience?.startDate, experience?.endDate)}</CustomText>
           <CustomText style={styles.text}>{experience?.locationName}</CustomText>
         </View>
       </View>

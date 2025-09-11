@@ -2,7 +2,7 @@ import React from 'react';
 import { TouchableOpacity, StyleSheet, View, Image } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS } from '../styles/Theme';
-import addWhite from '../assets/images/add_white.png';
+import addWhite from '../assets/images/add-white.png';
 
 interface FloatingActionButtonProps {
   onPress: () => void;

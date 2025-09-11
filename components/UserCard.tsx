@@ -1,12 +1,15 @@
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { COLORS, SPACES } from '../styles/Theme';
-import CustomText from './CustomText';
-import { Layout } from '../styles';
-import avatar from '../assets/images/avatar.png';
-import { User } from '../models';
-import eventLocation from '../assets/images/event_location.png';
 import { useNavigation } from '@react-navigation/native';
+
+import { User } from '../models';
+
+import { Layout } from '../styles';
+import { COLORS, SPACES } from '../styles/Theme';
 import { NavigationProps } from '../types';
+import CustomText from './CustomText';
+
+import avatar from '../assets/images/avatar.png';
+import eventLocation from '../assets/images/event_location.png';
 
 interface UserCardProps {
   user: User;

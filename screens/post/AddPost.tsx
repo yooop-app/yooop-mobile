@@ -1,17 +1,18 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadPhoto, UploadMedia } from '../../components';
-import { Layout } from '../../styles';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
-import { COLORS, SPACES } from '../../styles/Theme';
-import ScreenLoading from '../ScreenLoading';
-import { useAddExperience } from '../../hooks/profile';
-import CheckBox from '../../components/CheckBox';
-import { useAddPost } from '../../hooks/post';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { StyleSheet, View } from 'react-native';
 import { Image } from 'react-native';
 import { useAtomValue } from 'jotai';
+
+import { useAddPost } from '../../hooks/post';
+
 import { sessionStore } from '../../store/SessionStore';
+import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadPhoto, UploadMedia } from '../../components';
+import { Layout } from '../../styles';
+import { COLORS, SPACES } from '../../styles/Theme';
+import ScreenLoading from '../ScreenLoading';
+
 import avatar from '../../assets/images/avatar.png';
 
 const AddPost = () => {
@@ -32,12 +33,9 @@ const AddPost = () => {
 
   const currentUser = useAtomValue(sessionStore);
 
-  console.log(currentUser);
-
   const { mutate: addPost, isPending: isAddPostPending } = useAddPost();
 
   const onSubmit = async (data: { title: string; mediaUrls: string[]; videoUrl: string; content: string }) => {
-    console.log('SUBMIT DATA', data);
     addPost(
       {
         type: 'post',

@@ -1,20 +1,23 @@
+import { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadPhoto } from '../../components';
-import { Layout } from '../../styles';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
-import { COLORS } from '../../styles/Theme';
-import { useEffect, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { mapUserProfile } from './mappers';
-import ScreenLoading from '../ScreenLoading';
-import { Experience, User } from '../../models';
-import CheckBox from '../../components/CheckBox';
+
 import { useEditExperience } from '../../hooks/profile/useEditExperience';
 import { useDeleteExperience } from '../../hooks/profile/useDeleteExperience';
+
+import { Button, CustomText, FormInput, HeaderNavigation } from '../../components';
+import CheckBox from '../../components/CheckBox';
 import QuestionModal from '../../components/modals/QuestionModal';
-import { NavigationProps } from '../../types';
+import FormDropdown from '../../components/FormDropdown';
+
+import ScreenLoading from '../ScreenLoading';
+import { Layout } from '../../styles';
+import { COLORS, SPACES } from '../../styles/Theme';
+import { Experience } from '../../models';
+import { MONTHS, YEARS, findMonthByLabel, findYearByValue } from '../../utils/enums';
 
 const EditExperience = () => {
   const route = useRoute();
@@ -27,28 +30,36 @@ const EditExperience = () => {
     formState: { errors },
     reset,
     setValue,
+    watch,
   } = useForm({
     defaultValues: {
       title: '',
       companyName: '',
       locationName: '',
       currentWorkplace: false,
-      startDate: '2020-01-01',
-      endDate: '2022-01-01',
+      startMonth: null as any,
+      endMonth: null as any,
+      startYear: null as any,
+      endYear: null as any,
     },
   });
 
   const { mutate: editExperience, isPending: isEditExperiencePending } = useEditExperience();
-  const { mutate: deleteExperience, isPending: isDeleteExperiencePending } = useDeleteExperience();
+  const { mutate: deleteExperience } = useDeleteExperience();
 
   const onSubmit = async (data: {
     title: string;
     companyName: string;
     locationName: string;
     currentWorkplace: boolean;
-    startDate: string;
-    endDate: string;
+    startMonth: any;
+    endMonth: any;
+    startYear: any;
+    endYear: any;
   }) => {
+    const startDate = `${data.startYear.value}-${data.startMonth.value}-01`;
+    const endDate = `${data.endYear.value}-${data.endMonth.value}-01`;
+
     editExperience(
       {
         _id: experience._id,
@@ -56,12 +67,13 @@ const EditExperience = () => {
         companyName: data.companyName,
         locationName: data.locationName,
         currentWorkplace: data.currentWorkplace,
-        startDate: data.startDate,
-        endDate: data.endDate,
+        startDate: startDate,
+        endDate: endDate,
       },
       {
         onSuccess: () => {
           reset();
+          navigation.goBack();
         },
       }
     );
@@ -69,17 +81,23 @@ const EditExperience = () => {
 
   useEffect(() => {
     if (experience) {
+      const startMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(experience.startDate));
+      const startYear = new Date(experience.startDate).getFullYear();
+      const endMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(experience.endDate));
+      const endYear = new Date(experience.endDate).getFullYear();
+
       setValue('title', experience.title as string);
       setValue('companyName', experience.companyName as string);
       setValue('locationName', experience.locationName as string);
       setValue('currentWorkplace', experience.currentWorkplace as boolean);
-      setValue('startDate', experience.startDate as string);
-      setValue('endDate', experience.endDate as string);
+      setValue('startMonth', findMonthByLabel(startMonth));
+      setValue('endMonth', findMonthByLabel(endMonth));
+      setValue('startYear', findYearByValue(startYear));
+      setValue('endYear', findYearByValue(endYear));
     }
   }, [experience, setValue]);
 
   const handleDeleteAccount = () => {
-    console.log('EXPERIENCE >>>>>>', experience);
     deleteExperience(experience._id, {
       onSuccess: () => {
         setIsDeleteModalVisible(false);
@@ -154,6 +172,88 @@ const EditExperience = () => {
               )}
               name="currentWorkplace"
             />
+
+            <View style={[styles.monthContainer, SPACES['mTop-16']]}>
+              <View style={[styles.dropdownWrapper, styles.firstDropdown]}>
+                <Controller
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="Start month*"
+                      data={MONTHS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select month"
+                      onChange={onChange}
+                      isError={!!errors.startMonth}
+                    />
+                  )}
+                  name="startMonth"
+                />
+              </View>
+              <View style={styles.dropdownWrapper}>
+                <Controller
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="Start year*"
+                      data={YEARS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select year"
+                      onChange={onChange}
+                      isError={!!errors.startYear}
+                    />
+                  )}
+                  name="startYear"
+                />
+              </View>
+            </View>
+
+            <View style={[styles.monthContainer, watch('currentWorkplace') && { display: 'none' }]}>
+              <View style={[styles.dropdownWrapper, styles.firstDropdown]}>
+                <Controller
+                  control={control}
+                  rules={{ required: watch('currentWorkplace') ? false : true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="End month*"
+                      data={MONTHS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select month"
+                      onChange={onChange}
+                      isError={!!errors.endMonth}
+                    />
+                  )}
+                  name="endMonth"
+                />
+              </View>
+              <View style={styles.dropdownWrapper}>
+                <Controller
+                  control={control}
+                  rules={{ required: watch('currentWorkplace') ? false : true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="End year*"
+                      data={YEARS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select year"
+                      onChange={onChange}
+                      isError={!!errors.endYear}
+                    />
+                  )}
+                  name="endYear"
+                />
+              </View>
+            </View>
           </View>
 
           <Button title="Save" loading={isEditExperiencePending} onPress={handleSubmit(onSubmit)} />
@@ -180,6 +280,16 @@ const EditExperience = () => {
 const styles = StyleSheet.create({
   form: {
     marginBottom: 24,
+  },
+  monthContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  dropdownWrapper: {
+    width: '48%',
+  },
+  firstDropdown: {
+    marginRight: '4%',
   },
   btnDelete: {
     alignItems: 'center',

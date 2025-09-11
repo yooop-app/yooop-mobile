@@ -33,7 +33,6 @@ const styles = StyleSheet.create({
   },
   btnActive: {
     backgroundColor: COLORS.apricot,
-    // borderColor: COLORS.peach,
   },
   btnError: {
     borderColor: COLORS.red,

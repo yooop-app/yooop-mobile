@@ -1,13 +1,19 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadPhoto } from '../../components';
-import { Layout } from '../../styles';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
-import { COLORS } from '../../styles/Theme';
-import ScreenLoading from '../ScreenLoading';
+import { useNavigation } from '@react-navigation/native';
+
 import { useAddExperience } from '../../hooks/profile';
+
+import { Button, FormInput, HeaderNavigation } from '../../components';
 import CheckBox from '../../components/CheckBox';
+import FormDropdown from '../../components/FormDropdown';
+
+import ScreenLoading from '../ScreenLoading';
+import { Layout } from '../../styles';
+import { COLORS, SPACES } from '../../styles/Theme';
+import { MONTHS, YEARS } from '../../utils/enums';
 
 const AddExperience = () => {
   const {
@@ -15,18 +21,20 @@ const AddExperience = () => {
     handleSubmit,
     formState: { errors },
     reset,
-    setValue,
+    watch,
   } = useForm({
     defaultValues: {
       title: '',
       companyName: '',
       locationName: '',
       currentWorkplace: false,
-      startDate: '2020-01-01',
-      endDate: '2022-01-01',
+      startMonth: '',
+      endMonth: '',
+      startYear: '',
+      endYear: '',
     },
   });
-
+  const navigation = useNavigation();
   const { mutate: addExperience, isPending: isAddExperiencePending } = useAddExperience();
 
   const onSubmit = async (data: {
@@ -34,22 +42,27 @@ const AddExperience = () => {
     companyName: string;
     locationName: string;
     currentWorkplace: boolean;
-    startDate: string;
-    endDate: string;
+    startMonth: any;
+    endMonth: any;
+    startYear: any;
+    endYear: any;
   }) => {
-    console.log(data);
+    const startDate = `${data.startYear.value}-${data.startMonth.value}-01`;
+    const endDate = `${data.endYear.value}-${data.endMonth.value}-01`;
+
     addExperience(
       {
         title: data.title,
         companyName: data.companyName,
         locationName: data.locationName,
         currentWorkplace: data.currentWorkplace,
-        startDate: data.startDate,
-        endDate: data.endDate,
+        startDate: startDate,
+        endDate: endDate,
       },
       {
         onSuccess: () => {
           reset();
+          navigation.goBack();
         },
       }
     );
@@ -121,6 +134,88 @@ const AddExperience = () => {
               )}
               name="currentWorkplace"
             />
+
+            <View style={[styles.monthContainer, SPACES['mTop-16']]}>
+              <View style={[styles.dropdownWrapper, styles.firstDropdown]}>
+                <Controller
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="Start month*"
+                      data={MONTHS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select month"
+                      onChange={onChange}
+                      isError={errors.startMonth}
+                    />
+                  )}
+                  name="startMonth"
+                />
+              </View>
+              <View style={styles.dropdownWrapper}>
+                <Controller
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="Start year*"
+                      data={YEARS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select year"
+                      onChange={onChange}
+                      isError={errors.startYear}
+                    />
+                  )}
+                  name="startYear"
+                />
+              </View>
+            </View>
+
+            <View style={[styles.monthContainer, watch('currentWorkplace') && { display: 'none' }]}>
+              <View style={[styles.dropdownWrapper, styles.firstDropdown]}>
+                <Controller
+                  control={control}
+                  rules={{ required: watch('currentWorkplace') ? false : true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="End month*"
+                      data={MONTHS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select month"
+                      onChange={onChange}
+                      isError={errors.endMonth}
+                    />
+                  )}
+                  name="endMonth"
+                />
+              </View>
+              <View style={styles.dropdownWrapper}>
+                <Controller
+                  control={control}
+                  rules={{ required: watch('currentWorkplace') ? false : true }}
+                  render={({ field: { onChange, value } }) => (
+                    <FormDropdown
+                      label="End year*"
+                      data={YEARS}
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      placeholder="Select year"
+                      onChange={onChange}
+                      isError={errors.endYear}
+                    />
+                  )}
+                  name="endYear"
+                />
+              </View>
+            </View>
           </View>
 
           <Button title="Add Experience" loading={isAddExperiencePending} onPress={handleSubmit(onSubmit)} />
@@ -133,6 +228,17 @@ const AddExperience = () => {
 const styles = StyleSheet.create({
   form: {
     marginBottom: 24,
+    gap: 16,
+  },
+  monthContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  dropdownWrapper: {
+    width: '48%',
+  },
+  firstDropdown: {
+    marginRight: '4%',
   },
   btnDelete: {
     alignItems: 'center',
