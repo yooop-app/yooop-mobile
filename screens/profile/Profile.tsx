@@ -8,18 +8,28 @@ import avatar from '../../assets/images/avatar.png';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { useCallback, useState } from 'react';
 import add from '../../assets/images/add.png';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { mapUserProfile } from './mappers';
 import ScreenLoading from '../ScreenLoading';
 import { FlashList } from '@shopify/flash-list';
+import { NavigationProps } from '../../types/navigationTypes';
+import { Experience as ExperienceType } from '../../models/experience.model';
+import { useFetchExperiences } from '../../hooks/community/useFetchExperiences';
+import { useFetchUserPost } from '../../hooks/community/useFetchUserPost';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import { RootStackParamList } from '../../types/navigationTypes';
+import { useFetchUserDetails } from '../../hooks/community/useFetchUserDetails';
+import { Post, User } from '../../models';
 
-const PhotoModal = ({ isVisible, onPress }: { isVisible: boolean; onPress: (value: boolean) => void }) => (
+const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
     <TouchableOpacity style={styles.photoModalContainer} onPress={() => onPress(false)}>
-      <Image source={avatar} resizeMethod="resize" resizeMode="cover" style={styles.photoModalImage} />
+      <Image source={userImage ? { uri: userImage } : avatar} resizeMethod="resize" resizeMode="cover" style={styles.photoModalImage} />
     </TouchableOpacity>
   </Modal>
 );
+
+type ListItem = ExperienceType | Post;
 
 const Profile = () => {
   const [selectedTab, setSelectedTab] = useState<string>('Activity');
@@ -27,9 +37,16 @@ const Profile = () => {
   const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching, refetch: refetchProfile } = useFetchProfile();
   const user = mapUserProfile(profile);
 
+  const navigation = useNavigation<NavigationProps<'AddExperience'>>();
+  const { data: userDetails, isLoading: isUserDetailsLoading } = useFetchUserDetails(user?._id as string);
+  const { data: experiences, isLoading: isExperiencesLoading, refetch: refetchExperiences } = useFetchExperiences(user?._id as string);
+  const { data: userPosts, isLoading: isUserPostsLoading, refetch: refetchUserPosts } = useFetchUserPost(user?._id as string);
+
   useFocusEffect(
     useCallback(() => {
       refetchProfile();
+      refetchExperiences();
+      refetchUserPosts();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
   );
@@ -38,7 +55,7 @@ const Profile = () => {
     setSelectedTab(value);
   };
 
-  if (isProfilePending || isProfileFetching) {
+  if (isProfilePending || isProfileFetching || isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
       <SafeAreaView style={Layout.flex}>
         <Header title="My Profile" />
@@ -54,7 +71,7 @@ const Profile = () => {
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
       <Header title="My Profile" />
 
-      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} />
+      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={userDetails?.results?.user?.avatarUrl} />
 
       <FlashList
         contentContainerStyle={Layout.safePadding}
@@ -68,38 +85,48 @@ const Profile = () => {
                   colors={[COLORS.pink, COLORS.peach]}
                   style={styles.imageGradientContainer}>
                   <View style={styles.imageContainer}>
-                    <Image source={user.avatarUrl ? { uri: user.avatarUrl } : avatar} style={styles.image} />
+                    <Image
+                      source={userDetails?.results?.user?.avatarUrl ? { uri: userDetails?.results?.user?.avatarUrl } : avatar}
+                      style={styles.image}
+                    />
                   </View>
                 </LinearGradient>
               </TouchableOpacity>
             </View>
 
             <View style={[styles.centered, styles.info]}>
-              <CustomText style={styles.name}>{user.name}</CustomText>
-              <CustomText style={styles.location}>{user.locationName}</CustomText>
+              <CustomText style={styles.name}>{userDetails?.results?.user?.name}</CustomText>
+              <CustomText style={styles.location}>{userDetails?.results?.user?.locationName}</CustomText>
               <View style={SPACES['mTop-24']}>
-                <CustomText style={styles.role}>{user.industry}</CustomText>
-                <CustomText style={styles.role}>{user.industryRole}</CustomText>
+                <CustomText style={styles.role}>{userDetails?.results?.user?.industry}</CustomText>
+                <CustomText style={styles.role}>{userDetails?.results?.user?.industryRole}</CustomText>
               </View>
             </View>
 
             <View style={styles.section}>
               <CustomText style={styles.sectionTitle}>About</CustomText>
-              <CustomText style={styles.sectionText}>{user.bio}</CustomText>
+              <CustomText style={styles.sectionText}>{userDetails?.results?.user?.bio}</CustomText>
             </View>
 
             <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
 
             {selectedTab === 'Experiences' && (
-              <TouchableOpacity style={styles.addBtn} onPress={() => ''}>
+              <TouchableOpacity style={styles.addBtn} onPress={() => navigation.navigate('AddExperience')}>
                 <CustomText style={styles.addBtnText}>Add new</CustomText>
                 <Image source={add} style={Layout.icon16} />
               </TouchableOpacity>
             )}
           </>
         }
-        data={selectedTab === 'Activity' ? [0, 1, 2, 3, 4] : [5, 6, 7, 8, 9]}
-        renderItem={({}) => (selectedTab === 'Activity' ? <PostCard /> : <PostCard />)}
+        data={selectedTab === 'Activity' ? userPosts?.results : experiences?.results}
+        renderItem={({ item }: { item: ListItem }) => {
+          if (selectedTab === 'Activity') {
+            return <PostCard post={item as Post} />;
+          } else {
+            return <Experience experience={item as ExperienceType} />;
+          }
+        }}
+        keyExtractor={(item: ListItem) => item._id}
       />
     </SafeAreaView>
   );

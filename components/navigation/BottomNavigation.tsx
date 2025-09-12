@@ -3,7 +3,9 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { COLORS } from '../../styles/Theme';
 import { Community, Feed, Profile } from '../../screens';
 import BottomNavigationItem from './BottomNavigationItem';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
+import { FloatingActionButton } from '../index';
+import { useNavigation } from '@react-navigation/native';
 
 const BottomStack = createBottomTabNavigator();
 const CommunityStack = createNativeStackNavigator();
@@ -72,33 +74,42 @@ const NavigatorScreenOptions = {
 };
 
 const BottomNavigation = () => {
+  const navigation = useNavigation();
+
+  const handleAddPost = () => {
+    navigation.navigate('AddPost' as never);
+  };
+
   return (
-    <BottomStack.Navigator initialRouteName="CommunityTab" screenOptions={NavigatorScreenOptions}>
-      <BottomStack.Screen
-        name="CommunityTab"
-        component={CommunityStackScreens}
-        options={{
-          tabBarLabel: 'Community',
-          tabBarIcon: createTabBarIcon('Community'),
-        }}
-      />
-      <BottomStack.Screen
-        name="FeedTab"
-        component={FeedStackScreens}
-        options={{
-          tabBarLabel: 'Feed',
-          tabBarIcon: createTabBarIcon('Feed'),
-        }}
-      />
-      <BottomStack.Screen
-        name="ProfileTab"
-        component={ProfileStackScreens}
-        options={{
-          tabBarLabel: 'Profile',
-          tabBarIcon: createTabBarIcon('Profile'),
-        }}
-      />
-    </BottomStack.Navigator>
+    <View style={{ flex: 1 }}>
+      <BottomStack.Navigator initialRouteName="CommunityTab" screenOptions={NavigatorScreenOptions}>
+        <BottomStack.Screen
+          name="CommunityTab"
+          component={CommunityStackScreens}
+          options={{
+            tabBarLabel: 'Community',
+            tabBarIcon: createTabBarIcon('Community'),
+          }}
+        />
+        <BottomStack.Screen
+          name="FeedTab"
+          component={FeedStackScreens}
+          options={{
+            tabBarLabel: 'Feed',
+            tabBarIcon: createTabBarIcon('Feed'),
+          }}
+        />
+        <BottomStack.Screen
+          name="ProfileTab"
+          component={ProfileStackScreens}
+          options={{
+            tabBarLabel: 'Profile',
+            tabBarIcon: createTabBarIcon('Profile'),
+          }}
+        />
+      </BottomStack.Navigator>
+      <FloatingActionButton onPress={handleAddPost} />
+    </View>
   );
 };
 

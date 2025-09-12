@@ -1,6 +1,6 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Post, User } from '../models';
+import { Post, Experience } from '../models';
 
 export type DeviceStackParamList = {
   Community: undefined;
@@ -23,8 +23,9 @@ export type RootStackParamList = {
   ResetPassword: undefined;
   Redirects: undefined;
   BottomNavigation: NavigatorScreenParams<BottomTabParamList>;
-  PublicProfile: { user: User['_id'] };
-  Profile: {id: string};
+  // todo change to id
+  PublicProfile: { user: string };
+  Profile: { id: string };
   Header: undefined;
   HeaderNavigation: undefined;
   Terms: undefined;
@@ -33,6 +34,9 @@ export type RootStackParamList = {
   ChangePassword: undefined;
   CreatePost: undefined;
   CreateEvent: undefined;
+  AddExperience: undefined;
+  EditExperience: { experience: Experience };
+  AddPost: undefined;
   JobDetails: { post: Post };
   FundingDetails: { post: Post };
   EventDetails: { postId: string };

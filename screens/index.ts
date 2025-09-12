@@ -3,10 +3,11 @@ import { Landing, Register, Login, ForgotPassword, ForgotPasswordSuccess, ResetP
 import ScreenLoading from './ScreenLoading';
 import Redirects from './Redirects';
 import { Community } from './community';
+import { Profile, EditProfile, ChangePassword, Settings, EditExperience, AddExperience } from './profile';
 import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
-import { Profile, EditProfile, Settings, ChangePassword } from './profile';
 import Terms from './Terms';
 import { CreatePost, CreateEvent } from './create';
+import PublicProfile from './public/PublicProfile';
 
 export {
   SplashScreen,
@@ -30,4 +31,7 @@ export {
   Terms,
   CreatePost,
   CreateEvent,
+  PublicProfile,
+  AddExperience,
+  EditExperience,
 };

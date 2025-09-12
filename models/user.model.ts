@@ -10,4 +10,5 @@ export interface User {
   locationName?: string;
   createdAt?: string;
   updatedAt?: string;
+  locationName?: string;
 }

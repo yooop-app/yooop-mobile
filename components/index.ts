@@ -10,10 +10,12 @@ import TabSwitch from './TabSwitch';
 import Experience from './Experience';
 import { PostCard, PostAuthor, PostTag, PostEventInfo, PostActions, JobCard, FundingCard, EventCard } from './post';
 import UploadPhoto from './UploadPhoto';
+import UploadMedia from './UploadMedia';
 import ChipGroup from './ChipGroup';
+import FloatingActionButton from './FloatingActionButton';
 import EmptyState from './EmptyState';
 import UserCard from './UserCard';
-import { AttendeesModal } from './modals';
+import { AttendeesModal, QuestionModal } from './modals';
 
 export {
   Button,
@@ -37,8 +39,11 @@ export {
   EventCard,
   PostActions,
   UploadPhoto,
+  UploadMedia,
   ChipGroup,
+  FloatingActionButton,
   EmptyState,
   UserCard,
-  AttendeesModal
+  AttendeesModal,
+  QuestionModal
 };

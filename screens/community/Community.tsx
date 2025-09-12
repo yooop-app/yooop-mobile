@@ -1,19 +1,21 @@
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomText, FormInput, Header, PostCard } from '../../components';
-import { Layout } from '../../styles';
-import { View } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useState } from 'react';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { FlashList } from '@shopify/flash-list';
+
 import { useFetchUsers } from '../../hooks/community/useFetchUsers';
-import UserCard from '../../components/UserCard';
+
 import { User } from '../../models';
+
+import { FormInput, Header } from '../../components';
+import { Layout } from '../../styles';
+import UserCard from '../../components/UserCard';
 
 const Community = () => {
   const [search, setSearch] = useState('');
   const { data: users } = useFetchUsers(search);
 
-  console.log(users);
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
       <Header title="Community" />

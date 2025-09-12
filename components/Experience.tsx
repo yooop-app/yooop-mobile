@@ -1,22 +1,39 @@
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useAtomValue } from 'jotai';
+
 import { COLORS, SPACES } from '../styles/Theme';
 import CustomText from './CustomText';
-import edit from '../assets/images/edit.png';
 import { Layout } from '../styles';
-import briefcase from '../assets/images/briefcase.png';
-import { useAtomValue } from 'jotai';
 import { sessionStore } from '../store/SessionStore';
+import { NavigationProps } from '../types/navigationTypes';
+
 import { Experience as ExperienceType } from '../models/experience.model';
+
+import briefcase from '../assets/images/briefcase.png';
+import edit from '../assets/images/edit.png';
 
 interface ExperienceProps {
   experience: ExperienceType;
 }
 
 const Experience = ({ experience }: ExperienceProps) => {
+  const navigation = useNavigation<NavigationProps<'EditExperience'>>();
   const currentUser = useAtomValue(sessionStore);
-  const isOwnExperience = currentUser?._id === experience?.user?._id;
+  const isOwnExperience = currentUser?._id === experience?.user;
 
-  console.log('Experience', experience);
+  const handleExperienceDate = (startDate: string, endDate: string) => {
+    const startMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(startDate));
+    const startYear = new Date(startDate).getFullYear();
+    const endMonth = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(endDate));
+    const endYear = new Date(endDate).getFullYear();
+
+    if (experience?.currentWorkplace) {
+      return `${startMonth} ${startYear} - Present`;
+    } else {
+      return `${startMonth} ${startYear} - ${endMonth} ${endYear}`;
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -25,17 +42,15 @@ const Experience = ({ experience }: ExperienceProps) => {
           <Image source={briefcase} style={Layout.icon24} />
         </View>
         <View style={SPACES['mLeft-16']}>
-          <CustomText style={styles.title}>{experience?.user?.industryRole}</CustomText>
+          <CustomText style={styles.title}>{experience?.title}</CustomText>
           <CustomText style={[styles.text, styles.black]}>{experience?.companyName}</CustomText>
-          <CustomText style={styles.text}>
-            {experience?.startDate} - {experience?.currentWorkplace ? 'Present' : experience?.endDate}
-          </CustomText>
+          <CustomText style={styles.text}>{handleExperienceDate(experience?.startDate, experience?.endDate)}</CustomText>
           <CustomText style={styles.text}>{experience?.locationName}</CustomText>
         </View>
       </View>
 
       {isOwnExperience && (
-        <TouchableOpacity onPress={() => ''}>
+        <TouchableOpacity onPress={() => navigation.navigate('EditExperience', { experience })}>
           <Image source={edit} style={Layout.icon24} />
         </TouchableOpacity>
       )}

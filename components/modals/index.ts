@@ -1,3 +1,4 @@
 import AttendeesModal from './AttendeesModal';
+import QuestionModal from './QuestionModal';
 
-export { AttendeesModal };
+export { AttendeesModal, QuestionModal };

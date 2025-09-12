@@ -3,7 +3,7 @@ import { COLORS } from '../../styles/Theme';
 import CustomText from '../CustomText';
 import PostAuthor from './PostAuthor';
 import PostActions from './PostActions';
-import { Post } from '../../models';
+import { Post, User } from '../../models';
 
 interface PostCardProps {
   post: Post;
@@ -14,34 +14,22 @@ const PostCard = ({ post }: PostCardProps) => {
     <View style={styles.container}>
       <PostAuthor
         category={post.type}
-        authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post?.author?.name}
-        authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post?.author?.avatarUrl}
+        authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post.author?.name}
+        authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post.author?.avatarUrl}
         timestamp={post.createdAt}
       />
-      <CustomText style={styles.title}>
-        {post.title}
-      </CustomText>
+      <CustomText style={styles.title}>{post.title}</CustomText>
 
       {post.mediaUrls && post.mediaUrls.length > 0 ? (
-        <Image
-          source={{ uri: post.mediaUrls[0] }}
-          style={styles.image}
-          resizeMode="cover"
-        />
+        <Image source={{ uri: post.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
       ) : (
         <View style={styles.image} />
       )}
 
-      <CustomText style={styles.text}>
-        {post.content}
-      </CustomText>
+      <CustomText style={styles.text}>{post.content}</CustomText>
 
       <View style={styles.separator} />
-      <PostActions
-        likes={post.likeCount}
-        comments={post.commentCount}
-        shares={post.repostsBy?.length || 0}
-      />
+      <PostActions likes={post.likeCount} comments={post.commentCount} shares={post.repostsBy?.length || 0} />
     </View>
   );
 };

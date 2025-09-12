@@ -1,25 +1,28 @@
-import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Layout } from '../../styles';
-import { CustomText, Experience, Header, PostCard, TabSwitch } from '../../components';
-
-import LinearGradient from 'react-native-linear-gradient';
-import avatar from '../../assets/images/avatar.png';
-import { COLORS, SPACES } from '../../styles/Theme';
 import { useState } from 'react';
 import { useRoute } from '@react-navigation/native';
-
-import { FlashList } from '@shopify/flash-list';
+import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp } from '@react-navigation/native';
-import { RootStackParamList } from '../../types/navigationTypes';
-import arrowLeft from '../../assets/images/arrow_left.png';
-import { NavigationProps } from '../../types';
+import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
+import { FlashList } from '@shopify/flash-list';
+
 import { useFetchUserDetails } from '../../hooks/community/useFetchUserDetails';
-import ScreenLoading from '../ScreenLoading';
 import { useFetchExperiences } from '../../hooks/community/useFetchExperiences';
 import { useFetchUserPost } from '../../hooks/community/useFetchUserPost';
+
+import { Layout } from '../../styles';
+import { CustomText, Experience, PostCard, TabSwitch } from '../../components';
+import { COLORS, SPACES } from '../../styles/Theme';
+import { RootStackParamList } from '../../types/navigationTypes';
+import { NavigationProps } from '../../types';
+import ScreenLoading from '../ScreenLoading';
+
+import avatar from '../../assets/images/avatar.png';
+import arrowLeft from '../../assets/images/arrow_left.png';
+
 import { Experience as ExperienceType } from '../../models/experience.model';
+import { Post, User } from '../../models';
 
 const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
@@ -31,7 +34,7 @@ const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onP
 
 type PublicProfileRouteProp = RouteProp<RootStackParamList, 'PublicProfile'>;
 
-type ListItem = ExperienceType | any;
+type ListItem = ExperienceType | Post;
 
 const PublicProfile = () => {
   const route = useRoute<PublicProfileRouteProp>();
@@ -106,8 +109,7 @@ const PublicProfile = () => {
         data={selectedTab === 'Activity' ? userPosts?.results : experiences?.results}
         renderItem={({ item }: { item: ListItem }) => {
           if (selectedTab === 'Activity') {
-            // return <PostCard post={item} />;
-            return <PostCard />;
+            return <PostCard post={item as Post} />;
           } else {
             return <Experience experience={item as ExperienceType} />;
           }

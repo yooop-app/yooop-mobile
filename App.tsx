@@ -21,12 +21,15 @@ import {
   Settings,
   SplashScreen,
   Terms,
-  ChangePassword, 
+  PublicProfile,
+  AddExperience,
+  EditExperience,
+  ChangePassword,
   JobDetails,
   FundingDetails,
-  EventDetails
+  EventDetails,
+  AddPost
 } from './screens';
-import PublicProfile from './screens/public/PublicProfile';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomNavigation } from './components';
@@ -68,6 +71,9 @@ const AppStackScreens = () => (
     <AppStack.Screen name="FundingDetails" component={FundingDetails} />
     <AppStack.Screen name="EventDetails" component={EventDetails} />
 
+    <AppStack.Screen name="AddExperience" component={AddExperience} />
+    <AppStack.Screen name="EditExperience" component={EditExperience} />
+    <AppStack.Screen name="AddPost" component={AddPost} />
   </AppStack.Navigator>
 );
 
