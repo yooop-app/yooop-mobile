@@ -3,8 +3,8 @@ import { Landing, Register, Login, ForgotPassword, ForgotPasswordSuccess, ResetP
 import ScreenLoading from './ScreenLoading';
 import Redirects from './Redirects';
 import { Community } from './community';
-import { Feed } from './feed';
-import { Profile, EditProfile, Settings, EditExperience, AddExperience } from './profile';
+import { Profile, EditProfile, ChangePassword, Settings, EditExperience, AddExperience } from './profile';
+import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
 import Terms from './Terms';
 import { CreatePost, CreateEvent } from './create';
 import PublicProfile from './public/PublicProfile';
@@ -21,9 +21,13 @@ export {
   Redirects,
   Community,
   Feed,
+  JobDetails,
+  FundingDetails,
+  EventDetails,
   Profile,
   EditProfile,
   Settings,
+  ChangePassword,
   Terms,
   CreatePost,
   CreateEvent,

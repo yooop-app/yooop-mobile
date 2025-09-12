@@ -2,10 +2,8 @@ import React, { JSX } from 'react';
 import { ActivityIndicator, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import CustomText from '../CustomText';
 import { COLORS, SPACES } from '../../styles/Theme';
-import LinearGradient from 'react-native-linear-gradient';
 import FormInput from '../FormInput';
 import { Controller, useForm } from 'react-hook-form';
-import { Enums } from '../../utils';
 import Button from '../Button';
 
 interface QuestionModalProps {

@@ -52,15 +52,26 @@ const PostEventInfo = ({ post }: PostEventInfoProps) => {
       <View style={[styles.infoContent, SPACES['mBottom-0']]}>
         <Image source={eventPeople} style={Layout.icon16} />
 
-        <View style={SPACES['mLeft-8']}>
+        <View style={[SPACES['mLeft-8'], Layout.row, Layout.alignCenter]}>
           <CustomText style={styles.infoText}>
-            {post.availableSeats ? `Available seats: ${post.availableSeats}` : 'Seats TBD'}
-            {post.attendees && post.attendees.length > 0 && (
-              <CustomText style={[styles.infoText, { color: COLORS.midGray }]}>
-                {` • ${post.attendees.length} attending`}
-              </CustomText>
-            )}
+            {post.availableSeats ? `Total seats: ${post.availableSeats}` : 'TBD'}
           </CustomText>
+          {post.availableSeats && post.attendees && post.attendees.length > 0 && (
+            <>
+              <View style={styles.dot} />
+              <CustomText style={styles.infoText}>
+                {`Available seats: ${post.availableSeats - post.attendees.length}`}
+              </CustomText>
+            </>
+          )}
+          {post.attendees && post.attendees.length > 0 && (
+            <>
+              <View style={styles.dot} />
+              <CustomText style={[styles.infoText, { color: COLORS.midGray }]}>
+                {post.attendees.length} attending
+              </CustomText>
+            </>
+          )}
         </View>
       </View>
     </View>

@@ -22,19 +22,8 @@ const getPosts = async (params?: PostsQueryParams): Promise<PostsResponse> => {
     const queryString = queryParams.toString();
     const url = queryString ? `/posts?${queryString}` : '/posts';
     
-    console.log('=== API CALL ===');
-    console.log('URL:', url);
-    console.log('Params:', params);
-    console.log('================');
-    
     const res = await API.get(url);
-    console.log('=== API RESPONSE ===');
-    console.log('Full response:', res);
-    console.log('Response status:', res?.status);
-    console.log('Response data:', res?.data);
-    console.log('Data type:', typeof res?.data);
-    console.log('Data length:', Array.isArray(res?.data) ? res?.data.length : 'Not an array');
-    console.log('=====================');
+
     return res?.data;
   } catch (error) {
     const axiosError = error as AxiosError<{ errorCode?: number }>;
