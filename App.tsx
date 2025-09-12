@@ -21,13 +21,16 @@ import {
   Settings,
   SplashScreen,
   Terms,
+  ChangePassword, 
+  JobDetails,
+  FundingDetails,
+  EventDetails
 } from './screens';
 import PublicProfile from './screens/public/PublicProfile';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomNavigation } from './components';
 import { StatusBar } from 'react-native';
-import ChangePassword from './screens/profile/ChangePassword';
 
 const queryClient = new QueryClient();
 
@@ -61,6 +64,10 @@ const AppStackScreens = () => (
     <AppStack.Screen name="CreatePost" component={CreatePost} />
     <AppStack.Screen name="CreateEvent" component={CreateEvent} />
     <AppStack.Screen name="PublicProfile" component={PublicProfile} />
+    <AppStack.Screen name="JobDetails" component={JobDetails} />
+    <AppStack.Screen name="FundingDetails" component={FundingDetails} />
+    <AppStack.Screen name="EventDetails" component={EventDetails} />
+
   </AppStack.Navigator>
 );
 

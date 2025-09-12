@@ -1,18 +1,26 @@
-import { StyleSheet, View, Image } from 'react-native';
+import { StyleSheet, View, Image, TouchableOpacity } from 'react-native';
 import { COLORS } from '../../styles/Theme';
 import CustomText from '../CustomText';
 import PostAuthor from './PostAuthor';
 import PostEventInfo from './PostEventInfo';
 import PostActions from './PostActions';
 import { Post } from '../../models';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../../types/navigationTypes';
 
 interface EventCardProps {
   post: Post;
 }
 
 const EventCard = ({ post }: EventCardProps) => {
+  const navigation = useNavigation<NavigationProps<'EventDetails'>>();
+
+  const handlePress = () => {
+    navigation.navigate('EventDetails', { postId: post._id });
+  };
+
   return (
-    <View style={styles.container}>
+    <TouchableOpacity style={styles.container} onPress={handlePress} activeOpacity={0.7}>
       <PostAuthor 
         category={post.type}
         authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post?.author?.name}
@@ -33,7 +41,7 @@ const EventCard = ({ post }: EventCardProps) => {
         <View style={styles.image} />
       )}
       
-      <CustomText style={styles.text}>
+      <CustomText style={styles.text} numberOfLines={5}>
         {post.content}
       </CustomText>
 
@@ -44,7 +52,7 @@ const EventCard = ({ post }: EventCardProps) => {
         comments={post.commentCount}
         shares={post.repostsBy?.length || 0}
       />
-    </View>
+    </TouchableOpacity>
   );
 };
 

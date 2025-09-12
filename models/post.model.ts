@@ -10,9 +10,11 @@ export interface Post {
   content: string;
   mediaUrls?: string[];
   videoUrl?: string;
+  logoUrl?: string;
+  companyName?: string;
 
-  startDate?: string;
-  endDate?: string;
+  startDate?: any;
+  endDate?: any;
   startTime?: string;
   endTime?: string;
   eventType?: 'On site' | 'Online' | 'Hybrid';

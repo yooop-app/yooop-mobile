@@ -7,6 +7,7 @@ export interface User {
   resetToken?: string;
   industry?: string;
   industryRole?: string;
+  locationName?: string;
   createdAt?: string;
   updatedAt?: string;
 }

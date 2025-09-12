@@ -43,10 +43,6 @@ const PublicProfile = () => {
   const { data: experiences, isLoading: isExperiencesLoading } = useFetchExperiences(userId as string);
   const { data: userPosts, isLoading: isUserPostsLoading } = useFetchUserPost(userId as string);
 
-  console.log('USER DETAILS', userDetails);
-  console.log('EXPERIENCES', experiences);
-  console.log('USER POSTS', userPosts);
-
   const handleTabSwitch = (value: string) => {
     setSelectedTab(value);
   };

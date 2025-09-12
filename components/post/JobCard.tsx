@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View, TouchableOpacity } from 'react-native';
 import { COLORS, SPACES } from '../../styles/Theme.ts';
 import CustomText from '../CustomText.tsx';
 import { Layout } from '../../styles';
@@ -7,38 +7,44 @@ import mapPin from '../../assets/images/event_location.png';
 import PostTag from './PostTag.tsx';
 import { Post } from '../../models';
 import { getTimeAgo } from '../../utils';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../../types/navigationTypes';
 
 interface JobCardProps {
   post: Post;
 }
 
 const JobCard = ({ post }: JobCardProps) => {
-  return (
-    <View style={styles.container}>
-      <View style={[Layout.row, Layout.alignStart, Layout.justifyBetween, SPACES['mBottom-16']]}>
+  const navigation = useNavigation<NavigationProps<'JobDetails'>>();
 
+  const handlePress = () => {
+    navigation.navigate('JobDetails', { post });
+  };
+
+  return (
+    <TouchableOpacity style={styles.container} onPress={handlePress} activeOpacity={0.7}>
+      <View style={[Layout.row, Layout.alignStart, Layout.justifyBetween, SPACES['mBottom-16']]}>
         <View style={[Layout.row, Layout.alignCenter]}>
           <Image
-            source={post.mediaUrls ? { uri: post.mediaUrls[0] } : jobIcon}
+            source={post.logoUrl ? { uri: post.logoUrl } : jobIcon}
             style={styles.image}
             resizeMode="contain"
           />
 
           <View style={SPACES['mLeft-12']}>
-            <CustomText style={styles.name}>{post.title}</CustomText>
+            <CustomText style={styles.name}>{post.companyName}</CustomText>
             <CustomText style={styles.timestamp}>{getTimeAgo(post.createdAt)}</CustomText>
           </View>
         </View>
 
         <PostTag category='job'/>
-
       </View>
       <CustomText style={styles.name}>{post.title}</CustomText>
       <View style={[Layout.row, Layout.alignCenter, SPACES['mTop-8']]}>
         <Image source={mapPin} style={[styles.imageLocation, SPACES['mRight-4']]}/>
         <CustomText style={styles.location}>{post.locationName || 'Location not specified'}</CustomText>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
@@ -65,7 +71,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: COLORS.lightGray,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.lightGray,
   },
   name: {
     fontFamily: 'PlusJakartaSans-Bold',
