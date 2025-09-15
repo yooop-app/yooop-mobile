@@ -7,9 +7,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { FlashList } from '@shopify/flash-list';
 
-import { useFetchUserDetails } from '../../hooks/community/useFetchUserDetails';
-import { useFetchExperiences } from '../../hooks/community/useFetchExperiences';
-import { useFetchUserPost } from '../../hooks/community/useFetchUserPost';
+import { useFetchUserDetails, useFetchExperiences, useFetchUserPost } from '../../hooks/profile/';
 
 import { Layout } from '../../styles';
 import { CustomText, Experience, PostCard, TabSwitch } from '../../components';
@@ -22,7 +20,7 @@ import avatar from '../../assets/images/avatar.png';
 import arrowLeft from '../../assets/images/arrow_left.png';
 
 import { Experience as ExperienceType } from '../../models/experience.model';
-import { Post, User } from '../../models';
+import { Post } from '../../models';
 
 const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>

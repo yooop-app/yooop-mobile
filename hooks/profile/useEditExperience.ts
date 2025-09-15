@@ -1,6 +1,5 @@
 import { API } from '../../services';
 import { useMutation } from '@tanstack/react-query';
-import { Experience } from '../../models';
 import { AxiosError } from 'axios';
 
 interface EditExperienceProps {

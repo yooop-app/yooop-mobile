@@ -1,12 +1,12 @@
 import { View, ScrollView, Image, StyleSheet } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomText, EmptyState, HeaderNavigation } from '../../components';
+import { CustomText, HeaderNavigation } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../types/navigationTypes';
 import { getTimeAgo } from '../../utils';
-import jobIcon from '../../assets/images/job_icon.png'; 
+import jobIcon from '../../assets/images/job_icon.png';
 import { NavigationProps } from '../../types';
 
 type FundingDetailsRouteProp = RouteProp<RootStackParamList, 'FundingDetails'>;

@@ -6,7 +6,7 @@ import { Community } from './community';
 import { Profile, EditProfile, ChangePassword, Settings, EditExperience, AddExperience } from './profile';
 import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
 import Terms from './Terms';
-import { CreatePost, CreateEvent } from './create';
+import { AddPost } from './post';
 import PublicProfile from './public/PublicProfile';
 
 export {
@@ -29,9 +29,8 @@ export {
   Settings,
   ChangePassword,
   Terms,
-  CreatePost,
-  CreateEvent,
   PublicProfile,
   AddExperience,
   EditExperience,
+  AddPost
 };

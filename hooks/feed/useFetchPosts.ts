@@ -13,15 +13,14 @@ interface PostsQueryParams {
 
 const getPosts = async (params?: PostsQueryParams): Promise<PostsResponse> => {
   try {
-    // Build query string
     const queryParams = new URLSearchParams();
     if (params?.type && params.type !== 'all') {
       queryParams.append('type', params.type);
     }
-    
+
     const queryString = queryParams.toString();
     const url = queryString ? `/posts?${queryString}` : '/posts';
-    
+
     const res = await API.get(url);
 
     return res?.data;
@@ -41,10 +40,10 @@ const getPosts = async (params?: PostsQueryParams): Promise<PostsResponse> => {
 };
 
 export const useFetchPosts = (params?: PostsQueryParams) => {
-  return useQuery<PostsResponse>({ 
-    queryKey: ['posts', params], 
-    queryFn: () => getPosts(params), 
-    refetchOnWindowFocus: true, 
-    refetchOnMount: true 
+  return useQuery<PostsResponse>({
+    queryKey: ['posts', params],
+    queryFn: () => getPosts(params),
+    refetchOnWindowFocus: true,
+    refetchOnMount: true
   });
 };

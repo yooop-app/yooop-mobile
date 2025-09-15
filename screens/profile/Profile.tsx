@@ -14,11 +14,11 @@ import ScreenLoading from '../ScreenLoading';
 import { FlashList } from '@shopify/flash-list';
 import { NavigationProps } from '../../types/navigationTypes';
 import { Experience as ExperienceType } from '../../models/experience.model';
-import { useFetchExperiences } from '../../hooks/community/useFetchExperiences';
-import { useFetchUserPost } from '../../hooks/community/useFetchUserPost';
+import { useFetchExperiences } from '../../hooks/profile/useFetchExperiences.ts';
+import { useFetchUserPost } from '../../hooks/profile/useFetchUserPost.ts';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../types/navigationTypes';
-import { useFetchUserDetails } from '../../hooks/community/useFetchUserDetails';
+import { useFetchUserDetails } from '../../hooks/profile/useFetchUserDetails.ts';
 import { Post, User } from '../../models';
 
 const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
