@@ -1,3 +1,4 @@
-import AddPost from './AddPost';
+import CreatePost from './CreatePost';
+import EditPost from './EditPost';
 
-export { AddPost };
+export { CreatePost, EditPost };

@@ -5,11 +5,12 @@ import { Layout } from '../../styles';
 import { FlashList } from '@shopify/flash-list';
 import { useCallback, useState } from 'react';
 import { useFetchPosts } from '../../hooks/feed';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import ScreenLoading from '../ScreenLoading.tsx';
 import CustomText from '../../components/CustomText';
 import { Post } from '../../models';
 import { Utils } from '../../utils';
+import { NavigationProps } from '../../types/navigationTypes.ts';
 
 const Feed = () => {
   const [selectedType, setSelectedType] = useState<string>('all');
@@ -20,13 +21,14 @@ const Feed = () => {
     refetch: refetchPosts,
   } = useFetchPosts(selectedType === 'all' ? undefined : { type: selectedType });
   const posts: Post[] = postData?.results || [];
+  const navigation = useNavigation<NavigationProps<'Feed'>>();
 
   const renderItem = ({ item }: { item: Post }) => {
     const type = item.type || 'post';
 
     switch (type) {
       case 'post':
-        return <PostCard post={item} />;
+        return <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item._id })} post={item} />;
       case 'event':
         return <EventCard post={item} />;
       case 'job':
@@ -34,7 +36,7 @@ const Feed = () => {
       case 'funding':
         return <FundingCard post={item} />;
       default:
-        return <PostCard post={item} />;
+        return <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item._id })} post={item} />;
     }
   };
 
@@ -58,29 +60,31 @@ const Feed = () => {
   }
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <Header title="My Feed" />
-      <ChipGroup
-        scrollable
-        data={Utils.postTypes}
-        itemKey="title"
-        itemValue="value"
-        selected={selectedType}
-        onSelect={(value: any) => {
-          setSelectedType(value);
-        }}
-      />
-      <FlashList
-        contentContainerStyle={Layout.safePadding}
-        data={posts}
-        renderItem={renderItem}
-        ListEmptyComponent={
-          <View style={{ padding: 20, alignItems: 'center' }}>
-            <CustomText>No posts found</CustomText>
-          </View>
-        }
-      />
-    </SafeAreaView>
+    <>
+      <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
+        <Header title="My Feed" />
+        <ChipGroup
+          scrollable
+          data={Utils.postTypes}
+          itemKey="title"
+          itemValue="value"
+          selected={selectedType}
+          onSelect={(value: any) => {
+            setSelectedType(value);
+          }}
+        />
+        <FlashList
+          contentContainerStyle={Layout.safePadding}
+          data={posts}
+          renderItem={renderItem}
+          ListEmptyComponent={
+            <View style={[Layout.safePadding, Layout.alignCenter]}>
+              <CustomText>No posts found</CustomText>
+            </View>
+          }
+        />
+      </SafeAreaView>
+    </>
   );
 };
 

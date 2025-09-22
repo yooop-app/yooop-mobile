@@ -57,7 +57,7 @@ const AndroidPicker = ({
         </View>
       </LinearGradient>
 
-      <Image source={editPhoto} style={Layout.icon24} />
+      <Image source={editPhoto} style={styles.icon} />
     </TouchableOpacity>
     <Picker
       ref={pickerRef}
@@ -66,10 +66,10 @@ const AndroidPicker = ({
       onValueChange={option => {
         switch (option) {
           case 'Camera':
-            onChooseCamera;
+            onChooseCamera();
             break;
           case 'Gallery':
-            onChooseGallery;
+            onChooseGallery();
             break;
         }
       }}>
@@ -82,13 +82,13 @@ const AndroidPicker = ({
 
 interface UploadPhotoProps {
   initPhoto?: string;
-  onSubmit?: (value: string) => void;
+  onSubmit: (value: string) => void;
 }
 
 const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
   const [photo, setPhoto] = useState<string>('');
   const picker = useRef<Picker<string | null>>(null);
-  const { mutate: uploadPhoto, isPending: isUploadPhotoPending } = useUploadPhoto();
+  const { mutate: uploadPhoto } = useUploadPhoto();
 
   useEffect(() => {
     if (initPhoto) {
@@ -149,11 +149,26 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
           const response = await launchImageLibrary({ mediaType: 'photo', maxWidth: 600, maxHeight: 600 });
 
           if (response.didCancel !== true) {
-            // const uploadedImage = await UploadService.upload(response.assets[0]);
-            // if (uploadedImage) {
-            //   setPhoto(() => uploadedImage.results);
-            //   onSubmit(uploadedImage.results);
-            // }
+            const asset = response?.assets?.[0];
+            const fileUri = asset?.uri;
+            const fileName = asset?.fileName;
+            const type = asset?.type;
+
+            const formData = new FormData();
+            formData.append('file', {
+              uri: fileUri,
+              name: fileName,
+              type,
+            } as any);
+
+            uploadPhoto(formData as any, {
+              onSuccess: res => {
+                if (res?.results) {
+                  setPhoto(res.results);
+                  onSubmit(res.results);
+                }
+              },
+            });
           }
         }
 
@@ -165,12 +180,6 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
         const response = await launchImageLibrary({ mediaType: 'photo', maxWidth: 600, maxHeight: 600 });
 
         if (response.didCancel !== true) {
-          // const uploadedImage = await UploadService.upload(response.assets[0]);
-          // if (uploadedImage) {
-          //   setPhoto(() => uploadedImage.results);
-          //   onSubmit(uploadedImage.results);
-          // }
-
           const asset = response?.assets?.[0];
           const fileUri = asset?.uri;
           const fileName = asset?.fileName;
@@ -187,6 +196,7 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
             onSuccess: res => {
               if (res?.results) {
                 setPhoto(res.results);
+                onSubmit(res.results);
               }
             },
           });
@@ -205,11 +215,26 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
         const response = await launchImageLibrary({ mediaType: 'photo', maxWidth: 600, maxHeight: 600 });
 
         if (response.didCancel !== true) {
-          // const uploadedImage = await UploadService.upload(response.assets[0]);
-          // if (uploadedImage) {
-          //   setPhoto(() => uploadedImage.results);
-          //   onSubmit(uploadedImage.results);
-          // }
+          const asset = response?.assets?.[0];
+          const fileUri = asset?.uri;
+          const fileName = asset?.fileName;
+          const type = asset?.type;
+
+          const formData = new FormData();
+          formData.append('file', {
+            uri: fileUri,
+            name: fileName,
+            type,
+          } as any);
+
+          uploadPhoto(formData as any, {
+            onSuccess: res => {
+              if (res?.results) {
+                setPhoto(res.results);
+                onSubmit(res.results);
+              }
+            },
+          });
         }
       }
     }
@@ -230,11 +255,26 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
           // Camera unavailable modal
         } else {
           if (response.didCancel !== true) {
-            // const uploadedImage = await UploadService.upload(response.assets[0]);
-            // if (uploadedImage) {
-            //   setPhoto(() => uploadedImage.results);
-            //   onSubmit(uploadedImage.results);
-            // }
+            const asset = response?.assets?.[0];
+            const fileUri = asset?.uri;
+            const fileName = asset?.fileName;
+            const type = asset?.type;
+
+            const formData = new FormData();
+            formData.append('file', {
+              uri: fileUri,
+              name: fileName,
+              type,
+            } as any);
+
+            uploadPhoto(formData as any, {
+              onSuccess: res => {
+                if (res?.results) {
+                  setPhoto(res.results);
+                  onSubmit(res.results);
+                }
+              },
+            });
           }
         }
       }
@@ -252,11 +292,26 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
           // Camera unavailable modal
         } else {
           if (response.didCancel !== true) {
-            // const uploadedImage = await UploadService.upload(response.assets[0]);
-            // if (uploadedImage) {
-            //   setPhoto(() => uploadedImage.results);
-            //   onSubmit(uploadedImage.results);
-            // }
+            const asset = response?.assets?.[0];
+            const fileUri = asset?.uri;
+            const fileName = asset?.fileName;
+            const type = asset?.type;
+
+            const formData = new FormData();
+            formData.append('file', {
+              uri: fileUri,
+              name: fileName,
+              type,
+            } as any);
+
+            uploadPhoto(formData as any, {
+              onSuccess: res => {
+                if (res?.results) {
+                  setPhoto(res.results);
+                  onSubmit(res.results);
+                }
+              },
+            });
           }
         }
       }

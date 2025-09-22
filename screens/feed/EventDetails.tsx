@@ -23,11 +23,11 @@ const EventDetails = () => {
   const [isAttending, setIsAttending] = useState(false);
   const [showAttendeesModal, setShowAttendeesModal] = useState(false);
   const [currentUser] = useAtom(sessionStore);
-  
+
   // Fetch post data using the new hook
   const { data: postData, isLoading: isPostLoading, error: postError } = useFetchPost(postId);
   const post = postData?.results?.post;
-  
+
   const { mutate: attendEvent, isPending: isAttendingLoading } = useAttendEvent();
 
   // Show loading screen while fetching post data
@@ -71,7 +71,7 @@ const EventDetails = () => {
     });
   };
 
-  const isAlreadyAttending = currentUser && post.attendees?.some((attendee: User) => 
+  const isAlreadyAttending = currentUser && post.attendees?.some((attendee: User) =>
     attendee._id === currentUser._id
   ) || isAttending;
 
@@ -79,34 +79,34 @@ const EventDetails = () => {
 
   const isEventStarted = () => {
     if (!post.startDate || !post.startTime) return false;
-    
+
     try {
       // Parse the startDate (which is already a full ISO string)
       const baseDate = new Date(post.startDate);
-      
+
       // Extract just the date part (YYYY-MM-DD)
       const dateOnly = baseDate.toISOString().split('T')[0];
-      
+
       // Convert 12-hour time to 24-hour format
       const convertTo24Hour = (time12h: string) => {
         const [time, modifier] = time12h.split(' ');
         let [hours, minutes] = time.split(':');
-        
+
         if (hours === '12') {
           hours = '00';
         }
-        
+
         if (modifier === 'PM') {
           hours = (parseInt(hours, 10) + 12).toString();
         }
-        
+
         return `${hours.padStart(2, '0')}:${minutes}`;
       };
-      
+
       const time24h = convertTo24Hour(post.startTime);
       const eventDateTime = new Date(`${dateOnly}T${time24h}:00`);
       const currentDateTime = new Date();
-      
+
       return !isNaN(eventDateTime.getTime()) && currentDateTime >= eventDateTime;
     } catch (error) {
       console.error('Error parsing event date/time:', error);
@@ -183,9 +183,9 @@ const EventDetails = () => {
             <Image
               source={post?.isPostByAdmin ? { uri: post?.adminAuthor?.avatarUrl } : { uri: post?.author?.avatarUrl }}
               style={styles.organizerLogo}
-              resizeMode="contain"
+              resizeMode="cover"
             />
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.attendeesContainer}
               onPress={() => {
                 if (post.attendees && post.attendees.length > 0) {
@@ -197,13 +197,13 @@ const EventDetails = () => {
               {post.attendees && post.attendees.length > 0 && (
                 <View style={styles.attendeesAvatars}>
                   {post.attendees.slice(0, 3).map((attendee: User, index: number) => (
-                    <Image 
+                    <Image
                       key={attendee._id || index}
-                      source={attendee.avatarUrl ? { uri: attendee.avatarUrl } : avatar} 
+                      source={attendee.avatarUrl ? { uri: attendee.avatarUrl } : avatar}
                       style={[
                         styles.attendeeAvatar,
                         index > 0 && styles.overlappingAvatar
-                      ]} 
+                      ]}
                     />
                   ))}
                 </View>
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   organizerLogo: {
-    borderRadius: 16,
+    borderRadius: 100,
     width: 48,
     height: 48,
     alignItems: 'center',

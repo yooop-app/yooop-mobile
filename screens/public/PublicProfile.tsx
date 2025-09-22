@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   photoModalImage: {
     width: 240,
     height: 240,
-    borderRadius: 100,
+    borderRadius: 120,
     marginTop: '40%',
   },
   centered: {

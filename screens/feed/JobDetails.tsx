@@ -19,7 +19,7 @@ const JobDetails = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Job Details" />
+      <HeaderNavigation title="Job details" />
 
       <ScrollView style={Layout.safePadding}>
         <View style={[Layout.row, Layout.alignStart, Layout.justifyBetween, SPACES['mBottom-16']]}>

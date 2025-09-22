@@ -1,17 +1,19 @@
-import { StyleSheet, View, Image } from 'react-native';
+import { StyleSheet, View, Image, TouchableOpacity } from 'react-native';
 import { COLORS } from '../../styles/Theme';
 import CustomText from '../CustomText';
 import PostAuthor from './PostAuthor';
 import PostActions from './PostActions';
-import { Post, User } from '../../models';
+import { Post } from '../../models';
 
 interface PostCardProps {
   post: Post;
+  onPress?: () => void;
+  onLongPress?: () => void;
 }
 
-const PostCard = ({ post }: PostCardProps) => {
+const PostCard = ({ post, onPress, onLongPress }: PostCardProps) => {
   return (
-    <View style={styles.container}>
+    <TouchableOpacity onPress={onPress} onLongPress={onLongPress} delayLongPress={300} activeOpacity={0.7} style={styles.container}>
       <PostAuthor
         category={post.type}
         authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post.author?.name}
@@ -30,7 +32,7 @@ const PostCard = ({ post }: PostCardProps) => {
 
       <View style={styles.separator} />
       <PostActions likes={post.likeCount} comments={post.commentCount} shares={post.repostsBy?.length || 0} />
-    </View>
+    </TouchableOpacity>
   );
 };
 
@@ -47,7 +49,7 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.1,
     shadowRadius: 8.0,
-    elevation: 12,
+    elevation: 4,
   },
   image: {
     width: '100%',

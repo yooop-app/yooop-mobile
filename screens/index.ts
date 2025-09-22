@@ -6,8 +6,9 @@ import { Community } from './community';
 import { Profile, EditProfile, ChangePassword, Settings, EditExperience, AddExperience } from './profile';
 import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
 import Terms from './Terms';
-import { AddPost } from './post';
+import { CreatePost, EditPost } from './post';
 import PublicProfile from './public/PublicProfile';
+import { CreateEvent } from './event';
 
 export {
   SplashScreen,
@@ -32,5 +33,7 @@ export {
   PublicProfile,
   AddExperience,
   EditExperience,
-  AddPost
+  CreatePost,
+  EditPost,
+  CreateEvent
 };

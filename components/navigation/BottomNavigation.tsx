@@ -3,9 +3,11 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { COLORS } from '../../styles/Theme';
 import { Community, Feed, Profile } from '../../screens';
 import BottomNavigationItem from './BottomNavigationItem';
-import { Platform, View } from 'react-native';
-import { FloatingActionButton } from '../index';
+import { Platform } from 'react-native';
+import { ActionButton, BottomActionModal, FloatingActionButton } from '../index';
 import { useNavigation } from '@react-navigation/native';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useCallback, useRef } from 'react';
 
 const BottomStack = createBottomTabNavigator();
 const CommunityStack = createNativeStackNavigator();
@@ -76,12 +78,28 @@ const NavigatorScreenOptions = {
 const BottomNavigation = () => {
   const navigation = useNavigation();
 
-  const handleAddPost = () => {
-    navigation.navigate('AddPost' as never);
+  const bottomSheetModalRef = useRef<BottomSheetModal>(null);
+
+  const handlePresentModalPress = useCallback(() => {
+    bottomSheetModalRef.current?.present();
+  }, []);
+
+  const handleDismissModalPress = useCallback(() => {
+    bottomSheetModalRef.current?.dismiss();
+  }, []);
+
+  const handleCreatePost = () => {
+    navigation.navigate('CreatePost' as never);
+    bottomSheetModalRef.current?.dismiss();
+  };
+
+  const handleCreateEvent = () => {
+    navigation.navigate('CreateEvent' as never);
+    bottomSheetModalRef.current?.dismiss();
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <>
       <BottomStack.Navigator initialRouteName="CommunityTab" screenOptions={NavigatorScreenOptions}>
         <BottomStack.Screen
           name="CommunityTab"
@@ -108,8 +126,15 @@ const BottomNavigation = () => {
           }}
         />
       </BottomStack.Navigator>
-      <FloatingActionButton onPress={handleAddPost} />
-    </View>
+
+      <FloatingActionButton onPress={handlePresentModalPress} />
+
+      <BottomActionModal ref={bottomSheetModalRef}>
+        <ActionButton title="Create post" onPress={handleCreatePost} />
+        <ActionButton title="Create event" onPress={handleCreateEvent} />
+        <ActionButton type='outline' title="Cancel" onPress={handleDismissModalPress} />
+      </BottomActionModal>
+    </>
   );
 };
 

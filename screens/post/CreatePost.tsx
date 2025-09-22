@@ -8,20 +8,21 @@ import { useAtomValue } from 'jotai';
 import { useAddPost } from '../../hooks/post';
 
 import { sessionStore } from '../../store/SessionStore';
-import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadPhoto, UploadMedia } from '../../components';
+import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadMedia } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
 import ScreenLoading from '../ScreenLoading';
 
 import avatar from '../../assets/images/avatar.png';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../../types';
 
-const AddPost = () => {
+const CreatePost = () => {
+  const navigation = useNavigation<NavigationProps<'CreatePost'>>();
   const {
     control,
     handleSubmit,
     formState: { errors },
-    reset,
-    setValue,
   } = useForm({
     defaultValues: {
       title: '',
@@ -46,7 +47,7 @@ const AddPost = () => {
       },
       {
         onSuccess: () => {
-          reset();
+          navigation.goBack();
         },
       }
     );
@@ -66,7 +67,7 @@ const AddPost = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Create Post" />
+      <HeaderNavigation title="Create post" />
 
       <View style={[Layout.row, Layout.alignCenter, Layout.safePadding]}>
         <Image source={currentUser?.avatarUrl ? { uri: currentUser?.avatarUrl } : avatar} style={styles.image} />
@@ -171,4 +172,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AddPost;
+export default CreatePost;

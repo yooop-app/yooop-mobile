@@ -21,7 +21,7 @@ const EventCard = ({ post }: EventCardProps) => {
 
   return (
     <TouchableOpacity style={styles.container} onPress={handlePress} activeOpacity={0.7}>
-      <PostAuthor 
+      <PostAuthor
         category={post.type}
         authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post?.author?.name}
         authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post?.author?.avatarUrl}
@@ -30,24 +30,24 @@ const EventCard = ({ post }: EventCardProps) => {
       <CustomText style={styles.title}>
         {post.title}
       </CustomText>
-      
+
       {post.mediaUrls && post.mediaUrls.length > 0 ? (
-        <Image 
-          source={{ uri: post.mediaUrls[0] }} 
+        <Image
+          source={{ uri: post.mediaUrls[0] }}
           style={styles.image}
           resizeMode="cover"
         />
       ) : (
         <View style={styles.image} />
       )}
-      
+
       <CustomText style={styles.text} numberOfLines={5}>
         {post.content}
       </CustomText>
 
       <PostEventInfo post={post} />
       <View style={styles.separator} />
-      <PostActions 
+      <PostActions
         likes={post.likeCount}
         comments={post.commentCount}
         shares={post.repostsBy?.length || 0}
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.1,
     shadowRadius: 8.0,
-    elevation: 12,
+    elevation: 4,
   },
   image: {
     width: '100%',

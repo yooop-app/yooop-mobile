@@ -51,10 +51,10 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    height: 396,
+    height: 420,
   },
   pageOffset: {
-    paddingTop: 80,
+    paddingTop: 40,
     paddingBottom: 20,
   },
 });

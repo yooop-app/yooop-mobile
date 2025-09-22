@@ -18,7 +18,7 @@ const FundingDetails = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Funding Details" />
+      <HeaderNavigation title="Funding details" />
 
       <ScrollView style={Layout.safePadding}>
         <View style={[Layout.row, Layout.alignStart, Layout.justifyBetween, SPACES['mBottom-16']]}>

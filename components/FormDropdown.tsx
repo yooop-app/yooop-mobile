@@ -25,6 +25,7 @@ const FormDropdown = ({ label, data, placeholder, labelField, valueField, value,
   return (
     <View style={styles.formControl}>
       {label && <CustomText style={styles.label}>{label}</CustomText>}
+      {/* eslint-disable-next-line react/self-closing-comp */}
       <Dropdown
         mode="auto"
         fontFamily="PlusJakartaSans-Regular"
@@ -48,7 +49,8 @@ const FormDropdown = ({ label, data, placeholder, labelField, valueField, value,
         searchPlaceholder="Search..."
         inputSearchStyle={styles.searchInput}
         maxHeight={300}
-        renderRightIcon={() => <Image source={chevronDown} style={[styles.icon, isFocused && styles.rotate]} />}></Dropdown>
+        renderRightIcon={() => <Image source={chevronDown} style={[styles.icon, isFocused && styles.rotate]} />}
+      />
     </View>
   );
 };

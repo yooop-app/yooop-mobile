@@ -15,6 +15,8 @@ export type BottomTabParamList = {
 };
 
 export type RootStackParamList = {
+  Community: undefined;
+  Feed: undefined;
   Landing: undefined;
   Register: undefined;
   Login: undefined;
@@ -36,10 +38,11 @@ export type RootStackParamList = {
   CreateEvent: undefined;
   AddExperience: undefined;
   EditExperience: { experience: Experience };
-  AddPost: undefined;
   JobDetails: { post: Post };
   FundingDetails: { post: Post };
   EventDetails: { postId: string };
+  PostDetails: { postId: string };
+  EditPost: { postId: string };
 };
 
 // Define a type for the navigation prop

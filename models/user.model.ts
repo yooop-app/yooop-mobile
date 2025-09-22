@@ -1,6 +1,6 @@
 export interface User {
-  _id: string;
-  name: string;
+  _id?: string;
+  name?: string;
   email?: string;
   bio?: string;
   avatarUrl?: string;
@@ -10,5 +10,4 @@ export interface User {
   locationName?: string;
   createdAt?: string;
   updatedAt?: string;
-  locationName?: string;
 }

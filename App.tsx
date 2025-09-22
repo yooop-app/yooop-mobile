@@ -26,12 +26,18 @@ import {
   JobDetails,
   FundingDetails,
   EventDetails,
-  AddPost
+  CreateEvent,
+  CreatePost,
+  EditPost,
 } from './screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomNavigation } from './components';
 import { StatusBar } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Layout } from './styles';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import PostDetails from './screens/post/PostDetails';
 
 const queryClient = new QueryClient();
 
@@ -45,31 +51,33 @@ const stacksHeaderOptions = {
 
 const AuthStackScreens = () => (
   <AuthStack.Navigator initialRouteName="Landing" screenOptions={stacksHeaderOptions}>
-    <AuthStack.Screen name="Landing" component={Landing}/>
-    <AuthStack.Screen name="Register" component={Register}/>
-    <AuthStack.Screen name="Login" component={Login}/>
-    <AuthStack.Screen name="ForgotPassword" component={ForgotPassword}/>
-    <AuthStack.Screen name="ForgotPasswordSuccess" component={ForgotPasswordSuccess}/>
-    <AuthStack.Screen name="ResetPassword" component={ResetPassword}/>
-    <AuthStack.Screen name="Terms" component={Terms}/>
+    <AuthStack.Screen name="Landing" component={Landing} />
+    <AuthStack.Screen name="Register" component={Register} />
+    <AuthStack.Screen name="Login" component={Login} />
+    <AuthStack.Screen name="ForgotPassword" component={ForgotPassword} />
+    <AuthStack.Screen name="ForgotPasswordSuccess" component={ForgotPasswordSuccess} />
+    <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
+    <AuthStack.Screen name="Terms" component={Terms} />
   </AuthStack.Navigator>
 );
 
 const AppStackScreens = () => (
   <AppStack.Navigator initialRouteName="Redirects" screenOptions={stacksHeaderOptions}>
-    <AppStack.Screen name="Redirects" component={Redirects}/>
-    <AppStack.Screen name="BottomNavigation" component={BottomNavigation}/>
-    <AppStack.Screen name="Settings" component={Settings}/>
-    <AppStack.Screen name="EditProfile" component={EditProfile}/>
-    <AppStack.Screen name="ChangePassword" component={ChangePassword}/>
-    <AppStack.Screen name="PublicProfile" component={PublicProfile}/>
-    <AppStack.Screen name="JobDetails" component={JobDetails}/>
-    <AppStack.Screen name="FundingDetails" component={FundingDetails}/>
-    <AppStack.Screen name="EventDetails" component={EventDetails}/>
-
-    <AppStack.Screen name="AddExperience" component={AddExperience}/>
-    <AppStack.Screen name="EditExperience" component={EditExperience}/>
-    <AppStack.Screen name="AddPost" component={AddPost}/>
+    <AppStack.Screen name="Redirects" component={Redirects} />
+    <AppStack.Screen name="BottomNavigation" component={BottomNavigation} />
+    <AppStack.Screen name="Settings" component={Settings} />
+    <AppStack.Screen name="EditProfile" component={EditProfile} />
+    <AppStack.Screen name="ChangePassword" component={ChangePassword} />
+    <AppStack.Screen name="PublicProfile" component={PublicProfile} />
+    <AppStack.Screen name="JobDetails" component={JobDetails} />
+    <AppStack.Screen name="FundingDetails" component={FundingDetails} />
+    <AppStack.Screen name="EventDetails" component={EventDetails} />
+    <AppStack.Screen name="AddExperience" component={AddExperience} />
+    <AppStack.Screen name="EditExperience" component={EditExperience} />
+    <AppStack.Screen name="CreatePost" component={CreatePost} />
+    <AppStack.Screen name="PostDetails" component={PostDetails} />
+    <AppStack.Screen name="EditPost" component={EditPost} />
+    <AppStack.Screen name="CreateEvent" component={CreateEvent} />
   </AppStack.Navigator>
 );
 
@@ -102,17 +110,26 @@ const App = () => {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <SafeAreaProvider>
-        <StatusBar barStyle="dark-content" backgroundColor={COLORS.white}/>
-        <KeyboardProvider>
-          <NavigationContainer theme={navigationThemeConfig}>
-            {showSplash ? <SplashScreen onFinish={() => setShowSplash(false)}/> : !session ? <AuthStackScreens/> :
-              <AppStackScreens/>}
-          </NavigationContainer>
-        </KeyboardProvider>
-      </SafeAreaProvider>
-    </QueryClientProvider>
+    <GestureHandlerRootView style={Layout.flex}>
+      <QueryClientProvider client={queryClient}>
+        <BottomSheetModalProvider>
+          <SafeAreaProvider>
+            <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
+            <KeyboardProvider>
+              <NavigationContainer theme={navigationThemeConfig}>
+                {showSplash ? (
+                  <SplashScreen onFinish={() => setShowSplash(false)} />
+                ) : !session ? (
+                  <AuthStackScreens />
+                ) : (
+                  <AppStackScreens />
+                )}
+              </NavigationContainer>
+            </KeyboardProvider>
+          </SafeAreaProvider>
+        </BottomSheetModalProvider>
+      </QueryClientProvider>
+    </GestureHandlerRootView>
   );
 };
 

@@ -1,3 +1,5 @@
 import { useAddPost } from './useAddPost';
+import { useEditPost } from './useEditPost';
+import { useDeletePost } from './useDeletePost';
 
-export { useAddPost };
+export { useAddPost, useEditPost, useDeletePost };

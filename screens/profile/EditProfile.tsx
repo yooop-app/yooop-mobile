@@ -16,7 +16,6 @@ const EditProfile = () => {
     control,
     handleSubmit,
     formState: { errors },
-    reset,
     setValue,
   } = useForm({
     defaultValues: {
@@ -32,15 +31,13 @@ const EditProfile = () => {
 
   const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching } = useFetchProfile();
   const { mutate: editProfile, isPending: isEditProfilePending } = useEditProfile();
-  const [photo, setPhoto] = useState<string>('');
+  const [avatarUrl, setAvatarUrl] = useState<string>('');
 
-  const onSubmit = async ({ name, bio, avatarUrl, locationName }: User) => {
+  const onSubmit = async ({ name, bio, locationName }: User) => {
     editProfile(
       { name, bio, avatarUrl, locationName },
       {
-        onSuccess: () => {
-          reset();
-        },
+        onSuccess: () => {},
       }
     );
   };
@@ -48,7 +45,7 @@ const EditProfile = () => {
   useEffect(() => {
     if (profile) {
       const user = mapUserProfile(profile);
-      setPhoto(user.avatarUrl);
+      setAvatarUrl(user.avatarUrl);
       setValue('name', user.name as string);
       setValue('email', user.email as string);
       setValue('role', user.industryRole as string);
@@ -77,7 +74,7 @@ const EditProfile = () => {
       <KeyboardAwareScrollView contentContainerStyle={styles.pageOffset}>
         <View style={Layout.safePadding}>
           <View style={styles.form}>
-            <UploadPhoto initPhoto={photo} />
+            <UploadPhoto initPhoto={avatarUrl} onSubmit={setAvatarUrl} />
 
             <Controller
               control={control}

@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.1,
     shadowRadius: 8.0,
-    elevation: 12,
+    elevation: 4,
   },
   image: {
     borderRadius: 16,

@@ -1,10 +1,12 @@
-import { API, SessionService } from '../../services';
+import axios, { AxiosError } from 'axios';
+import { SessionService } from '../../services';
 import { useMutation } from '@tanstack/react-query';
+import Config from 'react-native-config';
 
 const uploadPhoto = async (formData: any) => {
   const token = await SessionService.getAccessToken();
 
-  const res = await API.post('/uploads', formData, {
+  const res = await axios.post(`${Config.API_URL}/uploads`, formData, {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'multipart/form-data',
@@ -16,7 +18,15 @@ const uploadPhoto = async (formData: any) => {
 export const useUploadPhoto = () => {
   return useMutation({
     mutationFn: uploadPhoto,
-    onSuccess: data => data,
-    onError: error => error,
+    onError: (error: AxiosError<{ errorCode?: number }>) => {
+      if (error?.response) {
+        console.log(JSON.stringify(error.response?.data, null, 2));
+        return error.response?.data;
+      }
+
+      console.log(JSON.stringify(error, null, 2));
+      console.log(error?.message);
+      return error?.message;
+    },
   });
 };

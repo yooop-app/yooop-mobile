@@ -1,12 +1,12 @@
 import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Layout } from '../../styles';
-import { CustomText, Experience, Header, PostCard, TabSwitch } from '../../components';
-import { useFetchProfile } from '../../hooks';
+import { ActionButton, BottomActionModal, CustomText, Experience, Header, PostCard, TabSwitch } from '../../components';
+import { useDeletePost, useFetchProfile } from '../../hooks';
 import LinearGradient from 'react-native-linear-gradient';
 import avatar from '../../assets/images/avatar.png';
 import { COLORS, SPACES } from '../../styles/Theme';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import add from '../../assets/images/add.png';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { mapUserProfile } from './mappers';
@@ -16,10 +16,9 @@ import { NavigationProps } from '../../types/navigationTypes';
 import { Experience as ExperienceType } from '../../models/experience.model';
 import { useFetchExperiences } from '../../hooks/profile/useFetchExperiences.ts';
 import { useFetchUserPost } from '../../hooks/profile/useFetchUserPost.ts';
-import { RouteProp, useRoute } from '@react-navigation/native';
-import { RootStackParamList } from '../../types/navigationTypes';
 import { useFetchUserDetails } from '../../hooks/profile/useFetchUserDetails.ts';
-import { Post, User } from '../../models';
+import { Post } from '../../models';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
 const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
@@ -36,11 +35,19 @@ const Profile = () => {
   const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
   const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching, refetch: refetchProfile } = useFetchProfile();
   const user = mapUserProfile(profile);
+  const [postId, setPostId] = useState<string>('');
+  const [postType, setPostType] = useState<string>('');
 
   const navigation = useNavigation<NavigationProps<'AddExperience'>>();
   const { data: userDetails, isLoading: isUserDetailsLoading } = useFetchUserDetails(user?._id as string);
   const { data: experiences, isLoading: isExperiencesLoading, refetch: refetchExperiences } = useFetchExperiences(user?._id as string);
   const { data: userPosts, isLoading: isUserPostsLoading, refetch: refetchUserPosts } = useFetchUserPost(user?._id as string);
+
+  const bottomSheetModalRef = useRef<BottomSheetModal>(null);
+  const bottomSheetDeleteModalRef = useRef<BottomSheetModal>(null);
+
+
+  const { mutate: deletePost } = useDeletePost();
 
   useFocusEffect(
     useCallback(() => {
@@ -55,6 +62,45 @@ const Profile = () => {
     setSelectedTab(value);
   };
 
+  const handlePresentModalPress = useCallback((item: Post) => {
+    bottomSheetModalRef.current?.present();
+    setPostId(item._id);
+    setPostType(item.type);
+  }, []);
+
+  const handleDismissModalPress = useCallback(() => {
+    bottomSheetModalRef.current?.dismiss();
+  }, []);
+
+  const handleEditPost = () => {
+    navigation.navigate('EditPost', { postId });
+    bottomSheetModalRef.current?.dismiss();
+  };
+
+  // const handleEditEvent = useCallback(() => {
+  //   navigation.navigate('EditEvent', { postId });
+  //   bottomSheetModalRef.current?.dismiss();
+  // }, [])
+
+  const openDeleteModal = useCallback(() => {
+    bottomSheetModalRef.current?.dismiss();
+    bottomSheetDeleteModalRef.current?.present();
+  }, []);
+
+  const handleDeletePost = useCallback(() => {
+    deletePost(postId, {
+      onSuccess: () => {
+        refetchUserPosts();
+        bottomSheetDeleteModalRef.current?.dismiss();
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [postId]);
+
+  const handleDismissDeleteModal = useCallback(() => {
+    bottomSheetDeleteModalRef.current?.dismiss();
+  }, []);
+
   if (isProfilePending || isProfileFetching || isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
       <SafeAreaView style={Layout.flex}>
@@ -68,67 +114,93 @@ const Profile = () => {
   }
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <Header title="My Profile" />
+    <>
+      <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
+        <Header title="My Profile" />
 
-      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={userDetails?.results?.user?.avatarUrl} />
+        <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={userDetails?.results?.user?.avatarUrl} />
 
-      <FlashList
-        contentContainerStyle={Layout.safePadding}
-        ListHeaderComponent={
-          <>
-            <View style={styles.centered}>
-              <TouchableOpacity onPress={() => setIsPhotoModalVisible(true)}>
-                <LinearGradient
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  colors={[COLORS.pink, COLORS.peach]}
-                  style={styles.imageGradientContainer}>
-                  <View style={styles.imageContainer}>
-                    <Image
-                      source={userDetails?.results?.user?.avatarUrl ? { uri: userDetails?.results?.user?.avatarUrl } : avatar}
-                      style={styles.image}
-                    />
-                  </View>
-                </LinearGradient>
-              </TouchableOpacity>
-            </View>
-
-            <View style={[styles.centered, styles.info]}>
-              <CustomText style={styles.name}>{userDetails?.results?.user?.name}</CustomText>
-              <CustomText style={styles.location}>{userDetails?.results?.user?.locationName}</CustomText>
-              <View style={SPACES['mTop-24']}>
-                <CustomText style={styles.role}>{userDetails?.results?.user?.industry}</CustomText>
-                <CustomText style={styles.role}>{userDetails?.results?.user?.industryRole}</CustomText>
+        <FlashList
+          contentContainerStyle={Layout.safePadding}
+          ListHeaderComponent={
+            <>
+              <View style={styles.centered}>
+                <TouchableOpacity onPress={() => setIsPhotoModalVisible(true)}>
+                  <LinearGradient
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    colors={[COLORS.pink, COLORS.peach]}
+                    style={styles.imageGradientContainer}>
+                    <View style={styles.imageContainer}>
+                      <Image
+                        source={userDetails?.results?.user?.avatarUrl ? { uri: userDetails?.results?.user?.avatarUrl } : avatar}
+                        style={styles.image}
+                      />
+                    </View>
+                  </LinearGradient>
+                </TouchableOpacity>
               </View>
-            </View>
 
-            <View style={styles.section}>
-              <CustomText style={styles.sectionTitle}>About</CustomText>
-              <CustomText style={styles.sectionText}>{userDetails?.results?.user?.bio}</CustomText>
-            </View>
+              <View style={[styles.centered, styles.info]}>
+                <CustomText style={styles.name}>{userDetails?.results?.user?.name}</CustomText>
+                <CustomText style={styles.location}>{userDetails?.results?.user?.locationName}</CustomText>
+                <View style={SPACES['mTop-24']}>
+                  <CustomText style={styles.role}>{userDetails?.results?.user?.industry}</CustomText>
+                  <CustomText style={styles.role}>{userDetails?.results?.user?.industryRole}</CustomText>
+                </View>
+              </View>
 
-            <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
+              <View style={styles.section}>
+                <CustomText style={styles.sectionTitle}>About</CustomText>
+                <CustomText style={styles.sectionText}>{userDetails?.results?.user?.bio}</CustomText>
+              </View>
 
-            {selectedTab === 'Experiences' && (
-              <TouchableOpacity style={styles.addBtn} onPress={() => navigation.navigate('AddExperience')}>
-                <CustomText style={styles.addBtnText}>Add new</CustomText>
-                <Image source={add} style={Layout.icon16} />
-              </TouchableOpacity>
-            )}
-          </>
-        }
-        data={selectedTab === 'Activity' ? userPosts?.results : experiences?.results}
-        renderItem={({ item }: { item: ListItem }) => {
-          if (selectedTab === 'Activity') {
-            return <PostCard post={item as Post} />;
-          } else {
-            return <Experience experience={item as ExperienceType} />;
+              <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
+
+              {selectedTab === 'Activity' && userPosts?.results?.length > 0 && (
+                <CustomText style={styles.infoNote}>Long press to edit or delete your activity</CustomText>
+              )}
+
+              {selectedTab === 'Experiences' && (
+                <TouchableOpacity style={styles.addBtn} onPress={() => navigation.navigate('AddExperience')}>
+                  <CustomText style={styles.addBtnText}>Add new</CustomText>
+                  <Image source={add} style={Layout.icon16} />
+                </TouchableOpacity>
+              )}
+            </>
           }
-        }}
-        keyExtractor={(item: ListItem) => item._id}
-      />
-    </SafeAreaView>
+          data={selectedTab === 'Activity' ? userPosts?.results : experiences?.results}
+          renderItem={({ item }: { item: ListItem }) => {
+            if (selectedTab === 'Activity') {
+              return (
+                <PostCard
+                  onPress={() => navigation.navigate('PostDetails', { postId: item._id })}
+                  onLongPress={() => handlePresentModalPress(item as Post)}
+                  post={item as Post}
+                />
+              );
+            } else {
+              return <Experience experience={item as ExperienceType} />;
+            }
+          }}
+          keyExtractor={(item: ListItem) => item._id}
+        />
+      </SafeAreaView>
+
+      <BottomActionModal ref={bottomSheetModalRef}>
+        <ActionButton title={`Edit ${postType}`} onPress={handleEditPost} />
+        <ActionButton title={`Delete ${postType}`} btnDelete onPress={openDeleteModal} />
+        <ActionButton type="outline" title="Cancel" onPress={handleDismissModalPress} />
+      </BottomActionModal>
+
+      <BottomActionModal
+        ref={bottomSheetDeleteModalRef}
+        actionTitle={`Delete ${postType}`}
+        actionSubtitle={`Are you sure you want to permanently delete your ${postType}? This action cannot be undone.`}>
+        <ActionButton title="Delete" btnDelete onPress={handleDeletePost} />
+        <ActionButton type="outline" title="Cancel" onPress={handleDismissDeleteModal} />
+      </BottomActionModal>
+    </>
   );
 };
 
@@ -161,7 +233,7 @@ const styles = StyleSheet.create({
   photoModalImage: {
     width: 240,
     height: 240,
-    borderRadius: 100,
+    borderRadius: 120,
     marginTop: '40%',
   },
   centered: {
@@ -204,6 +276,13 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-Regular',
     fontSize: 14,
     color: COLORS.black,
+  },
+  infoNote: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 12,
+    color: COLORS.darkGray,
+    textAlign: 'center',
+    marginBottom: 16,
   },
   addBtn: {
     flexDirection: 'row',
