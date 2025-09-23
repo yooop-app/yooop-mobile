@@ -20,7 +20,7 @@ const UserCard = ({ user }: UserCardProps) => {
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={() => navigation.navigate('PublicProfile', { user: user._id })}>
+      <TouchableOpacity onPress={() => navigation.navigate('PublicProfile', { user: user._id || '' })}>
         <View style={[Layout.row, Layout.alignCenter]}>
           <View style={styles.image}>
             <Image source={user.avatarUrl ? { uri: user.avatarUrl } : avatar} style={styles.image} />

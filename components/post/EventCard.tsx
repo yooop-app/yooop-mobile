@@ -48,9 +48,11 @@ const EventCard = ({ post }: EventCardProps) => {
       <PostEventInfo post={post} />
       <View style={styles.separator} />
       <PostActions
+        postId={post._id}
         likes={post.likeCount}
         comments={post.commentCount}
         shares={post.repostsBy?.length || 0}
+        likedBy={post.likes || []}
       />
     </TouchableOpacity>
   );

@@ -31,7 +31,7 @@ const PostCard = ({ post, onPress, onLongPress }: PostCardProps) => {
       <CustomText style={styles.text}>{post.content}</CustomText>
 
       <View style={styles.separator} />
-      <PostActions likes={post.likeCount} comments={post.commentCount} shares={post.repostsBy?.length || 0} />
+      <PostActions postId={post._id} likes={post.likeCount} comments={post.commentCount} shares={post.repostsBy?.length || 0} likedBy={post.likes || []} />
     </TouchableOpacity>
   );
 };

@@ -1,2 +1,0 @@
-ENV=development
-API_URL=https:/$()/dev.yooop.app/api/v1

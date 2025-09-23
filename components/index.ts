@@ -15,7 +15,7 @@ import ChipGroup from './ChipGroup';
 import FloatingActionButton from './FloatingActionButton';
 import EmptyState from './EmptyState';
 import UserCard from './UserCard';
-import { AttendeesModal, QuestionModal, BottomActionModal } from './modals';
+import { UserListModal, QuestionModal, BottomActionModal } from './modals';
 import ActionButton from './ActionButton';
 
 export {
@@ -45,7 +45,7 @@ export {
   FloatingActionButton,
   EmptyState,
   UserCard,
-  AttendeesModal,
+  UserListModal,
   QuestionModal,
   ActionButton,
   BottomActionModal
