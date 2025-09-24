@@ -9,8 +9,9 @@ import CustomText from './CustomText';
 
 import eye from '../assets/images/eye_off.png';
 import eyeOn from '../assets/images/eye_on.png';
-import Search from '../assets/images/search.png';
-import Close from '../assets/images/close.png';
+import search from '../assets/images/search.png';
+import close from '../assets/images/close.png';
+import send from '../assets/images/send.png';
 import { FieldError } from 'react-hook-form';
 
 type FormInputProps = {
@@ -66,9 +67,11 @@ const FormInput = ({
       case 'EyeOn':
         return eyeOn;
       case 'Search':
-        return Search;
+        return search;
       case 'Close':
-        return Close;
+        return close;
+      case 'Send':
+        return send;
       default:
         return null;
     }
@@ -111,7 +114,7 @@ const FormInput = ({
         {icon && (
           <TouchableOpacity
             hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
-            disabled={!icon.includes('Eye') && !icon.includes('Close')}
+            disabled={!icon.includes('Eye') && !icon.includes('Close') && !icon.includes('Send')}
             style={styles.iconPosition}
             onPress={onIconPress}>
             <Image source={showIcon(icon)} style={styles.icon} />

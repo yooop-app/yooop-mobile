@@ -34,7 +34,7 @@ const UserListModal = ({ users, navigation }: UserListModalProps) => {
               </View>
               <View style={SPACES['mLeft-16']}>
                 <CustomText style={styles.title}>{user.name || 'No Name'}</CustomText>
-                <CustomText style={[styles.text, styles.black]}>{user.industryRole || 'No Industry'}</CustomText>
+                <CustomText style={styles.text}>{user.industryRole || 'No Industry'}</CustomText>
                 <View style={styles.infoContent}>
                   <Image source={eventLocation} style={Layout.icon16} />
                   <View style={SPACES['mLeft-4']}>
@@ -76,16 +76,13 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'PlusJakartaSans-Bold',
     fontSize: 14,
-    color: COLORS.black,
+    color: COLORS.textBlack,
   },
   text: {
     fontFamily: 'PlusJakartaSans-Regular',
     fontSize: 14,
-    color: COLORS.darkGray,
+    color: COLORS.textBlack,
     marginTop: 4,
-  },
-  black: {
-    color: COLORS.black,
   },
 });
 

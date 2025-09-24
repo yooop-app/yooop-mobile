@@ -1,7 +1,16 @@
 import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Layout } from '../../styles';
-import { ActionButton, BottomActionModal, CustomText, Experience, Header, PostCard, TabSwitch } from '../../components';
+import {
+  ActionButton,
+  BottomActionModal,
+  CustomText,
+  EmptyState,
+  Experience,
+  Header,
+  PostCard,
+  TabSwitch
+} from '../../components';
 import { useDeletePost, useFetchProfile } from '../../hooks';
 import LinearGradient from 'react-native-linear-gradient';
 import avatar from '../../assets/images/avatar.png';
@@ -20,10 +29,15 @@ import { useFetchUserDetails } from '../../hooks/profile/useFetchUserDetails.ts'
 import { Post } from '../../models';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
-const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
+const PhotoModal = ({ isVisible, onPress, userImage }: {
+  isVisible: boolean;
+  onPress: (value: boolean) => void;
+  userImage: string
+}) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
     <TouchableOpacity style={styles.photoModalContainer} onPress={() => onPress(false)}>
-      <Image source={userImage ? { uri: userImage } : avatar} resizeMethod="resize" resizeMode="cover" style={styles.photoModalImage} />
+      <Image source={userImage ? { uri: userImage } : avatar} resizeMethod="resize" resizeMode="cover"
+             style={styles.photoModalImage}/>
     </TouchableOpacity>
   </Modal>
 );
@@ -33,15 +47,28 @@ type ListItem = ExperienceType | Post;
 const Profile = () => {
   const [selectedTab, setSelectedTab] = useState<string>('Activity');
   const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
-  const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching, refetch: refetchProfile } = useFetchProfile();
+  const {
+    data: profile,
+    isPending: isProfilePending,
+    isFetching: isProfileFetching,
+    refetch: refetchProfile
+  } = useFetchProfile();
   const user = mapUserProfile(profile);
   const [postId, setPostId] = useState<string>('');
   const [postType, setPostType] = useState<string>('');
 
   const navigation = useNavigation<NavigationProps<'AddExperience'>>();
   const { data: userDetails, isLoading: isUserDetailsLoading } = useFetchUserDetails(user?._id as string);
-  const { data: experiences, isLoading: isExperiencesLoading, refetch: refetchExperiences } = useFetchExperiences(user?._id as string);
-  const { data: userPosts, isLoading: isUserPostsLoading, refetch: refetchUserPosts } = useFetchUserPost(user?._id as string);
+  const {
+    data: experiences,
+    isLoading: isExperiencesLoading,
+    refetch: refetchExperiences
+  } = useFetchExperiences(user?._id as string);
+  const {
+    data: userPosts,
+    isLoading: isUserPostsLoading,
+    refetch: refetchUserPosts
+  } = useFetchUserPost(user?._id as string);
 
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
   const bottomSheetDeleteModalRef = useRef<BottomSheetModal>(null);
@@ -104,10 +131,10 @@ const Profile = () => {
   if (isProfilePending || isProfileFetching || isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
       <SafeAreaView style={Layout.flex}>
-        <Header title="My Profile" />
+        <Header title="My Profile"/>
 
         <View style={Layout.flex}>
-          <ScreenLoading />
+          <ScreenLoading/>
         </View>
       </SafeAreaView>
     );
@@ -116,9 +143,10 @@ const Profile = () => {
   return (
     <>
       <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-        <Header title="My Profile" />
+        <Header title="My Profile"/>
 
-        <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={userDetails?.results?.user?.avatarUrl} />
+        <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible}
+                    userImage={userDetails?.results?.user?.avatarUrl}/>
 
         <FlashList
           contentContainerStyle={Layout.safePadding}
@@ -155,7 +183,7 @@ const Profile = () => {
                 <CustomText style={styles.sectionText}>{userDetails?.results?.user?.bio}</CustomText>
               </View>
 
-              <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
+              <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch}/>
 
               {selectedTab === 'Activity' && userPosts?.results?.length > 0 && (
                 <CustomText style={styles.infoNote}>Long press to edit or delete your activity</CustomText>
@@ -164,7 +192,7 @@ const Profile = () => {
               {selectedTab === 'Experiences' && (
                 <TouchableOpacity style={styles.addBtn} onPress={() => navigation.navigate('AddExperience')}>
                   <CustomText style={styles.addBtnText}>Add new</CustomText>
-                  <Image source={add} style={Layout.icon16} />
+                  <Image source={add} style={Layout.icon16}/>
                 </TouchableOpacity>
               )}
             </>
@@ -180,25 +208,36 @@ const Profile = () => {
                 />
               );
             } else {
-              return <Experience experience={item as ExperienceType} />;
+              return (
+                <>
+                  <Experience experience={item as ExperienceType}/>
+                </>
+              );
             }
           }}
           keyExtractor={(item: ListItem) => item._id}
+          ListEmptyComponent={
+            selectedTab === 'Activity' ? (
+              <EmptyState title="No activity yet. Start sharing your thoughts and experiences!" />
+            ) : (
+              <EmptyState title="No experiences yet. Add your first experience to showcase your journey!" />
+            )
+          }
         />
       </SafeAreaView>
 
       <BottomActionModal ref={bottomSheetModalRef}>
-        <ActionButton title={`Edit ${postType}`} onPress={handleEditPost} />
-        <ActionButton title={`Delete ${postType}`} btnDelete onPress={openDeleteModal} />
-        <ActionButton type="outline" title="Cancel" onPress={handleDismissModalPress} />
+        <ActionButton title={`Edit ${postType}`} onPress={handleEditPost}/>
+        <ActionButton title={`Delete ${postType}`} btnDelete onPress={openDeleteModal}/>
+        <ActionButton type="outline" title="Cancel" onPress={handleDismissModalPress}/>
       </BottomActionModal>
 
       <BottomActionModal
         ref={bottomSheetDeleteModalRef}
         actionTitle={`Delete ${postType}`}
         actionSubtitle={`Are you sure you want to permanently delete your ${postType}? This action cannot be undone.`}>
-        <ActionButton title="Delete" btnDelete onPress={handleDeletePost} />
-        <ActionButton type="outline" title="Cancel" onPress={handleDismissDeleteModal} />
+        <ActionButton title="Delete" btnDelete onPress={handleDeletePost}/>
+        <ActionButton type="outline" title="Cancel" onPress={handleDismissDeleteModal}/>
       </BottomActionModal>
     </>
   );
@@ -293,7 +332,7 @@ const styles = StyleSheet.create({
   addBtnText: {
     fontFamily: 'PlusJakartaSans-Bold',
     fontSize: 16,
-    color: COLORS.darkGray,
+    color: COLORS.textBlack,
     marginRight: 8,
   },
 });

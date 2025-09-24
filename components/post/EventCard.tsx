@@ -7,6 +7,8 @@ import PostActions from './PostActions';
 import { Post } from '../../models';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../../types/navigationTypes';
+import Layout from "../../styles/Layout.ts";
+import repost from "../../assets/images/repost.png";
 
 interface EventCardProps {
   post: Post;
@@ -16,7 +18,7 @@ const EventCard = ({ post }: EventCardProps) => {
   const navigation = useNavigation<NavigationProps<'EventDetails'>>();
 
   const handlePress = () => {
-    navigation.navigate('EventDetails', { postId: post._id });
+    navigation.navigate('EventDetails', { postId: post.repost ? post.repost._id : post._id });
   };
 
   return (
@@ -27,33 +29,85 @@ const EventCard = ({ post }: EventCardProps) => {
         authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post?.author?.avatarUrl}
         timestamp={post.createdAt}
       />
-      <CustomText style={styles.title}>
-        {post.title}
-      </CustomText>
 
-      {post.mediaUrls && post.mediaUrls.length > 0 ? (
-        <Image
-          source={{ uri: post.mediaUrls[0] }}
-          style={styles.image}
-          resizeMode="cover"
-        />
-      ) : (
-        <View style={styles.image} />
+      {post.repost && (
+        <>
+          <View style={[Layout.row, Layout.alignCenter]}>
+            <Image source={repost} style={Layout.icon18}/>
+            <CustomText style={styles.repostText}>Repost</CustomText>
+          </View>
+
+          <View style={styles.opacity}>
+            <PostAuthor
+              category={post.repost.type}
+              authorName={post.repost.isPostByAdmin ? post?.repost.adminAuthor?.name : post.repost.author?.name}
+              authorAvatar={post.repost.isPostByAdmin ? post?.repost.adminAuthor?.avatarUrl : post.repost.author?.avatarUrl}
+              timestamp={post.repost.createdAt}
+            />
+          </View>
+
+          <CustomText style={styles.title}>
+            {post.repost.title}
+          </CustomText>
+
+          {post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? (
+            <Image
+              source={{ uri: post.repost.mediaUrls[0] }}
+              style={styles.image}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={styles.image} />
+          )}
+
+          <CustomText style={styles.text} numberOfLines={5}>
+            {post.repost.content}
+          </CustomText>
+
+          <PostEventInfo post={post.repost} />
+          <View style={styles.separator} />
+          <PostActions
+            postId={post._id}
+            repostId={post.repost._id}
+            likes={post.likeCount}
+            comments={post.commentCount}
+            shares={post.repostsBy?.length || 0}
+            likedBy={post.likes || []}
+          />
+        </>
       )}
 
-      <CustomText style={styles.text} numberOfLines={5}>
-        {post.content}
-      </CustomText>
+      {!post.repost && (
+        <>
+          <CustomText style={styles.title}>
+            {post.title}
+          </CustomText>
 
-      <PostEventInfo post={post} />
-      <View style={styles.separator} />
-      <PostActions
-        postId={post._id}
-        likes={post.likeCount}
-        comments={post.commentCount}
-        shares={post.repostsBy?.length || 0}
-        likedBy={post.likes || []}
-      />
+          {post.mediaUrls && post.mediaUrls.length > 0 ? (
+            <Image
+              source={{ uri: post.mediaUrls[0] }}
+              style={styles.image}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={styles.image} />
+          )}
+
+          <CustomText style={styles.text} numberOfLines={5}>
+            {post.content}
+          </CustomText>
+
+          <PostEventInfo post={post} />
+          <View style={styles.separator} />
+          <PostActions
+            postId={post._id}
+            likes={post.likeCount}
+            comments={post.commentCount}
+            shares={post.repostsBy?.length || 0}
+            likedBy={post.likes || []}
+          />
+        </>
+      )}
     </TouchableOpacity>
   );
 };
@@ -91,6 +145,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: COLORS.textBlack,
   },
+  repostText: {
+    marginVertical: 8,
+    marginLeft: 8,
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 14,
+    color: COLORS.midGray,
+  },
   separator: {
     width: '100%',
     height: 1,
@@ -98,6 +159,9 @@ const styles = StyleSheet.create({
     marginTop: 12,
     marginBottom: 12,
   },
+  opacity: {
+    opacity: 0.5
+  }
 });
 
 export default EventCard;

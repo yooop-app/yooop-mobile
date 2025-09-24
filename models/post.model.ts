@@ -25,7 +25,7 @@ export interface Post {
   commentCount: number;
   likes: User[];
   likeCount: number;
-  repost?: string;
+  repost?: Post;
   repostsBy?: User[];
 
   createdAt: string;

@@ -51,7 +51,7 @@ const Experience = ({ experience }: ExperienceProps) => {
 
       {isOwnExperience && (
         <TouchableOpacity onPress={() => navigation.navigate('EditExperience', { experience })}>
-          <Image source={edit} style={Layout.icon24} />
+          <Image source={edit} style={Layout.icon20} />
         </TouchableOpacity>
       )}
     </View>

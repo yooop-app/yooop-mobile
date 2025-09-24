@@ -29,48 +29,30 @@ const EventDetails = () => {
   const { postId } = route.params;
   const navigation = useNavigation<NavigationProps<'EventDetails'>>();
   const [isAttending, setIsAttending] = useState(false);
-  const [showAttendeesModal, setShowAttendeesModal] = useState(false);
   const [currentUser] = useAtom(sessionStore);
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
 
-  // Fetch post data using the new hook
-  const { data: postData, isLoading: isPostLoading, error: postError } = useFetchPost(postId);
+  const { data: postData, isLoading: isPostLoading } = useFetchPost(postId);
   const post = postData?.results?.post;
 
   const { mutate: attendEvent, isPending: isAttendingLoading } = useAttendEvent();
 
-  // Show loading screen while fetching post data
+  const handlePresentModalPress = useCallback(() => {
+    bottomSheetModalRef.current?.present();
+  }, []);
+
   if (isPostLoading) {
     return <ScreenLoading/>;
   }
 
-  // Show error state if post fetch failed
-  if (postError || !post) {
-    return (
-      <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-        <HeaderNavigation title="Event details"/>
-        <View style={[Layout.flex, Layout.centered, SPACES['p-20']]}>
-          <CustomText style={styles.errorText}>
-            Failed to load event details. Please try again.
-          </CustomText>
-          <CustomText style={[styles.errorText, { marginTop: 10, fontSize: 12 }]}>
-            Post ID: {postId}
-          </CustomText>
-          {postError && (
-            <CustomText style={[styles.errorText, { marginTop: 10, fontSize: 12 }]}>
-              Error: {postError.message}
-            </CustomText>
-          )}
-        </View>
-      </SafeAreaView>
-    );
+  if (!post) {
+    return null;
   }
 
   const handleAttendPress = () => {
     attendEvent(post._id, {
       onSuccess: () => {
         setIsAttending(true);
-        console.log('Successfully attended event');
       },
       onError: (error: any) => {
         console.error('Error attending event:', error);
@@ -155,10 +137,6 @@ const EventDetails = () => {
   };
 
   const buttonState = getButtonState();
-
-  const handlePresentModalPress = useCallback(() => {
-    bottomSheetModalRef.current?.present();
-  }, []);
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
@@ -316,12 +294,6 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-Regular',
     fontSize: 14,
     color: COLORS.textBlack,
-  },
-  errorText: {
-    fontFamily: 'PlusJakartaSans-Regular',
-    fontSize: 16,
-    color: COLORS.textBlack,
-    textAlign: 'center',
   },
 });
 

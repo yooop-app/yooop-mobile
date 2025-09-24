@@ -10,7 +10,7 @@ import { FlashList } from '@shopify/flash-list';
 import { useFetchUserDetails, useFetchExperiences, useFetchUserPost } from '../../hooks/profile/';
 
 import { Layout } from '../../styles';
-import { CustomText, Experience, PostCard, TabSwitch } from '../../components';
+import { CustomText, EmptyState, Experience, PostCard, TabSwitch } from '../../components';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RootStackParamList } from '../../types/navigationTypes';
 import { NavigationProps } from '../../types';
@@ -48,7 +48,7 @@ const PublicProfile = () => {
     setSelectedTab(value);
   };
 
-  if (isUserDetailsLoading) {
+  if (isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
       <SafeAreaView style={Layout.flex}>
         <ScreenLoading />
@@ -113,6 +113,13 @@ const PublicProfile = () => {
           }
         }}
         keyExtractor={(item: ListItem) => item._id}
+        ListEmptyComponent={
+          selectedTab === 'Activity' ? (
+            <EmptyState title="No activity yet. Start sharing your thoughts and experiences!" />
+          ) : (
+            <EmptyState title="No experiences yet. Add your first experience to showcase your journey!" />
+          )
+        }
       />
     </SafeAreaView>
   );
