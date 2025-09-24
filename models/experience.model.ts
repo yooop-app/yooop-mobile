@@ -1,5 +1,7 @@
 // import { User } from './user.model';
 
+import { Post } from "./post.model.ts";
+
 export interface Experience {
   _id: string;
   // user: User;
@@ -13,4 +15,5 @@ export interface Experience {
   createdAt: string;
   updatedAt: string;
   user: string;
+  repost: Post;
 }

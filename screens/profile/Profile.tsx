@@ -73,7 +73,6 @@ const Profile = () => {
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
   const bottomSheetDeleteModalRef = useRef<BottomSheetModal>(null);
 
-
   const { mutate: deletePost } = useDeletePost();
 
   useFocusEffect(
@@ -161,7 +160,7 @@ const Profile = () => {
                     style={styles.imageGradientContainer}>
                     <View style={styles.imageContainer}>
                       <Image
-                        source={userDetails?.results?.user?.avatarUrl ? { uri: userDetails?.results?.user?.avatarUrl } : avatar}
+                        source={user?.avatarUrl ? { uri: user?.avatarUrl } : avatar}
                         style={styles.image}
                       />
                     </View>
@@ -170,17 +169,17 @@ const Profile = () => {
               </View>
 
               <View style={[styles.centered, styles.info]}>
-                <CustomText style={styles.name}>{userDetails?.results?.user?.name}</CustomText>
-                <CustomText style={styles.location}>{userDetails?.results?.user?.locationName}</CustomText>
+                <CustomText style={styles.name}>{user?.name}</CustomText>
+                <CustomText style={styles.location}>{user?.locationName}</CustomText>
                 <View style={SPACES['mTop-24']}>
-                  <CustomText style={styles.role}>{userDetails?.results?.user?.industry}</CustomText>
-                  <CustomText style={styles.role}>{userDetails?.results?.user?.industryRole}</CustomText>
+                  <CustomText style={styles.role}>{user?.industry}</CustomText>
+                  <CustomText style={styles.role}>{user?.industryRole}</CustomText>
                 </View>
               </View>
 
               <View style={styles.section}>
                 <CustomText style={styles.sectionTitle}>About</CustomText>
-                <CustomText style={styles.sectionText}>{userDetails?.results?.user?.bio}</CustomText>
+                <CustomText style={styles.sectionText}>{user?.bio}</CustomText>
               </View>
 
               <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch}/>
@@ -202,7 +201,7 @@ const Profile = () => {
             if (selectedTab === 'Activity') {
               return (
                 <PostCard
-                  onPress={() => navigation.navigate('PostDetails', { postId: item._id })}
+                  onPress={() => navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id })}
                   onLongPress={() => handlePresentModalPress(item as Post)}
                   post={item as Post}
                 />
