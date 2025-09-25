@@ -8,7 +8,7 @@ import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
 import Terms from './Terms';
 import { CreatePost, EditPost } from './post';
 import PublicProfile from './public/PublicProfile';
-import { CreateEvent } from './event';
+import { CreateEvent, EditEvent } from './event';
 
 export {
   SplashScreen,
@@ -35,5 +35,6 @@ export {
   EditExperience,
   CreatePost,
   EditPost,
-  CreateEvent
+  CreateEvent,
+  EditEvent
 };

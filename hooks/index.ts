@@ -1,7 +1,7 @@
 import { useRegister, useLogin, useForgotPassword } from './auth';
 import { useFetchUsers } from './community';
 import { useFetchPosts, useFetchPost, useAttendEvent } from './feed';
-import { useAddPost, useEditPost, useDeletePost } from './post';
+import { useCreatePost, useEditPost, useDeletePost } from './post';
 import {
   useLogout,
   useFetchProfile,
@@ -24,7 +24,7 @@ export {
   useFetchPosts,
   useFetchPost,
   useAttendEvent,
-  useAddPost,
+  useCreatePost,
   useEditPost,
   useDeletePost,
   useLogout,

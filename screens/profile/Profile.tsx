@@ -35,8 +35,7 @@ const Profile = () => {
   const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
   const { data: profile, isPending: isProfilePending, isFetching: isProfileFetching, refetch: refetchProfile } = useFetchProfile();
   const user = mapUserProfile(profile);
-  const [postId, setPostId] = useState<string>('');
-  const [postType, setPostType] = useState<string>('');
+  const [post, setPost] = useState<Post>();
 
   const navigation = useNavigation<NavigationProps<'AddExperience'>>();
   const { data: userDetails, isLoading: isUserDetailsLoading } = useFetchUserDetails(user?._id as string);
@@ -45,7 +44,6 @@ const Profile = () => {
 
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
   const bottomSheetDeleteModalRef = useRef<BottomSheetModal>(null);
-
 
   const { mutate: deletePost } = useDeletePost();
 
@@ -64,8 +62,7 @@ const Profile = () => {
 
   const handlePresentModalPress = useCallback((item: Post) => {
     bottomSheetModalRef.current?.present();
-    setPostId(item._id);
-    setPostType(item.type);
+    setPost(item);
   }, []);
 
   const handleDismissModalPress = useCallback(() => {
@@ -73,8 +70,19 @@ const Profile = () => {
   }, []);
 
   const handleEditPost = () => {
-    navigation.navigate('EditPost', { postId });
-    bottomSheetModalRef.current?.dismiss();
+    if (post) {
+      switch (post.type) {
+        case 'post':
+          navigation.navigate('EditPost', { postId: post._id });
+          break;
+        case 'event':
+          navigation.navigate('EditEvent', { postId: post._id });
+          break;
+        default:
+          break;
+      }
+      bottomSheetModalRef.current?.dismiss();
+    }
   };
 
   // const handleEditEvent = useCallback(() => {
@@ -88,18 +96,33 @@ const Profile = () => {
   }, []);
 
   const handleDeletePost = useCallback(() => {
-    deletePost(postId, {
-      onSuccess: () => {
-        refetchUserPosts();
-        bottomSheetDeleteModalRef.current?.dismiss();
-      },
-    });
+    if (post) {
+      deletePost(post._id, {
+        onSuccess: () => {
+          refetchUserPosts();
+          bottomSheetDeleteModalRef.current?.dismiss();
+        },
+      });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [postId]);
+  }, [post]);
 
   const handleDismissDeleteModal = useCallback(() => {
     bottomSheetDeleteModalRef.current?.dismiss();
   }, []);
+
+  const handlePostDetails = (item: any) => {
+    switch (item.type) {
+      case 'post':
+        navigation.navigate('PostDetails', { postId: item._id });
+        break;
+      case 'event':
+        navigation.navigate('EventDetails', { postId: item._id });
+        break;
+      default:
+        break;
+    }
+  };
 
   if (isProfilePending || isProfileFetching || isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
@@ -174,7 +197,7 @@ const Profile = () => {
             if (selectedTab === 'Activity') {
               return (
                 <PostCard
-                  onPress={() => navigation.navigate('PostDetails', { postId: item._id })}
+                  onPress={() => handlePostDetails(item)!}
                   onLongPress={() => handlePresentModalPress(item as Post)}
                   post={item as Post}
                 />
@@ -188,15 +211,15 @@ const Profile = () => {
       </SafeAreaView>
 
       <BottomActionModal ref={bottomSheetModalRef}>
-        <ActionButton title={`Edit ${postType}`} onPress={handleEditPost} />
-        <ActionButton title={`Delete ${postType}`} btnDelete onPress={openDeleteModal} />
+        <ActionButton title={`Edit ${post?.type}`} onPress={handleEditPost} />
+        <ActionButton title={`Delete ${post?.type}`} btnDelete onPress={openDeleteModal} />
         <ActionButton type="outline" title="Cancel" onPress={handleDismissModalPress} />
       </BottomActionModal>
 
       <BottomActionModal
         ref={bottomSheetDeleteModalRef}
-        actionTitle={`Delete ${postType}`}
-        actionSubtitle={`Are you sure you want to permanently delete your ${postType}? This action cannot be undone.`}>
+        actionTitle={`Delete ${post?.type}`}
+        actionSubtitle={`Are you sure you want to permanently delete your ${post?.type}? This action cannot be undone.`}>
         <ActionButton title="Delete" btnDelete onPress={handleDeletePost} />
         <ActionButton type="outline" title="Cancel" onPress={handleDismissDeleteModal} />
       </BottomActionModal>

@@ -5,13 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { Image } from 'react-native';
 import { useAtomValue } from 'jotai';
 
-import { useAddPost } from '../../hooks/post';
+import { useCreatePost } from '../../hooks';
 
 import { sessionStore } from '../../store/SessionStore';
 import { Button, CustomText, FormInput, FormInputMultiline, HeaderNavigation, UploadMedia } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
-import ScreenLoading from '../ScreenLoading';
 
 import avatar from '../../assets/images/avatar.png';
 import { useNavigation } from '@react-navigation/native';
@@ -34,10 +33,10 @@ const CreatePost = () => {
 
   const currentUser = useAtomValue(sessionStore);
 
-  const { mutate: addPost, isPending: isAddPostPending } = useAddPost();
+  const { mutate: createPost, isPending: isCreatePostPending } = useCreatePost();
 
   const onSubmit = async (data: { title: string; mediaUrls: string[]; videoUrl: string; content: string }) => {
-    addPost(
+    createPost(
       {
         type: 'post',
         title: data.title,
@@ -52,18 +51,6 @@ const CreatePost = () => {
       }
     );
   };
-
-  if (isAddPostPending) {
-    return (
-      <SafeAreaView style={Layout.flex}>
-        <HeaderNavigation title="Create Post" />
-
-        <View style={Layout.flex}>
-          <ScreenLoading />
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
@@ -93,7 +80,14 @@ const CreatePost = () => {
               control={control}
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
-                <UploadMedia initPhoto={value?.[0] || ''} onSubmit={mediaUrl => onChange([mediaUrl])} useAddMediaStyle={true} />
+                <UploadMedia
+                  inputLabel="Add media (optional)"
+                  uploadTitle="Upload file here"
+                  uploadSubtitle="Upload your PNG, JPG, WebP, SVG images here or add Video/Gif"
+                  initPhoto={value?.[0] || ''}
+                  onSubmit={mediaUrl => onChange([mediaUrl])}
+                  useAddMediaStyle={true}
+                />
               )}
               name="mediaUrls"
             />
@@ -128,7 +122,7 @@ const CreatePost = () => {
               name="content"
             />
 
-            <Button title="Publish" loading={isAddPostPending} onPress={handleSubmit(onSubmit)} />
+            <Button title="Publish" loading={isCreatePostPending} onPress={handleSubmit(onSubmit)} />
           </View>
         </View>
       </KeyboardAwareScrollView>

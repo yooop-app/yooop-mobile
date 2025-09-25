@@ -29,6 +29,7 @@ import {
   CreateEvent,
   CreatePost,
   EditPost,
+  EditEvent,
 } from './screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -78,6 +79,7 @@ const AppStackScreens = () => (
     <AppStack.Screen name="PostDetails" component={PostDetails} />
     <AppStack.Screen name="EditPost" component={EditPost} />
     <AppStack.Screen name="CreateEvent" component={CreateEvent} />
+    <AppStack.Screen name="EditEvent" component={EditEvent} />
   </AppStack.Navigator>
 );
 

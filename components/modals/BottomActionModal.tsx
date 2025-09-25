@@ -3,9 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import CustomText from '../CustomText';
 import { COLORS, SPACES } from '../../styles/Theme';
 
-const BottomActionModal = ({ ref, actionTitle, actionSubtitle, children }: any) => {
+const BottomActionModal = ({ ref, actionTitle, actionSubtitle, children, onDismiss }: any) => {
   return (
-    <BottomSheetModal ref={ref}>
+    <BottomSheetModal ref={ref} onDismiss={onDismiss}>
       <BottomSheetView>
         <View style={styles.container}>
           <View style={SPACES['mBottom-24']}>

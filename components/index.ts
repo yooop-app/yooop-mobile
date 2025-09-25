@@ -17,6 +17,8 @@ import EmptyState from './EmptyState';
 import UserCard from './UserCard';
 import { AttendeesModal, QuestionModal, BottomActionModal } from './modals';
 import ActionButton from './ActionButton';
+import DatePickerInput from './DatePickerInput';
+import DatePicker from './DatePicker';
 
 export {
   Button,
@@ -48,5 +50,7 @@ export {
   AttendeesModal,
   QuestionModal,
   ActionButton,
-  BottomActionModal
+  BottomActionModal,
+  DatePickerInput,
+  DatePicker
 };

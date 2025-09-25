@@ -2,22 +2,29 @@ import { useMutation } from '@tanstack/react-query';
 import { API } from '../../services';
 import { AxiosError } from 'axios';
 
-interface AddPostProps {
-  type: string;
-  title: string;
-  mediaUrls: string[];
-  videoUrl: string;
-  content: string;
+interface CreatePostProps {
+  type?: string;
+  title?: string;
+  mediaUrls?: string[];
+  videoUrl?: string;
+  startDate?: string;
+  startTime?: string;
+  endDate?: string;
+  endTime?: string;
+  eventType?: string;
+  locationName?: string;
+  content?: string;
+  availableSeats?: number;
 }
 
-const addPost = async (postData: AddPostProps) => {
+const createPost = async (postData: CreatePostProps) => {
   const res = await API.post('/posts', postData);
   return res?.data;
 };
 
-export const useAddPost = () => {
+export const useCreatePost = () => {
   return useMutation({
-    mutationFn: addPost,
+    mutationFn: createPost,
     onSuccess: data => data,
     onError: error => {
       const axiosError = error as AxiosError<{ errorCode?: number }>;

@@ -74,7 +74,7 @@ const EditPost = () => {
   if (isPending || isFetching) {
     return (
       <SafeAreaView style={Layout.flex}>
-        <HeaderNavigation title="Edit Post" />
+        <HeaderNavigation title="Edit post" />
 
         <View style={Layout.flex}>
           <ScreenLoading />
@@ -111,7 +111,14 @@ const EditPost = () => {
               control={control}
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
-                <UploadMedia initPhoto={value?.[0] || ''} onSubmit={mediaUrl => onChange([mediaUrl])} useAddMediaStyle={true} />
+                <UploadMedia
+                  inputLabel="Add media (optional)"
+                  uploadTitle="Upload file here"
+                  uploadSubtitle="Upload your PNG, JPG, WebP, SVG images here or add Video/Gif"
+                  initPhoto={value?.[0] || ''}
+                  onSubmit={mediaUrl => onChange([mediaUrl])}
+                  useAddMediaStyle={true}
+                />
               )}
               name="mediaUrls"
             />
