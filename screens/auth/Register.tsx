@@ -9,8 +9,6 @@ import { NavigationProps } from '../../types/navigationTypes';
 import { Controller, useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { UserCredentials } from '../../models';
-import { useSetAtom } from 'jotai';
-import { sessionStore } from '../../store';
 import { useRegister } from '../../hooks';
 
 const Register = () => {
@@ -28,9 +26,8 @@ const Register = () => {
       password: '',
     },
   });
-  const setSession = useSetAtom(sessionStore);
   const [error, setError] = useState<string | null>(null);
-  const { mutate, isPending } = useRegister(setSession, setError);
+  const { mutate, isPending } = useRegister(setError);
 
   const lowercaseRegex = /[a-z]/;
   const uppercaseRegex = /[A-Z]/;
@@ -55,7 +52,14 @@ const Register = () => {
   const hasEightChars = lengthRegex.test(watch('password'));
 
   const onSubmit = ({ name, email, password }: UserCredentials) => {
-    mutate({ name, email, password });
+    mutate(
+      { name, email, password },
+      {
+        onSuccess: () => {
+          navigation.navigate('RegistrationSuccess');
+        },
+      }
+    );
   };
 
   return (
@@ -81,7 +85,13 @@ const Register = () => {
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Email address" placeholder="example@email.com" value={value} onChangeText={onChange} isError={errors.email} />
+                <FormInput
+                  label="Email address"
+                  placeholder="example@email.com"
+                  value={value}
+                  onChangeText={onChange}
+                  isError={errors.email}
+                />
               )}
               name="email"
             />

@@ -30,10 +30,11 @@ import {
   CreatePost,
   EditPost,
   EditEvent,
+  RegistrationSuccess,
 } from './screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { BottomNavigation } from './components';
+import { BottomNavigation, Toaster } from './components';
 import { StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Layout } from './styles';
@@ -54,6 +55,7 @@ const AuthStackScreens = () => (
   <AuthStack.Navigator initialRouteName="Landing" screenOptions={stacksHeaderOptions}>
     <AuthStack.Screen name="Landing" component={Landing} />
     <AuthStack.Screen name="Register" component={Register} />
+    <AuthStack.Screen name="RegistrationSuccess" component={RegistrationSuccess} />
     <AuthStack.Screen name="Login" component={Login} />
     <AuthStack.Screen name="ForgotPassword" component={ForgotPassword} />
     <AuthStack.Screen name="ForgotPasswordSuccess" component={ForgotPasswordSuccess} />
@@ -128,6 +130,8 @@ const App = () => {
                 )}
               </NavigationContainer>
             </KeyboardProvider>
+
+            <Toaster />
           </SafeAreaProvider>
         </BottomSheetModalProvider>
       </QueryClientProvider>

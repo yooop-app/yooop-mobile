@@ -10,7 +10,7 @@ import { FlashList } from '@shopify/flash-list';
 import { useFetchUserDetails, useFetchExperiences, useFetchUserPost } from '../../hooks/profile/';
 
 import { Layout } from '../../styles';
-import { CustomText, Experience, PostCard, TabSwitch } from '../../components';
+import { CustomText, EmptyState, Experience, PostCard, TabSwitch } from '../../components';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RootStackParamList } from '../../types/navigationTypes';
 import { NavigationProps } from '../../types';
@@ -22,10 +22,15 @@ import arrowLeft from '../../assets/images/arrow_left.png';
 import { Experience as ExperienceType } from '../../models/experience.model';
 import { Post } from '../../models';
 
-const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
+const PhotoModal = ({ isVisible, onPress, userImage }: {
+  isVisible: boolean;
+  onPress: (value: boolean) => void;
+  userImage: string
+}) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
     <TouchableOpacity style={styles.photoModalContainer} onPress={() => onPress(false)}>
-      <Image source={userImage ? { uri: userImage } : avatar} resizeMethod="resize" resizeMode="cover" style={styles.photoModalImage} />
+      <Image source={userImage ? { uri: userImage } : avatar} resizeMethod="resize" resizeMode="cover"
+             style={styles.photoModalImage}/>
     </TouchableOpacity>
   </Modal>
 );
@@ -39,6 +44,7 @@ const PublicProfile = () => {
   const [selectedTab, setSelectedTab] = useState<string>('Activity');
   const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
   const userId = route.params.user;
+  console.log(userId);
   const navigation = useNavigation<NavigationProps<'PublicProfile'>>();
   const { data: userDetails, isLoading: isUserDetailsLoading } = useFetchUserDetails(userId as string);
   const { data: experiences, isLoading: isExperiencesLoading } = useFetchExperiences(userId as string);
@@ -48,21 +54,22 @@ const PublicProfile = () => {
     setSelectedTab(value);
   };
 
-  if (isUserDetailsLoading) {
+  if (isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
     return (
       <SafeAreaView style={Layout.flex}>
-        <ScreenLoading />
+        <ScreenLoading/>
       </SafeAreaView>
     );
   }
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={userDetails.results?.user?.avatarUrl} />
+      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible}
+                  userImage={userDetails.results?.user?.avatarUrl}/>
 
       <View style={Layout.safePadding}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={arrowLeft} style={Layout.icon24} />
+          <Image source={arrowLeft} style={Layout.icon24}/>
         </TouchableOpacity>
       </View>
 
@@ -101,18 +108,27 @@ const PublicProfile = () => {
               <CustomText style={styles.sectionText}>{userDetails.results?.user?.bio}</CustomText>
             </View>
 
-            <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
+            <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch}/>
           </>
         }
         data={selectedTab === 'Activity' ? userPosts?.results : experiences?.results}
         renderItem={({ item }: { item: ListItem }) => {
           if (selectedTab === 'Activity') {
-            return <PostCard post={item as Post} />;
+            return <PostCard
+              onPress={() => navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id })}
+              post={item as Post}/>;
           } else {
-            return <Experience experience={item as ExperienceType} />;
+            return <Experience experience={item as ExperienceType}/>;
           }
         }}
         keyExtractor={(item: ListItem) => item._id}
+        ListEmptyComponent={
+          selectedTab === 'Activity' ? (
+            <EmptyState title="No activity yet. Start sharing your thoughts and experiences!"/>
+          ) : (
+            <EmptyState title="No experiences yet. Add your first experience to showcase your journey!"/>
+          )
+        }
       />
     </SafeAreaView>
   );

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { FlashList } from '@shopify/flash-list';
 
 import { useFetchUsers } from '../../hooks/community/useFetchUsers';
@@ -21,23 +20,20 @@ const Community = () => {
       <Header title="Community" />
 
       <View style={Layout.safePaddingHorizontal}>
-        <KeyboardAwareScrollView>
-          <View style={Layout.flex}>
-            <FormInput
-              placeholder="Search People..."
-              value={search}
-              onChangeText={searchText => setSearch(searchText)}
-              icon={!search ? 'Search' : 'Close'}
-              onIconPress={() => setSearch('')}
-            />
-          </View>
-        </KeyboardAwareScrollView>
+        <FormInput
+          placeholder="Search People..."
+          value={search}
+          onChangeText={searchText => setSearch(searchText)}
+          icon={!search ? 'Search' : 'Close'}
+          onIconPress={() => setSearch('')}
+        />
       </View>
 
-      <FlashList
-        contentContainerStyle={Layout.safePadding}
+      <FlashList<User>
+        contentContainerStyle={Layout.safePaddingHorizontal}
         data={users?.results || []}
         renderItem={({ item }) => <UserCard user={item as User} />}
+        keyExtractor={item => item._id as string}
       />
     </SafeAreaView>
   );

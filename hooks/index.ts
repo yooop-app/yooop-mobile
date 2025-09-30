@@ -1,10 +1,9 @@
 import { useRegister, useLogin, useForgotPassword } from './auth';
 import { useFetchUsers } from './community';
 import { useFetchPosts, useFetchPost, useAttendEvent } from './feed';
-import { useCreatePost, useEditPost, useDeletePost } from './post';
+import { useCreatePost, useEditPost, useDeletePost, useLikePost, useAddComment, useRepostPost } from './post';
 import {
   useLogout,
-  useFetchProfile,
   useChangePassword,
   useEditProfile,
   useUploadPhoto,
@@ -28,7 +27,6 @@ export {
   useEditPost,
   useDeletePost,
   useLogout,
-  useFetchProfile,
   useChangePassword,
   useEditProfile,
   useUploadPhoto,
@@ -37,5 +35,8 @@ export {
   useFetchExperiences,
   useDeleteExperience,
   useFetchUserDetails,
-  useFetchUserPost
+  useFetchUserPost,
+  useLikePost,
+  useAddComment,
+  useRepostPost
 };

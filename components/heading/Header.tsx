@@ -12,18 +12,30 @@ import { NavigationProps } from '../../types';
 const Header = ({ title }: { title: string }) => {
   const navigation = useNavigation<NavigationProps<'Header'>>();
 
+  const handleLogoPress = () => {
+    navigation.navigate('BottomNavigation', {
+      screen: 'FeedTab' as any,
+      params: {
+        screen: 'Feed',
+      },
+    });
+  };
+
   return (
     <View style={styles.container}>
-      <Image source={logo} style={styles.logo} />
+      <TouchableOpacity onPress={handleLogoPress}>
+        <Image source={logo} style={styles.logo}/>
+      </TouchableOpacity>
 
       <CustomText style={styles.title}>{title}</CustomText>
 
       {title === 'My Profile' ? (
-        <TouchableOpacity style={[styles.hiddenElement, Layout.alignEnd]} onPress={() => navigation.navigate('Settings')}>
-          <Image source={settings} style={Layout.icon24} />
+        <TouchableOpacity style={[styles.hiddenElement, Layout.alignEnd]}
+                          onPress={() => navigation.navigate('Settings')}>
+          <Image source={settings} style={Layout.icon24}/>
         </TouchableOpacity>
       ) : (
-        <View style={styles.hiddenElement} />
+        <View style={styles.hiddenElement}/>
       )}
     </View>
   );

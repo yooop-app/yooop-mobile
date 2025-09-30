@@ -1,5 +1,6 @@
-import AttendeesModal from './AttendeesModal';
+import UserListModal from './UserListModal.tsx';
 import QuestionModal from './QuestionModal';
 import BottomActionModal from './BottomActionModal';
+import CommentsModal from './CommentsModal';
 
-export { AttendeesModal, QuestionModal, BottomActionModal };
+export { UserListModal, QuestionModal, BottomActionModal, CommentsModal };

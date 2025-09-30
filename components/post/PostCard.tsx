@@ -4,6 +4,10 @@ import CustomText from '../CustomText';
 import PostAuthor from './PostAuthor';
 import PostActions from './PostActions';
 import { Post } from '../../models';
+import Layout from '../../styles/Layout';
+import repost from '../../assets/images/repost.png';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProps } from '../../types';
 
 interface PostCardProps {
   post: Post;
@@ -12,27 +16,94 @@ interface PostCardProps {
 }
 
 const PostCard = ({ post, onPress, onLongPress }: PostCardProps) => {
+  const navigation = useNavigation<NavigationProps<'PostDetails'>>();
+
   return (
-    <TouchableOpacity onPress={onPress} onLongPress={onLongPress} delayLongPress={300} activeOpacity={0.7} style={styles.container}>
+    <View style={styles.container}>
       <PostAuthor
         category={post.type}
         authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post.author?.name}
         authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post.author?.avatarUrl}
         timestamp={post.createdAt}
+        onPress={() =>
+          navigation.navigate('PublicProfile', {
+            user: post.isPostByAdmin ? (post?.adminAuthor?._id as string) : (post?.author?._id as string),
+          })
+        }
       />
-      <CustomText style={styles.title}>{post.title}</CustomText>
 
-      {post.mediaUrls && post.mediaUrls.length > 0 ? (
-        <Image source={{ uri: post.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
-      ) : (
-        <View style={styles.image} />
+      {post.repost && (
+        <>
+          <View style={[Layout.row, Layout.alignCenter]}>
+            <Image source={repost} style={Layout.icon18} />
+            <CustomText style={styles.repostText}>Repost</CustomText>
+          </View>
+
+          <View style={styles.opacity}>
+            <PostAuthor
+              category={post.repost.type}
+              authorName={post.repost.isPostByAdmin ? post?.repost.adminAuthor?.name : post.repost.author?.name}
+              authorAvatar={post.repost.isPostByAdmin ? post?.repost.adminAuthor?.avatarUrl : post.repost.author?.avatarUrl}
+              timestamp={post.repost.createdAt}
+              onPress={() =>
+                navigation.navigate('PublicProfile', {
+                  user: post?.repost?.isPostByAdmin ? (post?.repost?.adminAuthor?._id as string) : (post?.repost?.author?._id as string),
+                })
+              }
+            />
+          </View>
+
+          <TouchableOpacity onPress={onPress} onLongPress={onLongPress} delayLongPress={300} activeOpacity={0.7}>
+            <CustomText style={styles.title}>{post.repost.title}</CustomText>
+
+            {post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? (
+              <Image source={{ uri: post.repost.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
+            ) : (
+              <View style={styles.image} />
+            )}
+
+            <CustomText style={styles.text}>{post.repost.content}</CustomText>
+          </TouchableOpacity>
+
+          <View style={styles.separator} />
+
+          <PostActions
+            postId={post._id}
+            repostId={post.repost._id}
+            likes={post.likeCount}
+            comments={post.commentCount}
+            shares={post.repostsBy?.length || 0}
+            likedBy={post.likes || []}
+          />
+        </>
       )}
 
-      <CustomText style={styles.text}>{post.content}</CustomText>
+      {!post.repost && (
+        <>
+          <TouchableOpacity onPress={onPress} onLongPress={onLongPress} delayLongPress={300} activeOpacity={0.7}>
+            <CustomText style={styles.title}>{post.title}</CustomText>
 
-      <View style={styles.separator} />
-      <PostActions likes={post.likeCount} comments={post.commentCount} shares={post.repostsBy?.length || 0} />
-    </TouchableOpacity>
+            {post.mediaUrls && post.mediaUrls.length > 0 ? (
+              <Image source={{ uri: post.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
+            ) : (
+              <View style={styles.image} />
+            )}
+
+            <CustomText style={styles.text}>{post.content}</CustomText>
+          </TouchableOpacity>
+
+          <View style={styles.separator} />
+
+          <PostActions
+            postId={post._id}
+            likes={post.likeCount}
+            comments={post.commentCount}
+            shares={post.repostsBy?.length || 0}
+            likedBy={post.likes || []}
+          />
+        </>
+      )}
+    </View>
   );
 };
 
@@ -69,12 +140,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: COLORS.textBlack,
   },
+  repostText: {
+    marginVertical: 8,
+    marginLeft: 8,
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 14,
+    color: COLORS.midGray,
+  },
   separator: {
     width: '100%',
     height: 1,
     backgroundColor: COLORS.lightGray,
     marginTop: 12,
     marginBottom: 12,
+  },
+  opacity: {
+    opacity: 0.5,
   },
 });
 

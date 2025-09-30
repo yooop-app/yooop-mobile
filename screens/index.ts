@@ -1,5 +1,5 @@
 import SplashScreen from './SplashScreen';
-import { Landing, Register, Login, ForgotPassword, ForgotPasswordSuccess, ResetPassword } from './auth';
+import { Landing, Register, RegistrationSuccess, Login, ForgotPassword, ForgotPasswordSuccess, ResetPassword } from './auth';
 import ScreenLoading from './ScreenLoading';
 import Redirects from './Redirects';
 import { Community } from './community';
@@ -14,6 +14,7 @@ export {
   SplashScreen,
   Landing,
   Register,
+  RegistrationSuccess,
   Login,
   ForgotPassword,
   ForgotPasswordSuccess,

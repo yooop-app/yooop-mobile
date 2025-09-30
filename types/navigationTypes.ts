@@ -19,6 +19,7 @@ export type RootStackParamList = {
   Feed: undefined;
   Landing: undefined;
   Register: undefined;
+  RegistrationSuccess: undefined;
   Login: undefined;
   ForgotPassword: undefined;
   ForgotPasswordSuccess: undefined;

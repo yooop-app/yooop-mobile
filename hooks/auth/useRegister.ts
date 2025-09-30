@@ -2,10 +2,10 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { useMutation } from '@tanstack/react-query';
 
-import { API, SessionService } from '../../services';
+import { API } from '../../services';
 import { AxiosError } from 'axios';
 
-import { UserCredentials, User } from '../../models';
+import { UserCredentials } from '../../models';
 import { Validators } from '../../utils';
 
 const register = async ({ name, email, password }: UserCredentials) => {
@@ -21,17 +21,11 @@ const register = async ({ name, email, password }: UserCredentials) => {
   return res?.data;
 };
 
-export const useRegister = (setSession: Dispatch<SetStateAction<User | null>>, setError: Dispatch<SetStateAction<string | null>>) => {
+export const useRegister = (setError: Dispatch<SetStateAction<string | null>>) => {
   return useMutation({
     mutationFn: async (credentials: UserCredentials) => {
       setError(null); // Reset error
       return register(credentials);
-    },
-    onSuccess: async data => {
-      await SessionService.setAccessToken(data?.token);
-      await SessionService.setUserSession(data?.results);
-      setSession(data?.results);
-      return data;
     },
     onError: (
       error: AxiosError<{

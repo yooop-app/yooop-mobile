@@ -5,7 +5,8 @@ import { ChangePasswordCredentials } from '../../models';
 import { Dispatch, SetStateAction } from 'react';
 
 const changePassword = async ({ oldPassword, newPassword }: ChangePasswordCredentials) => {
-  const res = await API.post('/change-password', { oldPassword, newPassword });
+  const res = await API.patch('/change-password', { oldPassword, newPassword });
+  console.log(res);
   return res?.data;
 };
 

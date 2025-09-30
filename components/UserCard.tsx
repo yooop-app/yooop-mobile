@@ -11,34 +11,28 @@ import CustomText from './CustomText';
 import avatar from '../assets/images/avatar.png';
 import eventLocation from '../assets/images/event_location.png';
 
-interface UserCardProps {
-  user: User;
-}
-
-const UserCard = ({ user }: UserCardProps) => {
+const UserCard = ({ user }: { user: User }) => {
   const navigation = useNavigation<NavigationProps<'PublicProfile'>>();
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity onPress={() => navigation.navigate('PublicProfile', { user: user._id })}>
-        <View style={[Layout.row, Layout.alignCenter]}>
-          <View style={styles.image}>
-            <Image source={user.avatarUrl ? { uri: user.avatarUrl } : avatar} style={styles.image} />
-          </View>
-          <View style={SPACES['mLeft-16']}>
-            <CustomText style={styles.title}>{user.name || 'No Name'}</CustomText>
-            <CustomText style={[styles.text, styles.black]}>{user.industryRole || 'No Industry'}</CustomText>
-            <View style={styles.infoContent}>
-              <Image source={eventLocation} style={Layout.icon16} />
+    <TouchableOpacity style={styles.container} onPress={() => navigation.navigate('PublicProfile', { user: user._id || '' })}>
+      <View style={[Layout.row, Layout.alignCenter]}>
+        <View style={styles.image}>
+          <Image source={user.avatarUrl ? { uri: user.avatarUrl } : avatar} style={styles.image} />
+        </View>
+        <View style={SPACES['mLeft-16']}>
+          <CustomText style={styles.title}>{user.name || 'No Name'}</CustomText>
+          <CustomText style={[styles.text, styles.black]}>{user.industryRole || 'No Industry'}</CustomText>
+          <View style={styles.infoContent}>
+            <Image source={eventLocation} style={Layout.icon16} />
 
-              <View style={SPACES['mLeft-4']}>
-                <CustomText style={styles.text}>{user.locationName || 'No Location'}</CustomText>
-              </View>
+            <View style={SPACES['mLeft-4']}>
+              <CustomText style={styles.text}>{user.locationName || 'No Location'}</CustomText>
             </View>
           </View>
         </View>
-      </TouchableOpacity>
-    </View>
+      </View>
+    </TouchableOpacity>
   );
 };
 
