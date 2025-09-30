@@ -56,6 +56,19 @@ const Feed = () => {
       <SafeAreaView style={Layout.flex}>
         <Header title="My Feed" />
 
+        <View style={SPACES['pBottom-16']}>
+          <ChipGroup
+            scrollable
+            data={Mock.postTypes}
+            itemKey="title"
+            itemValue="value"
+            selected={selectedType}
+            onSelect={(value: any) => {
+              setSelectedType(value);
+            }}
+          />
+        </View>
+
         <View style={Layout.flex}>
           <ScreenLoading />
         </View>
