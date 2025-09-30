@@ -44,7 +44,6 @@ const PublicProfile = () => {
   const [selectedTab, setSelectedTab] = useState<string>('Activity');
   const [isPhotoModalVisible, setIsPhotoModalVisible] = useState<boolean>(false);
   const userId = route.params.user;
-  console.log(userId);
   const navigation = useNavigation<NavigationProps<'PublicProfile'>>();
   const { data: userDetails, isLoading: isUserDetailsLoading } = useFetchUserDetails(userId as string);
   const { data: experiences, isLoading: isExperiencesLoading } = useFetchExperiences(userId as string);

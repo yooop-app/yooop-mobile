@@ -84,7 +84,6 @@ const EditEvent = () => {
   useEffect(() => {
     if (data) {
       const post = mapPost(data);
-      console.log(JSON.stringify(post, null, 2));
 
       if (post.endDate || post.endTime) {
         setShowEndDate(true);
@@ -151,18 +150,6 @@ const EditEvent = () => {
     content: string;
     availableSeats: string;
   }) => {
-    console.log({
-      mediaUrls,
-      title,
-      startDate,
-      startTime,
-      endDate,
-      endTime,
-      eventType,
-      ...(locationName && { locationName }),
-      content,
-      availableSeats,
-    });
     const sDate = new Date(startDate).toISOString();
     const sTime = format(new Date(startTime), 'hh:mm');
     const eDate = endDate ? new Date(endDate).toISOString() : undefined;
