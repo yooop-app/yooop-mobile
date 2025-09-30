@@ -1,5 +1,5 @@
 import SplashScreen from './SplashScreen';
-import { Landing, Register, Login, ForgotPassword, ForgotPasswordSuccess, ResetPassword } from './auth';
+import { Landing, Register, RegistrationSuccess, Login, ForgotPassword, ForgotPasswordSuccess, ResetPassword } from './auth';
 import ScreenLoading from './ScreenLoading';
 import Redirects from './Redirects';
 import { Community } from './community';
@@ -8,12 +8,13 @@ import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
 import Terms from './Terms';
 import { CreatePost, EditPost } from './post';
 import PublicProfile from './public/PublicProfile';
-import { CreateEvent } from './event';
+import { CreateEvent, EditEvent } from './event';
 
 export {
   SplashScreen,
   Landing,
   Register,
+  RegistrationSuccess,
   Login,
   ForgotPassword,
   ForgotPasswordSuccess,
@@ -35,5 +36,6 @@ export {
   EditExperience,
   CreatePost,
   EditPost,
-  CreateEvent
+  CreateEvent,
+  EditEvent
 };

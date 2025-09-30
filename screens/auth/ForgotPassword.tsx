@@ -31,7 +31,7 @@ const ForgotPassword = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Forgot Password" />
+      <HeaderNavigation title="" />
 
       <KeyboardAwareScrollView>
         {error && <ErrorBanner title={error} onDismiss={() => setError(null)} />}

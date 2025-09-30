@@ -21,9 +21,9 @@ const Redirects = () => {
                 state: {
                   routes: [
                     {
-                      name: 'CommunityTab',
+                      name: 'FeedTab',
                       state: {
-                        routes: [{ name: 'Community' }],
+                        routes: [{ name: 'Feed' }],
                       },
                     },
                   ],

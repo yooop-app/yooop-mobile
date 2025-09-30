@@ -1,6 +1,13 @@
 import { View, ScrollView, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomText, HeaderNavigation, Button, PostEventInfo, AttendeesModal } from '../../components';
+import {
+  CustomText,
+  HeaderNavigation,
+  Button,
+  PostEventInfo,
+  UserListModal,
+  BottomActionModal
+} from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
@@ -8,11 +15,12 @@ import { RootStackParamList } from '../../types/navigationTypes';
 import { NavigationProps } from '../../types';
 import avatar from '../../assets/images/avatar.png';
 import { useAttendEvent, useFetchPost } from '../../hooks/feed';
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useAtom } from 'jotai';
 import { sessionStore } from '../../store/SessionStore';
 import { User } from '../../models';
 import ScreenLoading from '../ScreenLoading';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
 type EventDetailsRouteProp = RouteProp<RootStackParamList, 'EventDetails'>;
 
@@ -21,52 +29,33 @@ const EventDetails = () => {
   const { postId } = route.params;
   const navigation = useNavigation<NavigationProps<'EventDetails'>>();
   const [isAttending, setIsAttending] = useState(false);
-  const [showAttendeesModal, setShowAttendeesModal] = useState(false);
   const [currentUser] = useAtom(sessionStore);
+  const bottomSheetModalRef = useRef<BottomSheetModal>(null);
 
-  // Fetch post data using the new hook
-  const { data: postData, isLoading: isPostLoading, error: postError } = useFetchPost(postId);
+  const { data: postData, isLoading: isPostLoading } = useFetchPost(postId);
   const post = postData?.results?.post;
 
   const { mutate: attendEvent, isPending: isAttendingLoading } = useAttendEvent();
 
-  // Show loading screen while fetching post data
+  const handlePresentModalPress = useCallback(() => {
+    bottomSheetModalRef.current?.present();
+  }, []);
+
   if (isPostLoading) {
-    return <ScreenLoading />;
+    return <ScreenLoading/>;
   }
 
-  // Show error state if post fetch failed
-  if (postError || !post) {
-    return (
-      <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-        <HeaderNavigation title="Event details" />
-        <View style={[Layout.flex, Layout.centered, SPACES['p-20']]}>
-          <CustomText style={styles.errorText}>
-            Failed to load event details. Please try again.
-          </CustomText>
-          <CustomText style={[styles.errorText, { marginTop: 10, fontSize: 12 }]}>
-            Post ID: {postId}
-          </CustomText>
-          {postError && (
-            <CustomText style={[styles.errorText, { marginTop: 10, fontSize: 12 }]}>
-              Error: {postError.message}
-            </CustomText>
-          )}
-        </View>
-      </SafeAreaView>
-    );
+  if (!post) {
+    return null;
   }
 
   const handleAttendPress = () => {
     attendEvent(post._id, {
       onSuccess: () => {
         setIsAttending(true);
-        console.log('Successfully attended event');
       },
       onError: (error: any) => {
         console.error('Error attending event:', error);
-        // You can add user feedback here, like showing an alert or toast
-        // Alert.alert('Error', error.message);
       }
     });
   };
@@ -151,7 +140,7 @@ const EventDetails = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Event details" />
+      <HeaderNavigation title="Event details"/>
 
       <ScrollView style={Layout.safePadding}>
         {post.mediaUrls && post.mediaUrls.length > 0 ? (
@@ -166,16 +155,16 @@ const EventDetails = () => {
 
         <CustomText style={styles.title}>{post.title}</CustomText>
 
-        <PostEventInfo post={post} />
+        <PostEventInfo post={post}/>
 
-        <View style={styles.separator} />
+        <View style={styles.separator}/>
 
         <View>
           <CustomText style={styles.subtitle}>Description</CustomText>
           <CustomText style={styles.description}>{post.content}</CustomText>
         </View>
 
-        <View style={styles.separator} />
+        <View style={styles.separator}/>
 
         <View>
           <CustomText style={styles.subtitle}>Organizer</CustomText>
@@ -189,7 +178,7 @@ const EventDetails = () => {
               style={styles.attendeesContainer}
               onPress={() => {
                 if (post.attendees && post.attendees.length > 0) {
-                  setShowAttendeesModal(true);
+                  handlePresentModalPress()
                 }
               }}
               activeOpacity={post.attendees && post.attendees.length > 0 ? 0.7 : 1}
@@ -209,7 +198,7 @@ const EventDetails = () => {
                 </View>
               )}
               <CustomText style={styles.attendeesText}>
-                {post.attendees?.length || 0} attending
+                {post?.attendees?.length || 0} attending
               </CustomText>
             </TouchableOpacity>
           </View>
@@ -225,11 +214,12 @@ const EventDetails = () => {
         </View>
       </ScrollView>
 
-      <AttendeesModal
-        isVisible={showAttendeesModal}
-        onClose={() => setShowAttendeesModal(false)}
-        attendees={post.attendees || []}
-      />
+      <BottomActionModal actionTitle={`Attendees (${post?.attendees?.length || 0})`} ref={bottomSheetModalRef}>
+        <UserListModal
+          users={post?.attendees || []}
+          navigation={navigation}
+        />
+      </BottomActionModal>
     </SafeAreaView>
   );
 };
@@ -304,12 +294,6 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-Regular',
     fontSize: 14,
     color: COLORS.textBlack,
-  },
-  errorText: {
-    fontFamily: 'PlusJakartaSans-Regular',
-    fontSize: 16,
-    color: COLORS.textBlack,
-    textAlign: 'center',
   },
 });
 

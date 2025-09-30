@@ -19,6 +19,7 @@ export type RootStackParamList = {
   Feed: undefined;
   Landing: undefined;
   Register: undefined;
+  RegistrationSuccess: undefined;
   Login: undefined;
   ForgotPassword: undefined;
   ForgotPasswordSuccess: undefined;
@@ -43,6 +44,7 @@ export type RootStackParamList = {
   EventDetails: { postId: string };
   PostDetails: { postId: string };
   EditPost: { postId: string };
+  EditEvent: { postId: string };
 };
 
 // Define a type for the navigation prop

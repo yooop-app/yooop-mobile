@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import avatar from '../../assets/images/avatar.png';
 import { COLORS, SPACES } from '../../styles/Theme';
 import CustomText from '../CustomText';
@@ -11,11 +11,12 @@ interface PostAuthorProps {
   authorName?: string;
   authorAvatar?: string;
   timestamp?: string;
+  onPress?: () => void;
 }
 
-const PostAuthor = ({ category, authorName, authorAvatar, timestamp }: PostAuthorProps) => {
+const PostAuthor = ({ category, authorName, authorAvatar, timestamp, onPress }: PostAuthorProps) => {
   return (
-    <View style={styles.container}>
+    <TouchableOpacity onPress={onPress} style={styles.container}>
       <View style={[Layout.row, Layout.alignCenter]}>
         <Image
           source={authorAvatar ? { uri: authorAvatar } : avatar}
@@ -33,7 +34,7 @@ const PostAuthor = ({ category, authorName, authorAvatar, timestamp }: PostAutho
       </View>
 
       <PostTag category={category} />
-    </View>
+    </TouchableOpacity>
   );
 };
 

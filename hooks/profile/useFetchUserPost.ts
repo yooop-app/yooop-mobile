@@ -2,11 +2,7 @@ import { AxiosError } from 'axios';
 import { API } from '../../services';
 import { useQuery } from '@tanstack/react-query';
 
-interface GetUserPostProps {
-  userId: string;
-}
-
-const getUserPost = async ({ userId }: GetUserPostProps) => {
+const getUserPost = async ({ userId }: { userId: string }) => {
   try {
     const res = await API.get(`/users/${userId}/posts`);
     return res?.data;

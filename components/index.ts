@@ -15,8 +15,12 @@ import ChipGroup from './ChipGroup';
 import FloatingActionButton from './FloatingActionButton';
 import EmptyState from './EmptyState';
 import UserCard from './UserCard';
-import { AttendeesModal, QuestionModal, BottomActionModal } from './modals';
+import { UserListModal, QuestionModal, BottomActionModal, CommentsModal } from './modals';
 import ActionButton from './ActionButton';
+import DatePickerInput from './DatePickerInput';
+import DatePicker from './DatePicker';
+import AutocompleteLocation from './AutocompleteLocation';
+import Toaster from './Toaster';
 
 export {
   Button,
@@ -45,8 +49,13 @@ export {
   FloatingActionButton,
   EmptyState,
   UserCard,
-  AttendeesModal,
+  UserListModal,
   QuestionModal,
   ActionButton,
-  BottomActionModal
+  BottomActionModal,
+  DatePickerInput,
+  DatePicker,
+  CommentsModal,
+  AutocompleteLocation,
+  Toaster
 };

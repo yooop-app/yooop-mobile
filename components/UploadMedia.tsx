@@ -8,20 +8,28 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { SessionService } from '../services';
 import { useUploadPhoto } from '../hooks';
 import CustomText from './CustomText';
+import { Layout } from '../styles';
+import upload from '../assets/images/upload.png';
 
 const AddMediaStyle = ({
+  inputLabel,
+  uploadTitle,
+  uploadSubtitle,
   onPress,
   isUploading,
   selectedImage,
   onRemove,
 }: {
+  inputLabel?: string;
+  uploadTitle?: string;
+  uploadSubtitle?: string;
   onPress: () => void;
   isUploading: boolean;
   selectedImage?: string;
   onRemove?: () => void;
 }) => (
   <View style={styles.addMediaContainer}>
-    <CustomText style={styles.addMediaLabel}>Add media (optional)</CustomText>
+    {inputLabel && <CustomText style={styles.addMediaLabel}>{inputLabel}</CustomText>}
     <View style={styles.addMediaUploadArea}>
       <TouchableOpacity style={styles.addMediaTouchable} onPress={onPress} disabled={isUploading}>
         {selectedImage ? (
@@ -29,10 +37,10 @@ const AddMediaStyle = ({
         ) : (
           <View style={styles.addMediaContent}>
             <View style={styles.addMediaIcon}>
-              <CustomText style={styles.addMediaIconText}>↑</CustomText>
+              <Image source={upload} style={Layout.icon20} />
             </View>
-            <CustomText style={styles.addMediaTitle}>Upload File Here</CustomText>
-            <CustomText style={styles.addMediaSubtitle}>Upload your PNG, JPG, WebP, SVG images here or add Video/Gif</CustomText>
+            {uploadTitle && <CustomText style={styles.addMediaTitle}>{uploadTitle}</CustomText>}
+            {uploadSubtitle && <CustomText style={styles.addMediaSubtitle}>{uploadSubtitle}</CustomText>}
           </View>
         )}
       </TouchableOpacity>
@@ -47,11 +55,14 @@ const AddMediaStyle = ({
 
 interface UploadMediaProps {
   initPhoto?: string;
+  uploadTitle?: string;
+  uploadSubtitle?: string;
+  inputLabel?: string;
   onSubmit?: (value: string) => void;
   useAddMediaStyle?: boolean;
 }
 
-const UploadMedia = ({ initPhoto, onSubmit, useAddMediaStyle = false }: UploadMediaProps) => {
+const UploadMedia = ({ initPhoto, inputLabel, uploadTitle, uploadSubtitle, onSubmit, useAddMediaStyle = false }: UploadMediaProps) => {
   const [photo, setPhoto] = useState<string>('');
   const { mutate: uploadPhoto, isPending: isUploadPhotoPending } = useUploadPhoto();
 
@@ -290,6 +301,9 @@ const UploadMedia = ({ initPhoto, onSubmit, useAddMediaStyle = false }: UploadMe
 
   return (
     <AddMediaStyle
+      inputLabel={inputLabel}
+      uploadTitle={uploadTitle}
+      uploadSubtitle={uploadSubtitle}
       onPress={Platform.OS === 'ios' ? handleSheetOpen : handleChooseGallery}
       isUploading={isUploadPhotoPending}
       selectedImage={photo}
@@ -337,11 +351,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
-  },
-  addMediaIconText: {
-    fontSize: 20,
-    color: COLORS.white,
-    fontWeight: 'bold',
   },
   addMediaTitle: {
     fontFamily: 'PlusJakartaSans-Bold',

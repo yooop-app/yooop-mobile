@@ -1,16 +1,16 @@
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ChipGroup, Header, PostCard, EventCard, JobCard, FundingCard } from '../../components';
+import { ChipGroup, Header, PostCard, EventCard, JobCard, FundingCard, EmptyState } from '../../components';
 import { Layout } from '../../styles';
 import { FlashList } from '@shopify/flash-list';
 import { useCallback, useState } from 'react';
-import { useFetchPosts } from '../../hooks/feed';
+import { useFetchPosts } from '../../hooks';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import ScreenLoading from '../ScreenLoading.tsx';
-import CustomText from '../../components/CustomText';
 import { Post } from '../../models';
-import { Utils } from '../../utils';
-import { NavigationProps } from '../../types/navigationTypes.ts';
+import { NavigationProps } from '../../types';
+import { Mock } from '../../mock.ts';
+import { SPACES } from '../../styles/Theme.ts';
 
 const Feed = () => {
   const [selectedType, setSelectedType] = useState<string>('all');
@@ -28,7 +28,9 @@ const Feed = () => {
 
     switch (type) {
       case 'post':
-        return <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item._id })} post={item} />;
+        return (
+          <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id })} post={item} />
+        );
       case 'event':
         return <EventCard post={item} />;
       case 'job':
@@ -36,7 +38,9 @@ const Feed = () => {
       case 'funding':
         return <FundingCard post={item} />;
       default:
-        return <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item._id })} post={item} />;
+        return (
+          <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id })} post={item} />
+        );
     }
   };
 
@@ -63,25 +67,26 @@ const Feed = () => {
     <>
       <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
         <Header title="My Feed" />
-        <ChipGroup
-          scrollable
-          data={Utils.postTypes}
-          itemKey="title"
-          itemValue="value"
-          selected={selectedType}
-          onSelect={(value: any) => {
-            setSelectedType(value);
-          }}
-        />
+
+        <View style={SPACES['pBottom-16']}>
+          <ChipGroup
+            scrollable
+            data={Mock.postTypes}
+            itemKey="title"
+            itemValue="value"
+            selected={selectedType}
+            onSelect={(value: any) => {
+              setSelectedType(value);
+            }}
+          />
+        </View>
+
         <FlashList
           contentContainerStyle={Layout.safePadding}
           data={posts}
           renderItem={renderItem}
-          ListEmptyComponent={
-            <View style={[Layout.safePadding, Layout.alignCenter]}>
-              <CustomText>No posts found</CustomText>
-            </View>
-          }
+          keyExtractor={item => item._id}
+          ListEmptyComponent={<EmptyState title={'No posts yet. Start sharing your thoughts'} />}
         />
       </SafeAreaView>
     </>

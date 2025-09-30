@@ -3,8 +3,8 @@ import { useMutation } from '@tanstack/react-query';
 import { User } from '../../models';
 import { AxiosError } from 'axios';
 
-const editProfile = async ({ name, bio, avatarUrl, locationName }: User) => {
-  const res = await API.patch('/profile', { name, bio, avatarUrl, locationName });
+const editProfile = async (data: User) => {
+  const res = await API.patch('/profile', data);
   return res?.data;
 };
 

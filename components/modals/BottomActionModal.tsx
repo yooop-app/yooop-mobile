@@ -2,12 +2,13 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { StyleSheet, View } from 'react-native';
 import CustomText from '../CustomText';
 import { COLORS, SPACES } from '../../styles/Theme';
+import { Layout } from '../../styles';
 
-const BottomActionModal = ({ ref, actionTitle, actionSubtitle, children }: any) => {
+const BottomActionModal = ({ ref, actionTitle, actionSubtitle, children, index, snapPoints }: any) => {
   return (
-    <BottomSheetModal ref={ref}>
-      <BottomSheetView>
-        <View style={styles.container}>
+    <BottomSheetModal ref={ref} index={index} snapPoints={snapPoints}>
+      <BottomSheetView style={snapPoints && Layout.h100}>
+        <View style={[styles.container, snapPoints && Layout.flex]}>
           <View style={SPACES['mBottom-24']}>
             {actionTitle && <CustomText style={styles.title}>{actionTitle}</CustomText>}
             {actionSubtitle && <CustomText style={styles.subtitle}>{actionSubtitle}</CustomText>}
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
   container: {
     paddingLeft: 20,
     paddingRight: 20,
-    paddingBottom: 20
+    paddingBottom: 20,
   },
   title: {
     fontFamily: 'PlusJakartaSans-Bold',

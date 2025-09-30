@@ -3,15 +3,23 @@ import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 
 interface EditPostProps {
-  postId: string;
-  title: string;
-  mediaUrls: string[];
-  videoUrl: string;
-  content: string;
+  postId?: string;
+  title?: string;
+  mediaUrls?: string[];
+  videoUrl?: string;
+  content?: string;
+  startDate?: string;
+  startTime?: string;
+  endDate?: string;
+  endTime?: string;
+  eventType?: string;
+  locationName?: string;
+  availableSeats?: number;
 }
 
-const editPost = async ({ postId, title, mediaUrls, videoUrl, content }: EditPostProps) => {
-  const res = await API.patch(`/posts/${postId}`, { title, mediaUrls, videoUrl, content });
+const editPost = async (data: EditPostProps) => {
+  const { postId, ...props } = data;
+  const res = await API.patch(`/posts/${postId}`, props);
   return res?.data;
 };
 
