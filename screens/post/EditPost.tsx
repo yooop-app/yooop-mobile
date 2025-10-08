@@ -13,10 +13,12 @@ import ScreenLoading from '../ScreenLoading';
 
 import avatar from '../../assets/images/avatar.png';
 import { useEditPost, useFetchPost } from '../../hooks';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { NavigationProps, RootStackParamList } from '../../types';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { mapPost } from './mappers';
+import Toast from 'react-native-toast-message';
+import { Validators } from '../../utils';
 
 type EditPostRouteProp = RouteProp<RootStackParamList, 'EditPost'>;
 
@@ -40,7 +42,7 @@ const EditPost = () => {
 
   const currentUser = useAtomValue(sessionStore);
 
-  const { data, isPending, isFetching } = useFetchPost(postId);
+  const { data, isPending, isFetching, refetch } = useFetchPost(postId);
 
   const { mutate: editPost, isPending: isEditPostPending } = useEditPost();
 
@@ -54,7 +56,26 @@ const EditPost = () => {
     }
   }, [data, setValue]);
 
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+  );
+
   const onSubmit = ({ title, mediaUrls, videoUrl, content }: any) => {
+    if (videoUrl) {
+      const isYoutubeLink = Validators.isYoutubeLink(videoUrl);
+
+      if (!isYoutubeLink) {
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: 'Youtube link is not valid.',
+        });
+        return;
+      }
+    }
     editPost(
       {
         postId,
@@ -100,27 +121,27 @@ const EditPost = () => {
           <View style={styles.form}>
             <Controller
               control={control}
-              rules={{ required: true }}
-              render={({ field: { onChange, value } }) => (
-                <FormInput label="Add Title" placeholder="Write title..." value={value} onChangeText={onChange} isError={errors.title} />
-              )}
-              name="title"
-            />
-
-            <Controller
-              control={control}
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
                 <UploadMedia
-                  inputLabel="Add media (optional)"
+                  inputLabel="Post media (optional)"
                   uploadTitle="Upload file here"
                   uploadSubtitle="Upload your PNG, JPG, WebP, SVG images here or add Video/Gif"
                   initPhoto={value?.[0] || ''}
-                  onSubmit={mediaUrl => onChange([mediaUrl])}
+                  onSubmit={mediaUrl => onChange(mediaUrl ? [mediaUrl] : [])}
                   useAddMediaStyle={true}
                 />
               )}
               name="mediaUrls"
+            />
+
+            <Controller
+              control={control}
+              rules={{ required: true }}
+              render={({ field: { onChange, value } }) => (
+                <FormInput label="Post title" placeholder="Write title..." value={value} onChangeText={onChange} isError={errors.title} />
+              )}
+              name="title"
             />
 
             <Controller

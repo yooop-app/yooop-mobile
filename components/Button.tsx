@@ -20,7 +20,7 @@ const Button = ({ loading, type, title, onPress, disabled }: ButtonProps) => {
       ) : (
         <TouchableOpacity
           disabled={disabled}
-          style={[type === 'outline' ? styles.btnOutline : styles.btn, disabled && { opacity: 0.6 }]}
+          style={[type === 'outline' ? styles.btnOutline : styles.btn, disabled && styles.btnDisabled]}
           onPress={onPress}>
           <CustomText style={type === 'outline' ? styles.btnOutlineText : styles.btnText}>{title}</CustomText>
         </TouchableOpacity>
@@ -61,6 +61,10 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-Bold',
     fontSize: 16,
     color: COLORS.black,
+  },
+  btnDisabled: {
+    opacity: 0.4,
+    borderColor: 'rgba(0, 0, 0, 0)'
   },
 });
 

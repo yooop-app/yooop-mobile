@@ -4,5 +4,18 @@ import { useDeletePost } from './useDeletePost';
 import { useLikePost } from './useLikePost';
 import { useAddComment } from './useAddComment';
 import { useRepostPost } from './useRepostPost';
+import { useFetchPostLikes } from './useFetchPostLikes';
+import { useFetchPostReposts } from './useFetchPostReposts';
+import { useFetchPostComments } from './useFetchPostComments';
 
-export { useCreatePost, useEditPost, useDeletePost, useLikePost, useAddComment, useRepostPost };
+export {
+  useCreatePost,
+  useEditPost,
+  useDeletePost,
+  useLikePost,
+  useAddComment,
+  useRepostPost,
+  useFetchPostLikes,
+  useFetchPostReposts,
+  useFetchPostComments,
+};

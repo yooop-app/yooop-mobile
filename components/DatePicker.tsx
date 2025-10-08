@@ -90,6 +90,7 @@ const DatePicker = ({ label, timePicker, selected, minDate, maxDate, onSubmit }:
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     marginBottom: 24,
   },
   label: {

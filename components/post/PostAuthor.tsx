@@ -5,6 +5,7 @@ import CustomText from '../CustomText';
 import { Layout } from '../../styles';
 import PostTag from './PostTag';
 import { getTimeAgo } from '../../utils';
+import more from '../../assets/images/more_dots.png';
 
 interface PostAuthorProps {
   category: string;
@@ -12,29 +13,33 @@ interface PostAuthorProps {
   authorAvatar?: string;
   timestamp?: string;
   onPress?: () => void;
+  onPressMore?: () => void;
 }
 
-const PostAuthor = ({ category, authorName, authorAvatar, timestamp, onPress }: PostAuthorProps) => {
+const PostAuthor = ({ category, authorName, authorAvatar, timestamp, onPress, onPressMore }: PostAuthorProps) => {
   return (
-    <TouchableOpacity onPress={onPress} style={styles.container}>
-      <View style={[Layout.row, Layout.alignCenter]}>
-        <Image
-          source={authorAvatar ? { uri: authorAvatar } : avatar}
-          style={styles.image}
-        />
+    <View style={styles.container}>
+      <TouchableOpacity onPress={onPress} style={Layout.flex}>
+        <View style={[Layout.row, Layout.alignCenter]}>
+          <Image source={authorAvatar ? { uri: authorAvatar } : avatar} style={styles.image} />
 
-        <View style={SPACES['mLeft-12']}>
-          <CustomText style={styles.name}>
-            {authorName || ''}
-          </CustomText>
-          <CustomText style={styles.timestamp}>
-            {timestamp ? getTimeAgo(timestamp) : ''}
-          </CustomText>
+          <View style={SPACES['mLeft-12']}>
+            <CustomText style={styles.name}>{authorName || ''}</CustomText>
+            <CustomText style={styles.timestamp}>{timestamp ? getTimeAgo(timestamp) : ''}</CustomText>
+          </View>
         </View>
-      </View>
+      </TouchableOpacity>
 
-      <PostTag category={category} />
-    </TouchableOpacity>
+      <View style={[Layout.row, Layout.alignCenter]}>
+        <PostTag category={category} />
+
+        {onPressMore && (
+          <TouchableOpacity style={SPACES['mLeft-12']} onPress={onPressMore}>
+            <Image source={more} style={Layout.icon18} />
+          </TouchableOpacity>
+        )}
+      </View>
+    </View>
   );
 };
 

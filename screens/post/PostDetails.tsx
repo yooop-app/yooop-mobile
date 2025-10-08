@@ -1,12 +1,14 @@
 import { View, ScrollView, Image, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomText, HeaderNavigation } from '../../components';
+import { CustomText, HeaderNavigation, YTPlayer } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../types/navigationTypes';
 import { useFetchPost } from '../../hooks/feed';
 import ScreenLoading from '../ScreenLoading';
+import postPlaceholder from '../../assets/images/post_placeholder.png';
+import { Utils } from '../../utils';
 
 type PostDetailsRouteProp = RouteProp<RootStackParamList, 'PostDetails'>;
 
@@ -42,20 +44,25 @@ const PostDetails = () => {
       <HeaderNavigation title="Post details" />
 
       <ScrollView style={Layout.safePadding}>
-        {post.mediaUrls && post.mediaUrls.length > 0 ? (
-          <Image source={{ uri: post.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
-        ) : (
-          <View style={styles.image} />
-        )}
+        <Image
+          source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+          style={styles.image}
+          resizeMode="cover"
+        />
 
         <CustomText style={styles.title}>{post.title}</CustomText>
 
         <View style={styles.separator} />
 
-        <View>
-          <CustomText style={styles.subtitle}>Description</CustomText>
-          <CustomText style={styles.description}>{post.content}</CustomText>
-        </View>
+        {post.videoUrl && (
+          <>
+            <YTPlayer videoId={Utils.extractYouTubeVideoId(post.videoUrl as string)} />
+            <View style={styles.separator} />
+          </>
+        )}
+
+        <CustomText style={styles.subtitle}>Description</CustomText>
+        <CustomText style={styles.description}>{post.content}</CustomText>
       </ScrollView>
     </SafeAreaView>
   );
@@ -80,7 +87,6 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-Bold',
     fontSize: 18,
     color: COLORS.textBlack,
-    marginBottom: 16,
   },
   subtitle: {
     fontFamily: 'PlusJakartaSans-SemiBold',

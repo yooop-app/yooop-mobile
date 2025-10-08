@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { COLORS, SPACES } from '../styles/Theme';
 import CustomText from './CustomText';
+import { Layout } from '../styles';
 
 interface ChipProps {
   data?: any;
@@ -28,7 +29,7 @@ const ChipGroup = ({ data, itemKey, itemValue, scrollable, onSelect, selected }:
 
   if (scrollable) {
     return (
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.row}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.row} contentContainerStyle={Layout.flexGrow}>
         {data &&
           data.map((item: any, index: number) => (
             <TouchableOpacity

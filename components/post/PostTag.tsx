@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import CustomText from '../CustomText';
 import { COLORS } from '../../styles/Theme';
 import LinearGradient from 'react-native-linear-gradient';
@@ -50,12 +50,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 6,
-    paddingVertical: 5,
+    paddingVertical: 2,
+    minWidth: 40,
   },
   name: {
     fontFamily: 'PlusJakartaSans-Bold',
     fontSize: 10,
     color: COLORS.white,
+    ...Platform.select({
+      android: {
+        marginBottom: 3,
+      },
+    }),
   },
 });
 

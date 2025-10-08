@@ -22,7 +22,7 @@ const UserCard = ({ user }: { user: User }) => {
         </View>
         <View style={SPACES['mLeft-16']}>
           <CustomText style={styles.title}>{user.name || 'No Name'}</CustomText>
-          <CustomText style={[styles.text, styles.black]}>{user.industryRole || 'No Industry'}</CustomText>
+          <CustomText style={[styles.text, styles.black]}>{user.industryRole || 'No Industry Role'}</CustomText>
           <View style={styles.infoContent}>
             <Image source={eventLocation} style={Layout.icon16} />
 

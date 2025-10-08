@@ -8,7 +8,7 @@ import repost from '../../assets/images/repost.png';
 import repostActive from '../../assets/images/repost_active.png';
 import CustomText from '../CustomText';
 import { COLORS } from '../../styles/Theme';
-import { useLikePost, useRepostPost } from '../../hooks';
+import { useAddComment, useFetchPostComments, useFetchPostLikes, useFetchPostReposts, useLikePost, useRepostPost } from '../../hooks';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { User } from '../../models';
 import { useAtom } from 'jotai/index';
@@ -28,7 +28,7 @@ interface PostActionsProps {
   repostsBy?: User[];
 }
 
-const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, likedBy = [], repostsBy = [] }: PostActionsProps) => {
+const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, likedBy = [] }: PostActionsProps) => {
   const navigation = useNavigation<NavigationProps<'PublicProfile'>>();
   const [currentUser] = useAtom(sessionStore);
   const [isLiked, setIsLiked] = useState(false);
@@ -40,6 +40,10 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
   const bottomSheetRepostModalRef = useRef<BottomSheetModal>(null);
   const { mutate: likePost } = useLikePost();
   const { mutate: repostPost } = useRepostPost();
+  const { mutate: addComment } = useAddComment();
+  const { data: postLikes, refetch: postLikesRefetch } = useFetchPostLikes(postId);
+  const { data: postReposts, refetch: postRepostsRefetch } = useFetchPostReposts(postId);
+  const { data: postComments, refetch: postCommentsRefetch } = useFetchPostComments(postId);
 
   useEffect(() => {
     if (currentUser && likedBy.length > 0) {
@@ -53,6 +57,7 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
       onSuccess: () => {
         setIsLiked(!isLiked);
         setLikeCount(prev => (isLiked ? prev - 1 : prev + 1));
+        postLikesRefetch();
       },
     });
   };
@@ -65,6 +70,19 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
       {
         onSuccess: () => {
           setRepostCount(prev => prev + 1);
+          postRepostsRefetch();
+        },
+      }
+    );
+  };
+
+  const handleCommentAdded = (content: string) => {
+    addComment(
+      { postId, content },
+      {
+        onSuccess: () => {
+          setCommentCount(prev => prev + 1);
+          postCommentsRefetch();
         },
       }
     );
@@ -82,11 +100,6 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
     bottomSheetCommentsModalRef.current?.present();
   }, []);
 
-  const handleCommentAdded = useCallback(() => {
-    setCommentCount(prev => prev + 1);
-    bottomSheetCommentsModalRef.current?.dismiss();
-  }, []);
-
   return (
     <View style={styles.container}>
       <View style={styles.action}>
@@ -98,10 +111,13 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
           <CustomText style={styles.actionText}>{likeCount}</CustomText>
         </TouchableOpacity>
       </View>
-      <TouchableOpacity style={styles.action} onPress={handleCommentsModalPress}>
-        <Image source={commentCount > 0 ? commentActive : comment} style={Layout.icon24} />
-        <CustomText style={styles.actionText}>{commentCount}</CustomText>
-      </TouchableOpacity>
+
+      <View style={styles.action}>
+        <TouchableOpacity style={[Layout.row, Layout.alignCenter]} onPress={handleCommentsModalPress}>
+          <Image source={commentCount > 0 ? commentActive : comment} style={Layout.icon24} />
+          <CustomText style={styles.actionText}>{commentCount}</CustomText>
+        </TouchableOpacity>
+      </View>
 
       <View style={styles.action}>
         <TouchableOpacity onPress={handleRepostPress}>
@@ -113,16 +129,16 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
         </TouchableOpacity>
       </View>
 
-      <BottomActionModal actionTitle={`Celebrations (${likedBy?.length || 0})`} ref={bottomSheetLikeModalRef}>
-        <UserListModal users={likedBy || []} navigation={navigation} />
+      <BottomActionModal actionTitle={`Celebrations (${postLikes?.results?.length || 0})`} ref={bottomSheetLikeModalRef}>
+        <UserListModal users={postLikes?.results || []} navigation={navigation} />
       </BottomActionModal>
 
-      <BottomActionModal actionTitle={`Comments (${commentCount || 0})`} ref={bottomSheetCommentsModalRef}>
-        <CommentsModal postId={postId} onClose={handleCommentAdded} />
+      <BottomActionModal actionTitle={`Comments (${postComments?.results?.length || 0})`} ref={bottomSheetCommentsModalRef}>
+        <CommentsModal comments={postComments?.results || []} onSend={handleCommentAdded} />
       </BottomActionModal>
 
-      <BottomActionModal actionTitle={`Reposts (${repostCount || 0})`} ref={bottomSheetRepostModalRef}>
-        <UserListModal users={repostsBy || []} navigation={navigation} />
+      <BottomActionModal actionTitle={`Reposts (${postReposts?.results?.length || 0})`} ref={bottomSheetRepostModalRef}>
+        <UserListModal users={postReposts?.results || []} navigation={navigation} />
       </BottomActionModal>
     </View>
   );

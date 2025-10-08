@@ -1,4 +1,4 @@
-import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Image, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Layout } from '../../styles';
 import { ActionButton, BottomActionModal, CustomText, EmptyState, Experience, Header, PostCard, TabSwitch } from '../../components';
@@ -41,14 +41,21 @@ const Profile = () => {
   const navigation = useNavigation<NavigationProps<'AddExperience'>>();
   const {
     data: userDetails,
-    isLoading: isUserDetailsLoading,
+    isPending: isUserDetailsPending,
+    isFetching: isUserDetailsFetching,
     refetch: refetchUserDetails,
   } = useFetchUserDetails(userSession?._id as string);
   const user = mapUserProfile(userDetails);
-  const { data: userPosts, isLoading: isUserPostsLoading, refetch: refetchUserPosts } = useFetchUserPost(userSession?._id as string);
+  const {
+    data: userPosts,
+    isPending: isUserPostsPending,
+    isFetching: isUserPostsFetching,
+    refetch: refetchUserPosts,
+  } = useFetchUserPost(userSession?._id as string);
   const {
     data: experiences,
-    isLoading: isExperiencesLoading,
+    isPending: isExperiencesPending,
+    isFetching: isExperiencesFetching,
     refetch: refetchExperiences,
   } = useFetchExperiences(userSession?._id as string);
 
@@ -134,7 +141,14 @@ const Profile = () => {
     }
   };
 
-  if (isUserDetailsLoading || isUserPostsLoading || isExperiencesLoading) {
+  if (
+    isUserDetailsPending ||
+    isUserDetailsFetching ||
+    isUserPostsPending ||
+    isUserPostsFetching ||
+    isExperiencesPending ||
+    isExperiencesFetching
+  ) {
     return (
       <SafeAreaView style={Layout.flex}>
         <Header title="My Profile" />
@@ -173,28 +187,28 @@ const Profile = () => {
 
               <View style={[styles.centered, styles.info]}>
                 <CustomText style={styles.name}>{user?.name}</CustomText>
-                <CustomText style={styles.location}>{user?.locationName}</CustomText>
-                <View style={SPACES['mTop-24']}>
-                  <CustomText style={styles.role}>{user?.industry}</CustomText>
-                  <CustomText style={styles.role}>{user?.industryRole}</CustomText>
-                </View>
+                {user?.locationName && <CustomText style={styles.location}>{user?.locationName}</CustomText>}
+                {(user?.industry || user?.industryRole) && (
+                  <View style={SPACES['mTop-24']}>
+                    {user?.industry && <CustomText style={styles.role}>{user?.industry}</CustomText>}
+                    {user?.industryRole && <CustomText style={styles.role}>{user?.industryRole}</CustomText>}
+                  </View>
+                )}
               </View>
 
-              <View style={styles.section}>
-                <CustomText style={styles.sectionTitle}>About</CustomText>
-                <CustomText style={styles.sectionText}>{user?.bio}</CustomText>
-              </View>
+              {user?.bio && (
+                <View style={styles.section}>
+                  <CustomText style={styles.sectionTitle}>About</CustomText>
+                  <CustomText style={styles.sectionText}>{user?.bio}</CustomText>
+                </View>
+              )}
 
               <TabSwitch tab1="Activity" tab2="Experiences" selected={selectedTab} onPress={handleTabSwitch} />
-
-              {selectedTab === 'Activity' && userPosts?.results?.length > 0 && (
-                <CustomText style={styles.infoNote}>Long press to edit or delete your activity</CustomText>
-              )}
 
               {selectedTab === 'Experiences' && (
                 <TouchableOpacity style={styles.addBtn} onPress={() => navigation.navigate('AddExperience')}>
                   <CustomText style={styles.addBtnText}>Add new</CustomText>
-                  <Image source={add} style={Layout.icon16} />
+                  <Image source={add} style={styles.addBtnIcon} />
                 </TouchableOpacity>
               )}
             </>
@@ -205,16 +219,12 @@ const Profile = () => {
               return (
                 <PostCard
                   onPress={() => handlePostDetails(item as Post)}
-                  onLongPress={() => handlePresentModalPress(item as Post)}
+                  onPressMore={() => handlePresentModalPress(item as Post)}
                   post={item as Post}
                 />
               );
             } else {
-              return (
-                <>
-                  <Experience experience={item as ExperienceType} />
-                </>
-              );
+              return <Experience experience={item as ExperienceType} />;
             }
           }}
           keyExtractor={(item: ListItem) => item._id}
@@ -318,13 +328,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: COLORS.black,
   },
-  infoNote: {
-    fontFamily: 'PlusJakartaSans-Regular',
-    fontSize: 12,
-    color: COLORS.darkGray,
-    textAlign: 'center',
-    marginBottom: 16,
-  },
   addBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -336,6 +339,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.textBlack,
     marginRight: 8,
+  },
+  addBtnIcon: {
+    width: 16,
+    height: 16,
+    ...Platform.select({
+      android: {
+        marginBottom: -4,
+      },
+    }),
   },
 });
 

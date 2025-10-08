@@ -2,21 +2,18 @@ import React from 'react';
 import { StyleSheet, View, Image, Dimensions } from 'react-native';
 import { CustomText, FormInput, EmptyState } from '../index';
 import { Controller, useForm } from 'react-hook-form';
-import { useAddComment, useFetchPost } from '../../hooks';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Layout } from '../../styles';
-import ScreenLoading from '../../screens/ScreenLoading.tsx';
 import avatar from '../../assets/images/avatar.png';
 import { COLORS, SPACES } from '../../styles/Theme.ts';
 import { getTimeAgo } from '../../utils';
-import { FlashList } from '@shopify/flash-list';
+import { FlatList } from 'react-native-gesture-handler';
 
 interface CommentsModalProps {
-  postId: string;
-  onClose?: () => void;
+  comments: any;
+  onSend: (value: string) => void;
 }
 
-const CommentsModal = ({ postId, onClose }: CommentsModalProps) => {
+const CommentsModal = ({ comments, onSend }: CommentsModalProps) => {
   const {
     control,
     handleSubmit,
@@ -28,46 +25,31 @@ const CommentsModal = ({ postId, onClose }: CommentsModalProps) => {
     },
   });
 
-  const { data: postData, isLoading: isPostLoading } = useFetchPost(postId);
-  const comments = postData?.results?.comments || [];
-  const { mutate: addComment, isPending: isAddCommentPending } = useAddComment();
-
-  interface formProps {
-    content: string;
-  }
-
-  const onSubmit = async ({ content }: formProps) => {
-    addComment(
-      { postId, content },
-      {
-        onSuccess: () => {
-          reset();
-          onClose?.();
-        },
-      }
-    );
+  const onSubmit = async ({ content }: { content: string }) => {
+    onSend(content);
+    reset();
   };
 
-  if (isAddCommentPending || isPostLoading) {
-    return (
-      <SafeAreaView style={Layout.flex}>
-        <View style={Layout.flex}>
-          <ScreenLoading />
-        </View>
-      </SafeAreaView>
-    );
-  }
+  // if (isPostCommentsPending || isPostCommentsFetching) {
+  //   return (
+  //     <SafeAreaView style={Layout.flex}>
+  //       <View style={Layout.flex}>
+  //         <ScreenLoading />
+  //       </View>
+  //     </SafeAreaView>
+  //   );
+  // }
 
   return (
     <View style={styles.container}>
-      <FlashList
+      <FlatList
         style={styles.modalContent}
         showsVerticalScrollIndicator={false}
         bounces={false}
         contentContainerStyle={styles.scrollContent}
         data={comments}
         ListEmptyComponent={<EmptyState title="No comments yet. Be the first to comment!" />}
-        renderItem={({ item, index }) => (
+        renderItem={({ item, index }: any) => (
           <View key={item._id || index} style={SPACES['mBottom-24']}>
             <View style={[Layout.row, Layout.alignCenter]}>
               <Image source={item.author.avatarUrl ? { uri: item.author.avatarUrl } : avatar} style={styles.image} />

@@ -15,11 +15,24 @@ interface FromDropdownProps {
   labelField: string;
   valueField: string;
   value?: any;
+  search?: boolean;
+  searchPlaceholder?: string;
   isError?: FieldError | boolean | undefined;
   onChange: (item: any) => void;
 }
 
-const FormDropdown = ({ label, data, placeholder, labelField, valueField, value, isError, onChange }: FromDropdownProps): JSX.Element => {
+const FormDropdown = ({
+  label,
+  data,
+  placeholder,
+  labelField,
+  valueField,
+  value,
+  search,
+  searchPlaceholder,
+  isError,
+  onChange,
+}: FromDropdownProps): JSX.Element => {
   const [isFocused, setIsFocused] = useState<boolean>(false);
 
   return (
@@ -45,8 +58,8 @@ const FormDropdown = ({ label, data, placeholder, labelField, valueField, value,
         valueField={valueField}
         value={value}
         onChange={onChange}
-        search
-        searchPlaceholder="Search..."
+        search={search}
+        searchPlaceholder={searchPlaceholder}
         inputSearchStyle={styles.searchInput}
         maxHeight={300}
         renderRightIcon={() => <Image source={chevronDown} style={[styles.icon, isFocused && styles.rotate]} />}
@@ -65,20 +78,13 @@ const styles = StyleSheet.create({
     color: COLORS.darkGray,
     marginBottom: 8,
   },
-  inputContainer: {},
   input: {
     height: 64,
-    fontFamily: 'PlusJakartaSans-Regular',
-    fontSize: 16,
     color: COLORS.black,
     backgroundColor: COLORS.lightGray,
     borderWidth: 1,
     borderColor: COLORS.lightGray,
     borderRadius: 16,
-    paddingTop: 15,
-    paddingLeft: 20,
-    paddingBottom: 15,
-    paddingRight: 20,
   },
   inputFocused: {
     borderColor: COLORS.pink,
@@ -87,10 +93,14 @@ const styles = StyleSheet.create({
     borderColor: COLORS.warning,
   },
   selectedText: {
+    marginVertical: 15,
+    marginHorizontal: 20,
     fontSize: 16,
     color: COLORS.black,
   },
   placeholder: {
+    marginVertical: 15,
+    marginHorizontal: 20,
     fontSize: 16,
     color: COLORS.gray,
   },
@@ -120,9 +130,8 @@ const styles = StyleSheet.create({
   icon: {
     width: 24,
     height: 24,
-    position: 'absolute',
-    top: 0,
-    right: -10,
+    marginVertical: 15,
+    marginRight: 20,
   },
   rotate: {
     transform: [{ rotate: '180deg' }],

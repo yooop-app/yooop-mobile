@@ -22,7 +22,6 @@ const getPosts = async (params?: PostsQueryParams): Promise<PostsResponse> => {
     const url = queryString ? `/posts?${queryString}` : '/posts';
 
     const res = await API.get(url);
-
     return res?.data;
   } catch (error) {
     const axiosError = error as AxiosError<{ errorCode?: number }>;

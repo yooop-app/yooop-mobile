@@ -8,6 +8,7 @@ import { useFetchExperiences } from './useFetchExperiences';
 import { useDeleteExperience } from './useDeleteExperience';
 import { useFetchUserDetails } from './useFetchUserDetails';
 import { useFetchUserPost } from './useFetchUserPost';
+import { useDeleteAccount } from './useDeleteAccount';
 
 export {
   useLogout,
@@ -19,5 +20,6 @@ export {
   useFetchExperiences,
   useDeleteExperience,
   useFetchUserDetails,
-  useFetchUserPost
+  useFetchUserPost,
+  useDeleteAccount
 };

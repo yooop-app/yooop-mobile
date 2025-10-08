@@ -16,14 +16,16 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
 import { COLORS } from '../../styles/Theme';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useEditProfile, useFetchUserDetails } from '../../hooks';
+import { useDeleteAccount, useEditProfile, useFetchUserDetails, useLogout } from '../../hooks';
 import { mapUserProfile } from './mappers';
 import ScreenLoading from '../ScreenLoading';
 import FormDropdown from '../../components/FormDropdown.tsx';
 import { Mock } from '../../mock.ts';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { sessionStore } from '../../store/SessionStore.ts';
+import Toast from 'react-native-toast-message';
+import { useFocusEffect } from '@react-navigation/native';
 
 const EditProfile = () => {
   const {
@@ -47,10 +49,16 @@ const EditProfile = () => {
     data: userDetails,
     isPending: isUserDetailsPending,
     isFetching: isUserDetailsFetching,
+    refetch,
   } = useFetchUserDetails(userSession?._id as string);
   const { mutate: editProfile, isPending: isEditProfilePending } = useEditProfile();
+  const { mutate: deleteAccount } = useDeleteAccount();
+  const setSession = useSetAtom(sessionStore);
+  const logout = useLogout(setSession);
   const [avatarUrl, setAvatarUrl] = useState<string>('');
   const bottomSheetLocationModalRef = useRef<BottomSheetModal>(null);
+  const bottomSheetAccountDeleteModalRef = useRef<BottomSheetModal>(null);
+  const bottomSheetConfirmAccountDeleteModalRef = useRef<BottomSheetModal>(null);
 
   const onSubmit = async (data: { name: string; industryRole: any; industry: any; bio: string; locationName: string }) => {
     editProfile(
@@ -63,10 +71,28 @@ const EditProfile = () => {
         avatarUrl,
       },
       {
-        onSuccess: () => {},
+        onSuccess: () => {
+          Toast.show({
+            type: 'success',
+            text1: 'Success',
+            text2: 'You have successfully edited your profile.',
+          });
+        },
+        onError: () => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Oops! Something went wrong.',
+          });
+        },
       }
     );
   };
+
+  const handleDeleteAccount = () => {
+    deleteAccount();
+    logout();
+  }
 
   const handlePresentLocationModal = useCallback(() => {
     bottomSheetLocationModalRef.current?.present();
@@ -78,6 +104,23 @@ const EditProfile = () => {
 
   const handleSelectLocation = useCallback((_: any) => {
     bottomSheetLocationModalRef.current?.dismiss();
+  }, []);
+
+  const handlePresentAccountDeleteModal = useCallback(() => {
+    bottomSheetAccountDeleteModalRef.current?.present();
+  }, []);
+
+  const handleDismissAccountDeleteModal = useCallback(() => {
+    bottomSheetAccountDeleteModalRef.current?.dismiss();
+  }, []);
+
+  const handlePresentConfirmAccountDeleteModal = useCallback(() => {
+    bottomSheetConfirmAccountDeleteModalRef.current?.present();
+    bottomSheetAccountDeleteModalRef.current?.dismiss();
+  }, []);
+
+  const handleDismissConfirmAccountDeleteModal = useCallback(() => {
+    bottomSheetConfirmAccountDeleteModalRef.current?.dismiss();
   }, []);
 
   useEffect(() => {
@@ -92,6 +135,13 @@ const EditProfile = () => {
       setValue('bio', user?.bio as string);
     }
   }, [userDetails, setValue]);
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+  );
 
   if (isUserDetailsPending || isUserDetailsFetching) {
     return (
@@ -119,7 +169,7 @@ const EditProfile = () => {
                 control={control}
                 rules={{ required: true }}
                 render={({ field: { onChange, value } }) => (
-                  <FormInput label="Full name*" placeholder="" value={value} onChangeText={onChange} isError={errors.name} />
+                  <FormInput label="Full name" placeholder="" value={value} onChangeText={onChange} isError={errors.name} />
                 )}
                 name="name"
               />
@@ -132,7 +182,7 @@ const EditProfile = () => {
                   <FormInput
                     disabled
                     editable={false}
-                    label="Email address*"
+                    label="Email address"
                     placeholder=""
                     value={value}
                     onChangeText={onChange}
@@ -147,11 +197,13 @@ const EditProfile = () => {
                 rules={{ required: false }}
                 render={({ field: { onChange, value } }) => (
                   <FormDropdown
-                    label="Industry"
+                    label="Industry (optional)"
                     data={Mock.industryTypes}
                     labelField="label"
                     valueField="value"
                     value={value}
+                    search
+                    searchPlaceholder="Search..."
                     placeholder=""
                     onChange={onChange}
                     isError={errors.industry}
@@ -165,11 +217,13 @@ const EditProfile = () => {
                 rules={{ required: false }}
                 render={({ field: { onChange, value } }) => (
                   <FormDropdown
-                    label="Role"
+                    label="Role (optional)"
                     data={Mock.industryRoles}
                     labelField="label"
                     valueField="value"
                     value={value}
+                    search
+                    searchPlaceholder="Search..."
                     placeholder=""
                     onChange={onChange}
                     isError={errors.industryRole}
@@ -185,11 +239,11 @@ const EditProfile = () => {
                   <>
                     <FormInput
                       editable={false}
-                      label="Location"
+                      label="Location (optional)"
                       placeholder=""
                       value={value}
-                      onChangeText={onChange}
-                      onPressIn={handlePresentLocationModal}
+                      onPress={handlePresentLocationModal}
+                      pointerEvents='none'
                       isError={errors.locationName}
                     />
 
@@ -207,7 +261,7 @@ const EditProfile = () => {
                 rules={{ required: false }}
                 render={({ field: { onChange, value } }) => (
                   <FormInputMultiline
-                    label="About/Description"
+                    label="About/Description (optional)"
                     numberOfLines={10}
                     placeholder=""
                     value={value}
@@ -221,12 +275,28 @@ const EditProfile = () => {
 
             <Button title="Save" loading={isEditProfilePending} onPress={handleSubmit(onSubmit)} />
 
-            <TouchableOpacity style={styles.btnDelete} onPress={() => ''}>
+            <TouchableOpacity style={styles.btnDelete} onPress={handlePresentAccountDeleteModal}>
               <CustomText style={styles.btnDeleteText}>Delete Account</CustomText>
             </TouchableOpacity>
           </View>
         </KeyboardAwareScrollView>
       </SafeAreaView>
+
+      <BottomActionModal
+        ref={bottomSheetAccountDeleteModalRef}
+        actionTitle="Account Deletion"
+        actionSubtitle="Are you sure you want to delete account?">
+        <ActionButton title="Yes" onPress={handlePresentConfirmAccountDeleteModal} />
+        <ActionButton type="outline" title="Cancel" onPress={handleDismissAccountDeleteModal} />
+      </BottomActionModal>
+
+      <BottomActionModal
+        ref={bottomSheetConfirmAccountDeleteModalRef}
+        actionTitle="WARNING"
+        actionSubtitle="This action cannot be undone. You will be logged out and all your data will be permanently deleted.">
+        <ActionButton btnDelete title="Delete" onPress={handleDeleteAccount} />
+        <ActionButton type="outline" title="Cancel" onPress={handleDismissConfirmAccountDeleteModal} />
+      </BottomActionModal>
     </>
   );
 };

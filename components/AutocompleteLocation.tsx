@@ -4,8 +4,8 @@ import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import Config from 'react-native-config';
 import { ActionButton, CustomText, FormInput } from '../components';
 import { COLORS } from '../styles/Theme';
-import { FlashList } from '@shopify/flash-list';
 import { Layout } from '../styles';
+import { FlatList } from 'react-native-gesture-handler';
 
 type Prediction = {
   place_id: string;
@@ -69,11 +69,11 @@ const AutocompleteLocation = ({ onAdd }: { onAdd: (value: string) => void }) => 
         <FormInput placeholder="Search cities" value={query} onChangeText={handleSearch} />
 
         {isDataVisible && (
-          <FlashList<Prediction>
+          <FlatList<Prediction>
             style={Layout.minH100}
             data={predictions}
             renderItem={({ item }) => (
-              <TouchableOpacity key={item.place_id} style={styles.itemContainer} onPress={() => handleSelect(item.description)}>
+              <TouchableOpacity key={item?.place_id} style={styles.itemContainer} onPress={() => handleSelect(item.description)}>
                 <CustomText style={styles.itemTitle}>{item.description}</CustomText>
               </TouchableOpacity>
             )}

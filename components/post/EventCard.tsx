@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../../types/navigationTypes';
 import Layout from '../../styles/Layout.ts';
 import repost from '../../assets/images/repost.png';
+import postPlaceholder from '../../assets/images/post_placeholder.png';
 
 interface EventCardProps {
   post: Post;
@@ -25,12 +26,12 @@ const EventCard = ({ post }: EventCardProps) => {
     <View style={styles.container}>
       <PostAuthor
         category={post.type}
-        authorName={post.isPostByAdmin ? post?.adminAuthor?.name : post?.author?.name}
-        authorAvatar={post.isPostByAdmin ? post?.adminAuthor?.avatarUrl : post?.author?.avatarUrl}
+        authorName={post?.author?.name}
+        authorAvatar={post?.author?.avatarUrl}
         timestamp={post.createdAt}
         onPress={() =>
           navigation.navigate('PublicProfile', {
-            user: post.isPostByAdmin ? (post?.adminAuthor?._id as string) : (post?.author?._id as string),
+            user: post?.author?._id as string,
           })
         }
       />
@@ -45,12 +46,12 @@ const EventCard = ({ post }: EventCardProps) => {
           <View style={styles.opacity}>
             <PostAuthor
               category={post.repost.type}
-              authorName={post.repost.isPostByAdmin ? post?.repost.adminAuthor?.name : post.repost.author?.name}
-              authorAvatar={post.repost.isPostByAdmin ? post?.repost.adminAuthor?.avatarUrl : post.repost.author?.avatarUrl}
+              authorName={post.repost.author?.name}
+              authorAvatar={post.repost.author?.avatarUrl}
               timestamp={post.repost.createdAt}
               onPress={() =>
                 navigation.navigate('PublicProfile', {
-                  user: post?.repost?.isPostByAdmin ? (post?.repost?.adminAuthor?._id as string) : (post?.repost?.author?._id as string),
+                  user: post?.repost?.author?._id as string,
                 })
               }
             />
@@ -58,11 +59,11 @@ const EventCard = ({ post }: EventCardProps) => {
           <TouchableOpacity onPress={handlePress} activeOpacity={0.7}>
             <CustomText style={styles.title}>{post.repost.title}</CustomText>
 
-            {post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? (
-              <Image source={{ uri: post.repost.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
-            ) : (
-              <View style={styles.image} />
-            )}
+            <Image
+              source={post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? { uri: post.repost.mediaUrls[0] } : postPlaceholder}
+              style={styles.image}
+              resizeMode="cover"
+            />
 
             <CustomText style={styles.text} numberOfLines={5}>
               {post.repost.content}
@@ -77,9 +78,10 @@ const EventCard = ({ post }: EventCardProps) => {
             postId={post._id}
             repostId={post.repost._id}
             likes={post.likeCount}
-            comments={post.commentCount}
-            shares={post.repostsBy?.length || 0}
             likedBy={post.likes || []}
+            comments={post.commentCount}
+            repostsBy={post.repostsBy}
+            shares={post.repostsBy?.length || 0}
           />
         </>
       )}
@@ -89,11 +91,11 @@ const EventCard = ({ post }: EventCardProps) => {
           <TouchableOpacity onPress={handlePress} activeOpacity={0.7}>
             <CustomText style={styles.title}>{post.title}</CustomText>
 
-            {post.mediaUrls && post.mediaUrls.length > 0 ? (
-              <Image source={{ uri: post.mediaUrls[0] }} style={styles.image} resizeMode="cover" />
-            ) : (
-              <View style={styles.image} />
-            )}
+            <Image
+              source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+              style={styles.image}
+              resizeMode="cover"
+            />
 
             <CustomText style={styles.text} numberOfLines={5}>
               {post.content}
@@ -107,9 +109,10 @@ const EventCard = ({ post }: EventCardProps) => {
           <PostActions
             postId={post._id}
             likes={post.likeCount}
-            comments={post.commentCount}
-            shares={post.repostsBy?.length || 0}
             likedBy={post.likes || []}
+            comments={post.commentCount}
+            repostsBy={post.repostsBy}
+            shares={post.repostsBy?.length || 0}
           />
         </>
       )}

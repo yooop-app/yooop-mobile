@@ -15,9 +15,12 @@ import { COLORS, SPACES } from '../../styles/Theme';
 import avatar from '../../assets/images/avatar.png';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../../types';
+import { Validators } from '../../utils';
+import Toast from 'react-native-toast-message';
 
 const CreatePost = () => {
   const navigation = useNavigation<NavigationProps<'CreatePost'>>();
+
   const {
     control,
     handleSubmit,
@@ -36,6 +39,18 @@ const CreatePost = () => {
   const { mutate: createPost, isPending: isCreatePostPending } = useCreatePost();
 
   const onSubmit = async (data: { title: string; mediaUrls: string[]; videoUrl: string; content: string }) => {
+    if (data.videoUrl) {
+      const isYoutubeLink = Validators.isYoutubeLink(data.videoUrl);
+
+      if (!isYoutubeLink) {
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: 'Youtube link is not valid.',
+        });
+        return;
+      }
+    }
     createPost(
       {
         type: 'post',
@@ -69,21 +84,12 @@ const CreatePost = () => {
           <View style={styles.form}>
             <Controller
               control={control}
-              rules={{ required: true }}
-              render={({ field: { onChange, value } }) => (
-                <FormInput label="Add Title" placeholder="Write title..." value={value} onChangeText={onChange} isError={errors.title} />
-              )}
-              name="title"
-            />
-
-            <Controller
-              control={control}
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
                 <UploadMedia
-                  inputLabel="Add media (optional)"
+                  inputLabel="Post media (optional)"
                   uploadTitle="Upload file here"
-                  uploadSubtitle="Upload your PNG, JPG, WebP, SVG images here or add Video/Gif"
+                  uploadSubtitle="This file has to be up to 20mb in formats: png, jpg"
                   initPhoto={value?.[0] || ''}
                   onSubmit={mediaUrl => onChange([mediaUrl])}
                   useAddMediaStyle={true}
@@ -94,10 +100,25 @@ const CreatePost = () => {
 
             <Controller
               control={control}
-              rules={{ required: false }}
+              rules={{ required: true }}
+              render={({ field: { onChange, value } }) => (
+                <FormInput label="Post title" placeholder="Write title..." value={value} onChangeText={onChange} isError={errors.title} />
+              )}
+              name="title"
+            />
+
+            <Controller
+              control={control}
+              rules={{
+                required: false,
+                // validate: value => {
+                //   if (!value) return true;
+                //   return Validators.isYoutubeLink(value);
+                // },
+              }}
               render={({ field: { onChange, value } }) => (
                 <FormInput
-                  label="Video URL"
+                  label="Youtube video URL (optional)"
                   placeholder="https://www.youtube.com/watch?..."
                   value={value}
                   onChangeText={onChange}

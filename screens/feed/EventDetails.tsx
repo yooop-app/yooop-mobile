@@ -1,13 +1,6 @@
-import { View, ScrollView, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { View, ScrollView, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-  CustomText,
-  HeaderNavigation,
-  Button,
-  PostEventInfo,
-  UserListModal,
-  BottomActionModal
-} from '../../components';
+import { CustomText, HeaderNavigation, Button, PostEventInfo, UserListModal, BottomActionModal } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
@@ -21,6 +14,7 @@ import { sessionStore } from '../../store/SessionStore';
 import { User } from '../../models';
 import ScreenLoading from '../ScreenLoading';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import postPlaceholder from '../../assets/images/post_placeholder.png';
 
 type EventDetailsRouteProp = RouteProp<RootStackParamList, 'EventDetails'>;
 
@@ -32,17 +26,17 @@ const EventDetails = () => {
   const [currentUser] = useAtom(sessionStore);
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
 
-  const { data: postData, isLoading: isPostLoading } = useFetchPost(postId);
+  const { data: postData, isLoading: isPostLoading, refetch: postDataRefetch } = useFetchPost(postId);
   const post = postData?.results?.post;
 
-  const { mutate: attendEvent, isPending: isAttendingLoading } = useAttendEvent();
+  const { mutate: attendEvent, isPending: isAttendPending } = useAttendEvent();
 
   const handlePresentModalPress = useCallback(() => {
     bottomSheetModalRef.current?.present();
   }, []);
 
   if (isPostLoading) {
-    return <ScreenLoading/>;
+    return <ScreenLoading />;
   }
 
   if (!post) {
@@ -53,16 +47,15 @@ const EventDetails = () => {
     attendEvent(post._id, {
       onSuccess: () => {
         setIsAttending(true);
+        postDataRefetch();
       },
       onError: (error: any) => {
         console.error('Error attending event:', error);
-      }
+      },
     });
   };
 
-  const isAlreadyAttending = currentUser && post.attendees?.some((attendee: User) =>
-    attendee._id === currentUser._id
-  ) || isAttending;
+  const isAlreadyAttending = (currentUser && post.attendees?.some((attendee: User) => attendee._id === currentUser._id)) || isAttending;
 
   const noSeatsAvailable = post.availableSeats && post.availableSeats <= (post?.attendees?.length || 0);
 
@@ -108,31 +101,31 @@ const EventDetails = () => {
   const getButtonState = () => {
     if (isAlreadyAttending) {
       return {
-        title: "Already attended",
+        title: 'Already attended',
         disabled: true,
-        loading: false
+        loading: false,
       };
     }
     if (eventHasStarted) {
       return {
-        title: "Event started",
+        title: 'Event started',
         disabled: true,
-        loading: false
+        loading: false,
       };
     }
 
     if (noSeatsAvailable) {
       return {
-        title: "No seats available",
+        title: 'No seats available',
         disabled: true,
-        loading: false
+        loading: false,
       };
     }
 
     return {
-      title: "Attend",
-      disabled: isAttendingLoading,
-      loading: isAttendingLoading
+      title: 'Attend',
+      disabled: false,
+      loading: isAttendPending,
     };
   };
 
@@ -140,85 +133,63 @@ const EventDetails = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Event details"/>
+      <HeaderNavigation title="Event details" />
 
       <ScrollView style={Layout.safePadding}>
-        {post.mediaUrls && post.mediaUrls.length > 0 ? (
-          <Image
-            source={{ uri: post.mediaUrls[0] }}
-            style={styles.image}
-            resizeMode="cover"
-          />
-        ) : (
-          <View style={styles.image}></View>
-        )}
+        <Image
+          source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+          style={styles.image}
+          resizeMode="cover"
+        />
 
         <CustomText style={styles.title}>{post.title}</CustomText>
 
-        <PostEventInfo post={post}/>
+        <PostEventInfo post={post} />
 
-        <View style={styles.separator}/>
+        <View style={styles.separator} />
 
         <View>
           <CustomText style={styles.subtitle}>Description</CustomText>
           <CustomText style={styles.description}>{post.content}</CustomText>
         </View>
 
-        <View style={styles.separator}/>
+        <View style={styles.separator} />
 
         <View>
           <CustomText style={styles.subtitle}>Organizer</CustomText>
           <View style={styles.organizerContainer}>
-            <Image
-              source={post?.isPostByAdmin ? { uri: post?.adminAuthor?.avatarUrl } : { uri: post?.author?.avatarUrl }}
-              style={styles.organizerLogo}
-              resizeMode="cover"
-            />
+            <Image source={{ uri: post?.author?.avatarUrl }} style={styles.organizerLogo} resizeMode="cover" />
             <TouchableOpacity
               style={styles.attendeesContainer}
               onPress={() => {
                 if (post.attendees && post.attendees.length > 0) {
-                  handlePresentModalPress()
+                  handlePresentModalPress();
                 }
               }}
-              activeOpacity={post.attendees && post.attendees.length > 0 ? 0.7 : 1}
-            >
+              activeOpacity={post.attendees && post.attendees.length > 0 ? 0.7 : 1}>
               {post.attendees && post.attendees.length > 0 && (
                 <View style={styles.attendeesAvatars}>
                   {post.attendees.slice(0, 3).map((attendee: User, index: number) => (
                     <Image
                       key={attendee._id || index}
                       source={attendee.avatarUrl ? { uri: attendee.avatarUrl } : avatar}
-                      style={[
-                        styles.attendeeAvatar,
-                        index > 0 && styles.overlappingAvatar
-                      ]}
+                      style={[styles.attendeeAvatar, index > 0 && styles.overlappingAvatar]}
                     />
                   ))}
                 </View>
               )}
-              <CustomText style={styles.attendeesText}>
-                {post?.attendees?.length || 0} attending
-              </CustomText>
+              <CustomText style={styles.attendeesText}>{post?.attendees?.length || 0} attending</CustomText>
             </TouchableOpacity>
           </View>
         </View>
 
         <View style={[SPACES['mTop-16'], SPACES['mBottom-16']]}>
-          <Button
-            onPress={handleAttendPress}
-            title={buttonState.title}
-            disabled={buttonState.disabled}
-            loading={buttonState.loading}
-          />
+          <Button onPress={handleAttendPress} title={buttonState.title} disabled={buttonState.disabled} loading={buttonState.loading} />
         </View>
       </ScrollView>
 
       <BottomActionModal actionTitle={`Attendees (${post?.attendees?.length || 0})`} ref={bottomSheetModalRef}>
-        <UserListModal
-          users={post?.attendees || []}
-          navigation={navigation}
-        />
+        <UserListModal users={post?.attendees || []} navigation={navigation} />
       </BottomActionModal>
     </SafeAreaView>
   );
@@ -230,7 +201,7 @@ const styles = StyleSheet.create({
     height: 200,
     backgroundColor: COLORS.lightGray,
     borderRadius: 12,
-    marginBottom: 16
+    marginBottom: 16,
   },
   separator: {
     width: '100%',

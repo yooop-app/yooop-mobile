@@ -1,5 +1,5 @@
 import React, { JSX } from 'react';
-import { StyleSheet, View, Image, ViewStyle } from 'react-native';
+import { StyleSheet, View, Image, ViewStyle, TouchableOpacity } from 'react-native';
 
 import Layout from '../styles/Layout';
 import { COLORS } from '../styles/Theme';
@@ -22,8 +22,16 @@ type DatePickerInputProps = {
   onPress: () => void;
 };
 
-const DatePickerInput = ({ containerStyle, label, placeholder, value, onPress, icon, isError, disabled }: DatePickerInputProps): JSX.Element => {
-
+const DatePickerInput = ({
+  containerStyle,
+  label,
+  placeholder,
+  value,
+  onPress,
+  icon,
+  isError,
+  disabled,
+}: DatePickerInputProps): JSX.Element => {
   const showIcon = (ic: string) => {
     switch (ic) {
       case 'Calendar':
@@ -39,25 +47,21 @@ const DatePickerInput = ({ containerStyle, label, placeholder, value, onPress, i
     <View style={[styles.formControl, containerStyle]}>
       {label && <CustomText style={styles.label}>{label}</CustomText>}
       <View style={Layout.relative}>
-        <CustomTextInput
-          style={[
-            styles.input,
-            isError && styles.inputError,
-            icon && styles.inputWithIcon,
-            disabled && styles.disabled,
-          ]}
-          placeholder={placeholder}
-          placeholderTextColor={COLORS.gray}
-          value={value}
-          editable={false}
-          readOnly={true}
-          onPress={onPress}
-        />
-        {icon && (
-          <View style={styles.iconPosition}>
-            <Image source={showIcon(icon)} style={styles.icon} />
-          </View>
-        )}
+        <TouchableOpacity onPress={onPress}>
+          <CustomTextInput
+            style={[styles.input, isError && styles.inputError, icon && styles.inputWithIcon, disabled && styles.disabled]}
+            placeholder={placeholder}
+            placeholderTextColor={COLORS.gray}
+            value={value}
+            editable={false}
+            pointerEvents="none"
+          />
+          {icon && (
+            <View style={styles.iconPosition}>
+              <Image source={showIcon(icon)} style={styles.icon} />
+            </View>
+          )}
+        </TouchableOpacity>
       </View>
     </View>
   );

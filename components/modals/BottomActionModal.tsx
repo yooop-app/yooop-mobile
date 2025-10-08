@@ -6,7 +6,7 @@ import { Layout } from '../../styles';
 
 const BottomActionModal = ({ ref, actionTitle, actionSubtitle, children, index, snapPoints }: any) => {
   return (
-    <BottomSheetModal ref={ref} index={index} snapPoints={snapPoints}>
+    <BottomSheetModal ref={ref} index={index} snapPoints={snapPoints} enableContentPanningGesture={false}>
       <BottomSheetView style={snapPoints && Layout.h100}>
         <View style={[styles.container, snapPoints && Layout.flex]}>
           <View style={SPACES['mBottom-24']}>

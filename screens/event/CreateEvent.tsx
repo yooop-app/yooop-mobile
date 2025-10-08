@@ -163,6 +163,7 @@ const CreateEvent = () => {
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
                 <UploadMedia
+                  inputLabel='Event media (optional)'
                   uploadTitle="Upload file here"
                   uploadSubtitle="This file has to be up to 20mb in formats: png, jpg"
                   initPhoto={value?.[0] || ''}
@@ -177,7 +178,7 @@ const CreateEvent = () => {
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Event title*" placeholder="Event name" value={value} onChangeText={onChange} isError={errors.title} />
+                <FormInput label="Event title" placeholder="Event name" value={value} onChangeText={onChange} isError={errors.title} />
               )}
               name="title"
             />
@@ -190,7 +191,7 @@ const CreateEvent = () => {
                   <>
                     <DatePickerInput
                       containerStyle={Layout.flex}
-                      label="Start date*"
+                      label="Start date"
                       value={value && format(new Date(value), 'dd MMM yyyy')}
                       placeholder="Date"
                       icon="Calendar"
@@ -219,7 +220,7 @@ const CreateEvent = () => {
                   <>
                     <DatePickerInput
                       containerStyle={Layout.flex}
-                      label="Start time*"
+                      label="Start time"
                       placeholder="00:00"
                       value={value && format(new Date(value), 'hh:mm')}
                       icon="Clock"
@@ -254,7 +255,7 @@ const CreateEvent = () => {
                     <>
                       <DatePickerInput
                         containerStyle={Layout.flex}
-                        label="End date"
+                        label="End date (optional)"
                         value={value && format(new Date(value), 'dd MMM yyyy')}
                         placeholder="Date"
                         icon="Calendar"
@@ -283,7 +284,7 @@ const CreateEvent = () => {
                     <>
                       <DatePickerInput
                         containerStyle={Layout.flex}
-                        label="End time"
+                        label="End time (optional)"
                         placeholder="00:00"
                         value={value && format(new Date(value), 'hh:mm')}
                         icon="Clock"
@@ -311,7 +312,7 @@ const CreateEvent = () => {
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
                 <FormDropdown
-                  label="Select type*"
+                  label="Select type"
                   data={eventTypes}
                   placeholder="Event type"
                   labelField="key"
@@ -328,7 +329,7 @@ const CreateEvent = () => {
               control={control}
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Location" placeholder="Enter location" value={value} onChangeText={onChange} />
+                <FormInput label="Location (optional)" placeholder="Enter location" value={value} onChangeText={onChange} />
               )}
               name="locationName"
             />
@@ -338,7 +339,7 @@ const CreateEvent = () => {
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
                 <FormInput
-                  label="Available seats*"
+                  label="Available seats"
                   placeholder="Enter available seats"
                   value={value}
                   keyboardType="numeric"
@@ -354,7 +355,7 @@ const CreateEvent = () => {
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
                 <FormInputMultiline
-                  label="Description*"
+                  label="Description"
                   placeholder="Write description..."
                   value={value}
                   onChangeText={onChange}

@@ -1,6 +1,5 @@
 import React, { JSX, useState } from 'react';
 import { StyleSheet, View, Image, TouchableOpacity, KeyboardTypeOptions, ViewStyle } from 'react-native';
-// import LinearGradient from 'react-native-linear-gradient';
 
 import Layout from '../styles/Layout';
 import { COLORS } from '../styles/Theme';
@@ -35,6 +34,8 @@ type FormInputProps = {
   disabled?: boolean;
   editable?: boolean;
   readOnly?: boolean;
+  onPress?: () => void;
+  pointerEvents?: 'none' | 'auto' | 'box-none' | 'box-only' | undefined;
 };
 
 const FormInput = ({
@@ -57,6 +58,8 @@ const FormInput = ({
   disabled,
   editable,
   readOnly,
+  onPress,
+  pointerEvents,
 }: FormInputProps): JSX.Element => {
   const [isFocused, setIsFocused] = useState<boolean>(false);
 
@@ -77,63 +80,55 @@ const FormInput = ({
     }
   };
 
+  const Wrapper = pointerEvents === 'none' ? TouchableOpacity : React.Fragment;
+  const wrapperProps = pointerEvents === 'none' ? { onPress } : {};
+
   return (
     <View style={[styles.formControl, containerStyle]}>
       {label && <CustomText style={[styles.label, smallLabel && styles.smallLabel]}>{label}</CustomText>}
       <View style={Layout.relative}>
-        {/* <LinearGradient
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          colors={isFocused && !isError ? [COLORS.pink, COLORS.peach] : ['transparent', 'transparent']}
-          style={styles.gradientContainer}>
-          <View style={styles.innerContainer}> */}
-        <CustomTextInput
-          style={[
-            styles.input,
-            isFocused && !isError && styles.inputFocused,
-            isError && styles.inputError,
-            icon && styles.inputWithIcon,
-            disabled && styles.disabled,
-          ]}
-          placeholder={placeholder}
-          placeholderTextColor={COLORS.gray}
-          autoCapitalize={autoCapitalize || 'none'}
-          autoCorrect={autoCorrect || false}
-          spellCheck={spellCheck || false}
-          secureTextEntry={secureTextEntry || false}
-          keyboardType={keyboardType || 'default'}
-          value={value}
-          editable={editable}
-          onPressIn={() => onPressIn && onPressIn()}
-          onChangeText={text => onChangeText && onChangeText(text)}
-          maxLength={maxLength}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          readOnly={readOnly}
-        />
-        {icon && (
-          <TouchableOpacity
-            hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
-            disabled={!icon.includes('Eye') && !icon.includes('Close') && !icon.includes('Send')}
-            style={styles.iconPosition}
-            onPress={onIconPress}>
-            <Image source={showIcon(icon)} style={styles.icon} />
-          </TouchableOpacity>
-        )}
-        {/* </View> */}
-        {/* </LinearGradient> */}
+        <Wrapper {...wrapperProps}>
+          <CustomTextInput
+            style={[
+              styles.input,
+              isFocused && !isError && styles.inputFocused,
+              isError && styles.inputError,
+              icon && styles.inputWithIcon,
+              disabled && styles.disabled,
+            ]}
+            placeholder={placeholder}
+            placeholderTextColor={COLORS.gray}
+            autoCapitalize={autoCapitalize || 'none'}
+            autoCorrect={autoCorrect || false}
+            spellCheck={spellCheck || false}
+            secureTextEntry={secureTextEntry || false}
+            keyboardType={keyboardType || 'default'}
+            value={value}
+            editable={editable}
+            onPressIn={() => onPressIn && onPressIn()}
+            onChangeText={text => onChangeText && onChangeText(text)}
+            maxLength={maxLength}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            readOnly={readOnly}
+            pointerEvents={pointerEvents}
+          />
+          {icon && (
+            <TouchableOpacity
+              hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
+              disabled={!icon.includes('Eye') && !icon.includes('Close') && !icon.includes('Send')}
+              style={styles.iconPosition}
+              onPress={onIconPress}>
+              <Image source={showIcon(icon)} style={styles.icon} />
+            </TouchableOpacity>
+          )}
+        </Wrapper>
       </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  gradientContainer: {
-    borderRadius: 18,
-  },
-  innerContainer: {
-    padding: 2,
-  },
   formControl: {
     marginBottom: 16,
   },

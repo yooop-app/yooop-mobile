@@ -8,6 +8,7 @@ import { COLORS, SPACES } from '../../styles/Theme';
 import { Button, CustomText, ErrorBanner, FormInput, HeaderNavigation } from '../../components';
 import { useChangePassword } from '../../hooks';
 import { ChangePasswordCredentials } from '../../models';
+import Toast from 'react-native-toast-message';
 
 const ChangePassword = (): JSX.Element => {
   const {
@@ -28,7 +29,6 @@ const ChangePassword = (): JSX.Element => {
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const { mutate, isPending } = useChangePassword(setError);
-  // const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
 
   const lowercaseRegex = /[a-z]/;
   const uppercaseRegex = /[A-Z]/;
@@ -58,7 +58,18 @@ const ChangePassword = (): JSX.Element => {
       {
         onSuccess: () => {
           reset();
-          // setIsModalVisible(true);
+          Toast.show({
+            type: 'success',
+            text1: 'Success',
+            text2: 'You have successfully changed your password.',
+          });
+        },
+        onError: () => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Oops! Something went wrong.',
+          });
         },
       }
     );
@@ -69,14 +80,6 @@ const ChangePassword = (): JSX.Element => {
       <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
 
       <HeaderNavigation title="Change Password" />
-
-      {/* <SuccessModal
-        isVisible={isModalVisible}
-        title="Password successfully changed"
-        subtitle="Your account password was successfully changed"
-        btnTitle="Done"
-        onClose={() => setIsModalVisible(false)}
-      /> */}
 
       <KeyboardAwareScrollView contentContainerStyle={Layout.flexGrow}>
         {error && <ErrorBanner title={error} onDismiss={() => setError(null)} />}

@@ -26,11 +26,13 @@ const Feed = () => {
   const renderItem = ({ item }: { item: Post }) => {
     const type = item.type || 'post';
 
+    const handlePostDetails = () => {
+      navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id });
+    };
+
     switch (type) {
       case 'post':
-        return (
-          <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id })} post={item} />
-        );
+        return <PostCard onPress={handlePostDetails} post={item} />;
       case 'event':
         return <EventCard post={item} />;
       case 'job':
@@ -38,9 +40,7 @@ const Feed = () => {
       case 'funding':
         return <FundingCard post={item} />;
       default:
-        return (
-          <PostCard onPress={() => navigation.navigate('PostDetails', { postId: item.repost ? item.repost._id : item._id })} post={item} />
-        );
+        return <PostCard onPress={handlePostDetails} post={item} />;
     }
   };
 

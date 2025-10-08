@@ -185,6 +185,8 @@ const EditExperience = () => {
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select month"
                       onChange={onChange}
                       isError={!!errors.startMonth}
@@ -204,6 +206,8 @@ const EditExperience = () => {
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select year"
                       onChange={onChange}
                       isError={!!errors.startYear}
@@ -226,6 +230,8 @@ const EditExperience = () => {
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select month"
                       onChange={onChange}
                       isError={!!errors.endMonth}
@@ -245,6 +251,8 @@ const EditExperience = () => {
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select year"
                       onChange={onChange}
                       isError={!!errors.endYear}

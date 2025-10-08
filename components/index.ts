@@ -21,6 +21,7 @@ import DatePickerInput from './DatePickerInput';
 import DatePicker from './DatePicker';
 import AutocompleteLocation from './AutocompleteLocation';
 import Toaster from './Toaster';
+import YTPlayer from './YTPlayer';
 
 export {
   Button,
@@ -57,5 +58,6 @@ export {
   DatePicker,
   CommentsModal,
   AutocompleteLocation,
-  Toaster
+  Toaster,
+  YTPlayer,
 };

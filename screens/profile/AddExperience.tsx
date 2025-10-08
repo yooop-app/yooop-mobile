@@ -91,7 +91,7 @@ const AddExperience = () => {
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Title*" placeholder="Ex: Sales manager" value={value} onChangeText={onChange} isError={errors.title} />
+                <FormInput label="Title" placeholder="Ex: Sales manager" value={value} onChangeText={onChange} isError={errors.title} />
               )}
               name="title"
             />
@@ -101,7 +101,7 @@ const AddExperience = () => {
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
                 <FormInput
-                  label="Company name*"
+                  label="Company name"
                   placeholder="Ex: Microsoft"
                   value={value}
                   onChangeText={onChange}
@@ -116,7 +116,7 @@ const AddExperience = () => {
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
                 <FormInput
-                  label="Location*"
+                  label="Location"
                   placeholder="Ex: London, United Kingdom"
                   value={value}
                   onChangeText={onChange}
@@ -142,11 +142,13 @@ const AddExperience = () => {
                   rules={{ required: true }}
                   render={({ field: { onChange, value } }) => (
                     <FormDropdown
-                      label="Start month*"
+                      label="Start month"
                       data={MONTHS}
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select month"
                       onChange={onChange}
                       isError={errors.startMonth}
@@ -161,11 +163,13 @@ const AddExperience = () => {
                   rules={{ required: true }}
                   render={({ field: { onChange, value } }) => (
                     <FormDropdown
-                      label="Start year*"
+                      label="Start year"
                       data={YEARS}
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select year"
                       onChange={onChange}
                       isError={errors.startYear}
@@ -183,11 +187,13 @@ const AddExperience = () => {
                   rules={{ required: watch('currentWorkplace') ? false : true }}
                   render={({ field: { onChange, value } }) => (
                     <FormDropdown
-                      label="End month*"
+                      label="End month"
                       data={MONTHS}
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select month"
                       onChange={onChange}
                       isError={errors.endMonth}
@@ -202,11 +208,13 @@ const AddExperience = () => {
                   rules={{ required: watch('currentWorkplace') ? false : true }}
                   render={({ field: { onChange, value } }) => (
                     <FormDropdown
-                      label="End year*"
+                      label="End year"
                       data={YEARS}
                       labelField="label"
                       valueField="value"
                       value={value}
+                      search
+                      searchPlaceholder='Search...'
                       placeholder="Select year"
                       onChange={onChange}
                       isError={errors.endYear}
