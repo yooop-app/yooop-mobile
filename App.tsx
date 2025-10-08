@@ -117,7 +117,7 @@ const App = () => {
     <GestureHandlerRootView style={Layout.flex}>
       <QueryClientProvider client={queryClient}>
         <BottomSheetModalProvider>
-          <SafeAreaProvider style={{ backgroundColor: COLORS.white }}>
+          <SafeAreaProvider>
             <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
             <KeyboardProvider>
               <NavigationContainer theme={navigationThemeConfig}>

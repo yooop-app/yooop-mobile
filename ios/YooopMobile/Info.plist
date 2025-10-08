@@ -41,6 +41,8 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>UIUserInterfaceStyle</key>
+  <string>Light</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Allow access to your camera to take a profile photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
