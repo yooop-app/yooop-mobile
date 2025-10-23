@@ -7,6 +7,7 @@ import avatar from '../../assets/images/avatar.png';
 import { COLORS, SPACES } from '../../styles/Theme.ts';
 import { getTimeAgo } from '../../utils';
 import { FlatList } from 'react-native-gesture-handler';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 interface CommentsModalProps {
   comments: any;
@@ -65,23 +66,25 @@ const CommentsModal = ({ comments, onSend }: CommentsModalProps) => {
         )}
       />
 
-      <View style={styles.inputContainer}>
-        <Controller
-          control={control}
-          rules={{ required: false }}
-          render={({ field: { onChange, value } }) => (
-            <FormInput
-              placeholder="Add a comment ..."
-              value={value}
-              icon={'Send'}
-              onIconPress={handleSubmit(onSubmit)} // todo disable submit button if content is empty
-              onChangeText={onChange}
-              isError={errors.content}
-            />
-          )}
-          name="content"
-        />
-      </View>
+      <KeyboardAwareScrollView>
+        <View style={styles.inputContainer}>
+          <Controller
+            control={control}
+            rules={{ required: false }}
+            render={({ field: { onChange, value } }) => (
+              <FormInput
+                placeholder="Add a comment ..."
+                value={value}
+                icon={'Send'}
+                onIconPress={handleSubmit(onSubmit)} // todo disable submit button if content is empty
+                onChangeText={onChange}
+                isError={errors.content}
+              />
+            )}
+            name="content"
+          />
+        </View>
+      </KeyboardAwareScrollView>
     </View>
   );
 };

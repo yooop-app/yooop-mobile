@@ -34,7 +34,7 @@ const PostAuthor = ({ category, authorName, authorAvatar, timestamp, onPress, on
         <PostTag category={category} />
 
         {onPressMore && (
-          <TouchableOpacity style={SPACES['mLeft-12']} onPress={onPressMore}>
+          <TouchableOpacity style={SPACES['mLeft-12']} hitSlop={{ top: 8, left: 10, bottom: 8, right: 10 }} onPress={onPressMore}>
             <Image source={more} style={Layout.icon18} />
           </TouchableOpacity>
         )}

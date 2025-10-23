@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SessionService } from './services';
 import { useAtom } from 'jotai';
 import { sessionStore } from './store';
@@ -113,27 +113,29 @@ const App = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
+  const renderedScreens = useMemo(() => {
+    if (showSplash) return <SplashScreen onFinish={handleSplashFinish} />;
+    if (!session) return <AuthStackScreens />;
+    return <AppStackScreens />;
+  }, [showSplash, session, handleSplashFinish]);
+
   return (
     <GestureHandlerRootView style={Layout.flex}>
       <QueryClientProvider client={queryClient}>
-        <BottomSheetModalProvider>
-          <SafeAreaProvider>
-            <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
-            <KeyboardProvider>
-              <NavigationContainer theme={navigationThemeConfig}>
-                {showSplash ? (
-                  <SplashScreen onFinish={() => setShowSplash(false)} />
-                ) : !session ? (
-                  <AuthStackScreens />
-                ) : (
-                  <AppStackScreens />
-                )}
-              </NavigationContainer>
-            </KeyboardProvider>
+        <SafeAreaProvider>
+          <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
+          <KeyboardProvider>
+            <BottomSheetModalProvider>
+              <NavigationContainer theme={navigationThemeConfig}>{renderedScreens}</NavigationContainer>
+            </BottomSheetModalProvider>
+          </KeyboardProvider>
 
-            <Toaster />
-          </SafeAreaProvider>
-        </BottomSheetModalProvider>
+          <Toaster />
+        </SafeAreaProvider>
       </QueryClientProvider>
     </GestureHandlerRootView>
   );

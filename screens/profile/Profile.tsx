@@ -239,7 +239,7 @@ const Profile = () => {
       </SafeAreaView>
 
       <BottomActionModal ref={bottomSheetModalRef}>
-        <ActionButton title={`Edit ${post?.type}`} onPress={handleEditPost} />
+        {!post?.repost && <ActionButton title={`Edit ${post?.type}`} onPress={handleEditPost} />}
         <ActionButton title={`Delete ${post?.type}`} btnDelete onPress={openDeleteModal} />
         <ActionButton type="outline" title="Cancel" onPress={handleDismissModalPress} />
       </BottomActionModal>

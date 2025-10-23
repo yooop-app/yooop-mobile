@@ -23,6 +23,7 @@ import { NavigationProps, RootStackParamList } from '../../types';
 import CheckBox from '../../components/CheckBox';
 import { mapPost } from '../post/mappers';
 import ScreenLoading from '../ScreenLoading';
+import Toast from 'react-native-toast-message';
 
 type EditEventRouteProp = RouteProp<RootStackParamList, 'EditEvent'>;
 
@@ -179,6 +180,18 @@ const EditEvent = () => {
       {
         onSuccess: () => {
           navigation.goBack();
+          Toast.show({
+            type: 'success',
+            text1: 'Success',
+            text2: 'You have successfully edited your event.',
+          });
+        },
+        onError: () => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Oops! Something went wrong.',
+          });
         },
       }
     );
@@ -214,7 +227,7 @@ const EditEvent = () => {
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
                 <UploadMedia
-                  inputLabel='Event media (optional)'
+                  inputLabel="Event media (optional)"
                   uploadTitle="Upload file here"
                   uploadSubtitle="This file has to be up to 20mb in formats: png, jpg"
                   initPhoto={value?.[0] || ''}
@@ -254,7 +267,7 @@ const EditEvent = () => {
                       <DatePicker
                         label="Select start date"
                         selected={value}
-                        // minDate={new Date()}
+                        minDate={new Date()}
                         onSubmit={selected => handleDateTimeSubmit(startDateBottomSheetModalRef, onChange(selected))}
                       />
                     </BottomActionModal>
@@ -319,7 +332,7 @@ const EditEvent = () => {
                           label="Select end date"
                           selected={value}
                           // minDate={start ? new Date(start) : new Date()}
-                          // minDate={new Date()}
+                          minDate={new Date()}
                           onSubmit={selected => handleDateTimeSubmit(endDateBottomSheetModalRef, onChange(selected))}
                         />
                       </BottomActionModal>

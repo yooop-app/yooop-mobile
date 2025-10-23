@@ -4,4 +4,7 @@ module.exports = {
     android: {},
   },
   assets: ['./assets/fonts/', './assets/images/'],
+  dependencies: {
+    'react-native-config': { platforms: { android: null } },
+  }
 };

@@ -18,7 +18,7 @@ const YTPlayer = ({ videoId }: { videoId: string | null }) => {
         </View>
       )}
 
-      <YoutubePlayer height={210} play={false} videoId={videoId} ref={playerRef} onReady={onReady} />
+      <YoutubePlayer height={230} play={false} videoId={videoId} ref={playerRef} onReady={onReady} />
     </View>
   );
 };
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    height: 210,
+    height: 230,
     width: '100%',
     backgroundColor: 'rgba(0, 0, 0, 0.4)',
   },

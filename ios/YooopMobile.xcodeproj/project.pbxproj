@@ -326,7 +326,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 2UY9N6ZWN4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = YooopMobile/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = YooopMobile;
@@ -359,7 +359,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 2UY9N6ZWN4;
 				INFOPLIST_FILE = YooopMobile/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = YooopMobile;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;

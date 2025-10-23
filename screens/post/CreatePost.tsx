@@ -62,6 +62,18 @@ const CreatePost = () => {
       {
         onSuccess: () => {
           navigation.goBack();
+          Toast.show({
+            type: 'success',
+            text1: 'Success',
+            text2: 'You have successfully created post.',
+          });
+        },
+        onError: () => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Oops! Something went wrong.',
+          });
         },
       }
     );

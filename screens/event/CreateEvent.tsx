@@ -21,6 +21,7 @@ import { format } from 'date-fns';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../../types';
 import CheckBox from '../../components/CheckBox';
+import Toast from 'react-native-toast-message';
 
 const CreateEvent = () => {
   const navigation = useNavigation<NavigationProps<'CreateEvent'>>();
@@ -140,6 +141,18 @@ const CreateEvent = () => {
       {
         onSuccess: () => {
           navigation.goBack();
+          Toast.show({
+            type: 'success',
+            text1: 'Success',
+            text2: 'You have successfully created event.',
+          });
+        },
+        onError: () => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Oops! Something went wrong.',
+          });
         },
       }
     );
@@ -163,7 +176,7 @@ const CreateEvent = () => {
               rules={{ required: false }}
               render={({ field: { onChange, value } }) => (
                 <UploadMedia
-                  inputLabel='Event media (optional)'
+                  inputLabel="Event media (optional)"
                   uploadTitle="Upload file here"
                   uploadSubtitle="This file has to be up to 20mb in formats: png, jpg"
                   initPhoto={value?.[0] || ''}

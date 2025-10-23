@@ -7,7 +7,7 @@ export const Validators = {
 
   isYoutubeLink(url: string): boolean {
     const regex =
-      /^(https?\:\/\/)?(www\.)?(youtube|youtu|youtube-nocookie)\.(com|be)\/(watch\?v=|v\/|e\/|embed\/|playlist\?list=)([a-zA-Z0-9_-]{11})/;
+      /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\/(watch\?v=|embed\/|v\/|e\/|playlist\?list=|shorts\/)?([a-zA-Z0-9_-]{11})([&?]\S*)?$/;
     return regex.test(url);
   },
 };
