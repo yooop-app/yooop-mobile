@@ -4,11 +4,13 @@ import ScreenLoading from './ScreenLoading';
 import Redirects from './Redirects';
 import { Community } from './community';
 import { Profile, EditProfile, ChangePassword, Settings, EditExperience, AddExperience } from './profile';
-import { Feed, JobDetails, FundingDetails, EventDetails } from './feed';
+import { Feed } from './feed';
+import { FundingDetails } from './funding';
+import { JobDetails } from './job';
 import Terms from './Terms';
 import { CreatePost, EditPost } from './post';
 import PublicProfile from './public/PublicProfile';
-import { CreateEvent, EditEvent } from './event';
+import { CreateEvent, EditEvent, EventDetails } from './event';
 
 export {
   SplashScreen,

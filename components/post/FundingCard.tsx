@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   image: {
-    borderRadius: 16,
+    borderRadius: 8,
     width: 48,
     height: 48,
     alignItems: 'center',

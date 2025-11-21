@@ -12,6 +12,7 @@ export interface Post {
   videoUrl?: string;
   logoUrl?: string;
   companyName?: string;
+  urls?: string[];
 
   startDate?: any;
   endDate?: any;
@@ -21,6 +22,8 @@ export interface Post {
   locationName?: string;
   availableSeats?: number;
   attendees?: User[];
+  applicants?: string[];
+  applicationCount?: number;
 
   commentCount: number;
   likes: User[];

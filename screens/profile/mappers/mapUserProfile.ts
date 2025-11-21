@@ -6,8 +6,9 @@ export const mapUserProfile = (data: any) => {
       name: data?.results?.user?.name,
       bio: data?.results?.user?.bio,
       email: data?.results?.user?.email,
+      companyName: data?.results?.user?.companyName,
       industry: data?.results?.user?.industry,
-      industryRole: data?.results?.user?.industryRole,
+      industryRoles: data?.results?.user?.industryRoles,
       locationName: data?.results?.user?.locationName,
     };
   }

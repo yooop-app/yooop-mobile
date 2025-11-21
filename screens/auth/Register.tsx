@@ -87,6 +87,7 @@ const Register = () => {
               render={({ field: { onChange, value } }) => (
                 <FormInput
                   label="Email address"
+                  autoCapitalize="none"
                   placeholder="example@email.com"
                   value={value}
                   onChangeText={onChange}
@@ -102,6 +103,7 @@ const Register = () => {
               render={({ field: { onChange, value } }) => (
                 <FormInput
                   label="Password"
+                  autoCapitalize="none"
                   placeholder=""
                   secureTextEntry={!passwordVisible}
                   value={value}

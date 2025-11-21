@@ -75,9 +75,17 @@ const EditEvent = () => {
 
   const convertStringTimeToDate = (time: string): Date => {
     const baseDateStr = new Date().toISOString().split('T')[0];
-    const fullDateTimeStr: string = `${baseDateStr} ${time}`;
 
-    const parsedDate: Date = parse(fullDateTimeStr, 'yyyy-MM-dd HH:mm', new Date());
+    const trimmedTime = time.trim().toLowerCase();
+
+    const dateFormat =
+      trimmedTime.includes('am') || trimmedTime.includes('pm')
+        ? 'yyyy-MM-dd hh:mm a' // 12-hour clock with am/pm
+        : 'yyyy-MM-dd HH:mm'; // 24-hour clock
+
+    const fullDateTimeStr: string = `${baseDateStr} ${trimmedTime}`;
+
+    const parsedDate: Date = parse(fullDateTimeStr, dateFormat, new Date());
 
     return parsedDate;
   };
@@ -159,9 +167,9 @@ const EditEvent = () => {
     availableSeats: string;
   }) => {
     const sDate = new Date(startDate).toISOString();
-    const sTime = format(new Date(startTime), 'hh:mm');
+    const sTime = format(new Date(startTime), 'hh:mm aaa');
     const eDate = endDate ? new Date(endDate).toISOString() : undefined;
-    const eTime = endTime ? format(new Date(endTime), 'hh:mm') : undefined;
+    const eTime = endTime ? format(new Date(endTime), 'hh:mm aaa') : undefined;
     const seats = Number(availableSeats);
     editEvent(
       {
@@ -229,10 +237,10 @@ const EditEvent = () => {
                 <UploadMedia
                   inputLabel="Event media (optional)"
                   uploadTitle="Upload file here"
-                  uploadSubtitle="This file has to be up to 20mb in formats: png, jpg"
-                  initPhoto={value?.[0] || ''}
+                  uploadSubtitle="This file has to be up to 20mb in formats: JPG, JPEG, PNG, WEBP, HEIC, HEIF, MOV and MP4"
+                  initMedia={value?.[0] || ''}
+                  mediaType="mixed"
                   onSubmit={mediaUrl => onChange([mediaUrl])}
-                  useAddMediaStyle={true}
                 />
               )}
               name="mediaUrls"

@@ -98,7 +98,7 @@ const FormInput = ({
             ]}
             placeholder={placeholder}
             placeholderTextColor={COLORS.gray}
-            autoCapitalize={autoCapitalize || 'none'}
+            autoCapitalize={autoCapitalize || 'sentences'}
             autoCorrect={autoCorrect || false}
             spellCheck={spellCheck || false}
             secureTextEntry={secureTextEntry || false}

@@ -13,6 +13,7 @@ interface PostEventInfoProps {
 }
 
 const PostEventInfo = ({ post }: PostEventInfoProps) => {
+
   return (
     <View style={styles.infoContainer}>
       <View style={styles.infoContent}>

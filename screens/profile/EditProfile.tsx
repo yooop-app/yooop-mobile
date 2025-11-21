@@ -8,6 +8,7 @@ import {
   FormInput,
   FormInputMultiline,
   HeaderNavigation,
+  MultiselectDropdown,
   UploadPhoto,
 } from '../../components';
 import { Layout } from '../../styles';
@@ -37,7 +38,8 @@ const EditProfile = () => {
     defaultValues: {
       email: '',
       name: '',
-      industryRole: '',
+      companyName: '',
+      industryRoles: '',
       industry: '',
       locationName: '',
       bio: '',
@@ -60,11 +62,19 @@ const EditProfile = () => {
   const bottomSheetAccountDeleteModalRef = useRef<BottomSheetModal>(null);
   const bottomSheetConfirmAccountDeleteModalRef = useRef<BottomSheetModal>(null);
 
-  const onSubmit = async (data: { name: string; industryRole: any; industry: any; bio: string; locationName: string }) => {
+  const onSubmit = async (data: {
+    name: string;
+    companyName: string;
+    industryRoles: any;
+    industry: any;
+    bio: string;
+    locationName: string;
+  }) => {
     editProfile(
       {
         name: data.name,
-        industryRole: data.industryRole.value,
+        companyName: data.companyName,
+        industryRoles: data.industryRoles,
         industry: data.industry.value,
         bio: data.bio,
         locationName: data.locationName,
@@ -92,7 +102,7 @@ const EditProfile = () => {
   const handleDeleteAccount = () => {
     deleteAccount();
     logout();
-  }
+  };
 
   const handlePresentLocationModal = useCallback(() => {
     bottomSheetLocationModalRef.current?.present();
@@ -129,7 +139,8 @@ const EditProfile = () => {
       setAvatarUrl(user?.avatarUrl);
       setValue('name', user?.name as string);
       setValue('email', user?.email as string);
-      setValue('industryRole', user?.industryRole as string);
+      setValue('companyName', user?.companyName as string);
+      setValue('industryRoles', user?.industryRoles as string);
       setValue('industry', user?.industry as string);
       setValue('locationName', user?.locationName as string);
       setValue('bio', user?.bio as string);
@@ -196,6 +207,21 @@ const EditProfile = () => {
                 control={control}
                 rules={{ required: false }}
                 render={({ field: { onChange, value } }) => (
+                  <FormInput
+                    label="Company name (optional)"
+                    placeholder=""
+                    value={value}
+                    onChangeText={onChange}
+                    isError={errors.companyName}
+                  />
+                )}
+                name="companyName"
+              />
+
+              <Controller
+                control={control}
+                rules={{ required: false }}
+                render={({ field: { onChange, value } }) => (
                   <FormDropdown
                     label="Industry (optional)"
                     data={Mock.industryTypes}
@@ -212,7 +238,7 @@ const EditProfile = () => {
                 name="industry"
               />
 
-              <Controller
+              {/* <Controller
                 control={control}
                 rules={{ required: false }}
                 render={({ field: { onChange, value } }) => (
@@ -230,6 +256,39 @@ const EditProfile = () => {
                   />
                 )}
                 name="industryRole"
+              /> */}
+
+              <Controller
+                control={control}
+                rules={{ required: false }}
+                render={({ field: { onChange, value } }) => {
+                  const handleSelectChange = (selectedValues: any[]) => {
+                    if (selectedValues.length > 2) {
+                      Toast.show({
+                        type: 'info',
+                        text1: 'You can select up to 2 roles only.',
+                      });
+                      return;
+                    }
+                    onChange(selectedValues);
+                  };
+
+                  return (
+                    <MultiselectDropdown
+                      label="Industry roles (optional)"
+                      data={Mock.industryRoles}
+                      placeholder="Select roles"
+                      search
+                      searchPlaceholder="Search..."
+                      labelField="label"
+                      valueField="value"
+                      value={value}
+                      onChange={handleSelectChange}
+                      isError={errors.industryRoles}
+                    />
+                  );
+                }}
+                name="industryRoles"
               />
 
               <Controller
@@ -243,7 +302,7 @@ const EditProfile = () => {
                       placeholder=""
                       value={value}
                       onPress={handlePresentLocationModal}
-                      pointerEvents='none'
+                      pointerEvents="none"
                       isError={errors.locationName}
                     />
 

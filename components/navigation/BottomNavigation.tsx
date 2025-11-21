@@ -105,7 +105,7 @@ const BottomNavigation = () => {
           name="CommunityTab"
           component={CommunityStackScreens}
           options={{
-            tabBarLabel: 'Community',
+            tabBarLabel: 'My Circle',
             tabBarIcon: createTabBarIcon('Community'),
           }}
         />

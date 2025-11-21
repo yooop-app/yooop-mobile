@@ -32,7 +32,7 @@ const Feed = () => {
 
     switch (type) {
       case 'post':
-        return <PostCard onPress={handlePostDetails} post={item} />;
+        return <PostCard onPress={handlePostDetails} post={item} onRepost={refetchPosts} />;
       case 'event':
         return <EventCard post={item} />;
       case 'job':

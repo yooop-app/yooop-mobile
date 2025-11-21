@@ -34,12 +34,13 @@ import {
 } from './screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { BottomNavigation, Toaster } from './components';
+import { BottomNavigation } from './components';
 import { StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Layout } from './styles';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import PostDetails from './screens/post/PostDetails';
+import Toast from 'react-native-toast-message';
 
 const queryClient = new QueryClient();
 
@@ -134,7 +135,7 @@ const App = () => {
             </BottomSheetModalProvider>
           </KeyboardProvider>
 
-          <Toaster />
+          <Toast topOffset={80} />
         </SafeAreaProvider>
       </QueryClientProvider>
     </GestureHandlerRootView>

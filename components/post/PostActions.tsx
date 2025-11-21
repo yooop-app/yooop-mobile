@@ -17,6 +17,7 @@ import { UserListModal, BottomActionModal, CommentsModal } from '../modals';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../../types';
+import Toast from 'react-native-toast-message';
 
 interface PostActionsProps {
   postId: string;
@@ -26,9 +27,10 @@ interface PostActionsProps {
   shares?: number;
   likedBy?: User[];
   repostsBy?: User[];
+  onRepost?: () => void;
 }
 
-const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, likedBy = [] }: PostActionsProps) => {
+const PostActions = ({ postId, repostId, onRepost, likes = 0, comments = 0, shares = 0, likedBy = [] }: PostActionsProps) => {
   const navigation = useNavigation<NavigationProps<'PublicProfile'>>();
   const [currentUser] = useAtom(sessionStore);
   const [isLiked, setIsLiked] = useState(false);
@@ -70,7 +72,12 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
       {
         onSuccess: () => {
           setRepostCount(prev => prev + 1);
+          Toast.show({
+            type: 'success',
+            text1: 'Reposted successfully',
+          });
           postRepostsRefetch();
+          // onRepost!();
         },
       }
     );
@@ -86,6 +93,11 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
         },
       }
     );
+  };
+
+  const handleCommentsDeleteRefetch = () => {
+    setCommentCount(prev => prev - 1);
+    postCommentsRefetch();
   };
 
   const handleLikesModalPress = useCallback(() => {
@@ -134,7 +146,7 @@ const PostActions = ({ postId, repostId, likes = 0, comments = 0, shares = 0, li
       </BottomActionModal>
 
       <BottomActionModal actionTitle={`Comments (${postComments?.results?.length || 0})`} ref={bottomSheetCommentsModalRef}>
-        <CommentsModal comments={postComments?.results || []} onSend={handleCommentAdded} />
+        <CommentsModal comments={postComments?.results || []} onSend={handleCommentAdded} refetchComments={handleCommentsDeleteRefetch} />
       </BottomActionModal>
 
       <BottomActionModal actionTitle={`Reposts (${postReposts?.results?.length || 0})`} ref={bottomSheetRepostModalRef}>

@@ -48,7 +48,14 @@ const Login = () => {
               control={control}
               rules={{ required: true }}
               render={({ field: { onChange, value } }) => (
-                <FormInput label="Email address" placeholder="example@email.com" value={value} onChangeText={onChange} isError={errors.email} />
+                <FormInput
+                  label="Email address"
+                  autoCapitalize="none"
+                  placeholder="example@email.com"
+                  value={value}
+                  onChangeText={onChange}
+                  isError={errors.email}
+                />
               )}
               name="email"
             />
@@ -59,6 +66,7 @@ const Login = () => {
               render={({ field: { onChange, value } }) => (
                 <FormInput
                   label="Password"
+                  autoCapitalize="none"
                   placeholder=""
                   secureTextEntry={!passwordVisible}
                   value={value}

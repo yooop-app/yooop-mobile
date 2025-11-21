@@ -11,6 +11,7 @@ import {
   useFetchPostLikes,
   useFetchPostReposts,
   useFetchPostComments,
+  useDeletePostComment,
 } from './post';
 import {
   useLogout,
@@ -25,6 +26,8 @@ import {
   useFetchUserPost,
   useDeleteAccount,
 } from './profile';
+
+import { useFileUpload } from './fs';
 
 export {
   useRegister,
@@ -54,4 +57,6 @@ export {
   useFetchPostLikes,
   useFetchPostReposts,
   useFetchPostComments,
+  useDeletePostComment,
+  useFileUpload
 };

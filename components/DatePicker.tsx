@@ -48,6 +48,7 @@ const DatePicker = ({ label, timePicker, selected, minDate, maxDate, onSubmit }:
           components={components}
           initialView={timePicker ? 'time' : 'day'}
           timePicker={timePicker}
+          use12Hours={true}
           hideHeader={timePicker}
           disableMonthPicker={timePicker}
           disableYearPicker={timePicker}

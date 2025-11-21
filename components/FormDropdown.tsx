@@ -93,7 +93,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.warning,
   },
   selectedText: {
-    marginVertical: 15,
     marginHorizontal: 20,
     fontSize: 16,
     color: COLORS.black,
@@ -123,7 +122,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.lightGray,
     borderBottomColor: COLORS.lightGray,
-    paddingHorizontal: 2,
     marginHorizontal: 8,
     borderRadius: 8,
   },

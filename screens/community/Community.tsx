@@ -27,7 +27,7 @@ const Community = () => {
   if (isPending || isFetching) {
     return (
       <SafeAreaView style={Layout.flex}>
-        <Header title="Community" />
+        <Header title="My Circle" />
 
         <View style={Layout.safePaddingHorizontal}>
           <FormInput
@@ -48,7 +48,7 @@ const Community = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <Header title="Community" />
+      <Header title="My Circle" />
 
       <View style={Layout.safePaddingHorizontal}>
         <FormInput

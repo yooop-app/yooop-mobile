@@ -22,6 +22,8 @@ import DatePicker from './DatePicker';
 import AutocompleteLocation from './AutocompleteLocation';
 import Toaster from './Toaster';
 import YTPlayer from './YTPlayer';
+import MultiselectDropdown from './MultiselectDropdown';
+import UploadDoc from './UploadDoc';
 
 export {
   Button,
@@ -60,4 +62,6 @@ export {
   AutocompleteLocation,
   Toaster,
   YTPlayer,
+  MultiselectDropdown,
+  UploadDoc
 };

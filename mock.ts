@@ -50,6 +50,7 @@ export const Mock = {
     { label: 'Insurance', value: 'Insurance' },
     { label: 'Internet', value: 'Internet' },
     { label: 'Logistics and Supply Chain', value: 'Logistics and Supply Chain' },
+    { label: 'Marketing/Communications', value: 'Marketing/Communications' },
     { label: 'Mechanical or Industrial Engineering', value: 'Mechanical or Industrial Engineering' },
     { label: 'Medical Practice', value: 'Medical Practice' },
     { label: 'Non-Profit', value: 'Non-Profit' },

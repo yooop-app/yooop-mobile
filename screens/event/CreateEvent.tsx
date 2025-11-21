@@ -120,9 +120,9 @@ const CreateEvent = () => {
     availableSeats: string;
   }) => {
     const sDate = new Date(startDate).toISOString();
-    const sTime = format(new Date(startTime), 'hh:mm');
+    const sTime = format(new Date(startTime), 'hh:mm aaa');
     const eDate = endDate ? new Date(endDate).toISOString() : undefined;
-    const eTime = endTime ? format(new Date(endTime), 'hh:mm') : undefined;
+    const eTime = endTime ? format(new Date(endTime), 'hh:mm aaa') : undefined;
     const seats = Number(availableSeats);
     createEvent(
       {
@@ -178,10 +178,10 @@ const CreateEvent = () => {
                 <UploadMedia
                   inputLabel="Event media (optional)"
                   uploadTitle="Upload file here"
-                  uploadSubtitle="This file has to be up to 20mb in formats: png, jpg"
-                  initPhoto={value?.[0] || ''}
+                  uploadSubtitle="This file has to be up to 20mb in formats: JPG, JPEG, PNG, WEBP, HEIC, HEIF, MOV and MP4"
+                  initMedia={value?.[0] || ''}
+                  mediaType="mixed"
                   onSubmit={mediaUrl => onChange([mediaUrl])}
-                  useAddMediaStyle={true}
                 />
               )}
               name="mediaUrls"

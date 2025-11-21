@@ -21,6 +21,7 @@ import arrowLeft from '../../assets/images/arrow_left.png';
 
 import { Experience as ExperienceType } from '../../models/experience.model';
 import { Post } from '../../models';
+import { mapUserProfile } from '../profile/mappers';
 
 const PhotoModal = ({ isVisible, onPress, userImage }: { isVisible: boolean; onPress: (value: boolean) => void; userImage: string }) => (
   <Modal animationType="fade" transparent={true} visible={isVisible}>
@@ -44,8 +45,20 @@ const PublicProfile = () => {
   const { data: experiences, isLoading: isExperiencesLoading } = useFetchExperiences(userId as string);
   const { data: userPosts, isLoading: isUserPostsLoading } = useFetchUserPost(userId as string);
 
+  const user = mapUserProfile(userDetails);
+
   const handleTabSwitch = (value: string) => {
     setSelectedTab(value);
+  };
+
+  const getUserRoleAndCompany = () => {
+    if (!user) return;
+
+    const { industryRoles, companyName } = user;
+
+    if (industryRoles && companyName) return `${industryRoles.join(', ')} at ${companyName}`;
+    if (industryRoles) return industryRoles.join(', ');
+    if (companyName) return companyName;
   };
 
   if (isUserDetailsLoading || isExperiencesLoading || isUserPostsLoading) {
@@ -58,7 +71,7 @@ const PublicProfile = () => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={userDetails.results?.user?.avatarUrl} />
+      <PhotoModal isVisible={isPhotoModalVisible} onPress={setIsPhotoModalVisible} userImage={user?.avatarUrl} />
 
       <View style={Layout.safePadding}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -78,36 +91,40 @@ const PublicProfile = () => {
                   colors={[COLORS.pink, COLORS.peach]}
                   style={styles.imageGradientContainer}>
                   <View style={styles.imageContainer}>
-                    <Image
-                      source={userDetails.results?.user?.avatarUrl ? { uri: userDetails.results?.user?.avatarUrl } : avatar}
-                      style={styles.image}
-                    />
+                    <Image source={user?.avatarUrl ? { uri: user?.avatarUrl } : avatar} style={styles.image} />
                   </View>
                 </LinearGradient>
               </TouchableOpacity>
             </View>
 
             <View style={[styles.centered, styles.info]}>
-              <CustomText style={styles.name}>{userDetails.results?.user?.name}</CustomText>
-              {userDetails.results?.user?.locationName && (
-                <CustomText style={styles.location}>{userDetails.results?.user?.locationName}</CustomText>
-              )}
-              {(userDetails.results?.user?.industry || userDetails.results?.user?.industryRole) && (
+              <CustomText style={styles.name}>{user?.name}</CustomText>
+              {user?.locationName && <CustomText style={styles.location}>{user?.locationName}</CustomText>}
+              {(user?.industry || user?.industryRoles?.length > 0) && (
                 <View style={SPACES['mTop-24']}>
-                  {userDetails.results?.user?.industry && (
-                    <CustomText style={styles.role}>{userDetails.results?.user?.industry}</CustomText>
-                  )}
-                  {userDetails.results?.user?.industryRole && (
-                    <CustomText style={styles.role}>{userDetails.results?.user?.industryRole}</CustomText>
+                  {user?.industry && <CustomText style={styles.role}>{user?.industry}</CustomText>}
+                  {(user?.industryRoles?.length > 0 || user?.companyName) && (
+                    <CustomText style={styles.role}>{getUserRoleAndCompany()}</CustomText>
                   )}
                 </View>
               )}
+
+              {/* {(user?.industry || user?.industryRole) && (
+                <View style={SPACES['mTop-24']}>
+                  {user?.industry && (
+                    <CustomText style={styles.role}>{user?.industry}</CustomText>
+                  )}
+                  {user?.industryRole && (
+                    <CustomText style={styles.role}>{user?.industryRole}</CustomText>
+                  )}
+                </View>
+              )} */}
             </View>
 
-            {userDetails.results?.user?.bio && (
+            {user?.bio && (
               <View style={styles.section}>
                 <CustomText style={styles.sectionTitle}>About</CustomText>
-                <CustomText style={styles.sectionText}>{userDetails.results?.user?.bio}</CustomText>
+                <CustomText style={styles.sectionText}>{user?.bio}</CustomText>
               </View>
             )}
 
@@ -129,11 +146,7 @@ const PublicProfile = () => {
         }}
         keyExtractor={(item: ListItem) => item._id}
         ListEmptyComponent={
-          selectedTab === 'Activity' ? (
-            <EmptyState title="No activity yet. Start sharing your thoughts and experiences!" />
-          ) : (
-            <EmptyState title="No experiences yet. Add your first experience to showcase your journey!" />
-          )
+          selectedTab === 'Activity' ? <EmptyState title="No activity yet." /> : <EmptyState title="No experiences yet." />
         }
       />
     </SafeAreaView>

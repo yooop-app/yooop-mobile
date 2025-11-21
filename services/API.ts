@@ -40,10 +40,12 @@ instance.interceptors.response.use(
 
     if (originalConfig?.url !== '/signin' && error?.response) {
       if (error?.response?.status === 401 && !originalConfig?._retry && !isLoggingOut) {
+        const errorCode = error.response.data?.errorCode;
+        // 1: No auth token was found
         // 11: User not found
         // 100: Invalid Token
         // 102: JWT Malformed
-        if ([11, 100, 102].includes(error?.response?.data?.errorCode) && logoutCallback) {
+        if ([1, 11, 100, 102].includes(errorCode) && logoutCallback) {
           isLoggingOut = true;
           await SessionService.clearStorage();
           logoutCallback();
@@ -52,7 +54,7 @@ instance.interceptors.response.use(
         }
 
         // 101: JWT expired
-        if (error?.response?.data?.errorCode === 101) {
+        if (errorCode === 101) {
           originalConfig._retry = true;
 
           try {

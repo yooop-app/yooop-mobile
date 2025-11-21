@@ -141,6 +141,16 @@ const Profile = () => {
     }
   };
 
+  const getUserRoleAndCompany = () => {
+    if (!user) return;
+
+    const { industryRoles, companyName } = user;
+
+    if (industryRoles && companyName) return `${industryRoles.join(', ')} at ${companyName}`;
+    if (industryRoles) return industryRoles.join(', ');
+    if (companyName) return companyName;
+  };
+
   if (
     isUserDetailsPending ||
     isUserDetailsFetching ||
@@ -188,10 +198,12 @@ const Profile = () => {
               <View style={[styles.centered, styles.info]}>
                 <CustomText style={styles.name}>{user?.name}</CustomText>
                 {user?.locationName && <CustomText style={styles.location}>{user?.locationName}</CustomText>}
-                {(user?.industry || user?.industryRole) && (
+                {(user?.industry || user?.industryRoles?.length > 0) && (
                   <View style={SPACES['mTop-24']}>
                     {user?.industry && <CustomText style={styles.role}>{user?.industry}</CustomText>}
-                    {user?.industryRole && <CustomText style={styles.role}>{user?.industryRole}</CustomText>}
+                    {(user?.industryRoles?.length > 0 || user?.companyName) && (
+                      <CustomText style={styles.role}>{getUserRoleAndCompany()}</CustomText>
+                    )}
                   </View>
                 )}
               </View>

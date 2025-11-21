@@ -1,6 +1,6 @@
 import { View, ScrollView, Image, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomText, HeaderNavigation, YTPlayer } from '../../components';
+import { CustomText, HeaderNavigation } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -8,7 +8,8 @@ import { RootStackParamList } from '../../types/navigationTypes';
 import { useFetchPost } from '../../hooks/feed';
 import ScreenLoading from '../ScreenLoading';
 import postPlaceholder from '../../assets/images/post_placeholder.png';
-import { Utils } from '../../utils';
+import Video from 'react-native-video';
+import LinearGradient from 'react-native-linear-gradient';
 
 type PostDetailsRouteProp = RouteProp<RootStackParamList, 'PostDetails'>;
 
@@ -19,6 +20,10 @@ const PostDetails = () => {
   // Fetch post data using the new hook
   const { data: postData, isLoading: isPostLoading, error: postError } = useFetchPost(postId);
   const post = postData?.results?.post;
+
+  const hasVideo = (urls: string[] | undefined) => Array.isArray(urls) && urls.some(url => /\.(mp4|mov)$/i.test(url));
+
+  const postHasVideo = hasVideo(post?.mediaUrls);
 
   // Show loading screen while fetching post data
   if (isPostLoading) {
@@ -44,22 +49,36 @@ const PostDetails = () => {
       <HeaderNavigation title="Post details" />
 
       <ScrollView style={Layout.safePadding}>
-        <Image
-          source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
-          style={styles.image}
-          resizeMode="cover"
-        />
+        <LinearGradient start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} colors={[COLORS.pink, COLORS.peach]} style={styles.imageContainer}>
+          {postHasVideo ? (
+            <Video
+              source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+              style={styles.image}
+              resizeMode={post.mediaUrls && post.mediaUrls.length > 0 ? 'contain' : 'cover'}
+              paused={false}
+              muted={false}
+              repeat={true}
+              controls={true}
+            />
+          ) : (
+            <Image
+              source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+              style={styles.image}
+              resizeMode={post.mediaUrls && post.mediaUrls.length > 0 ? 'contain' : 'cover'}
+            />
+          )}
+        </LinearGradient>
 
         <CustomText style={styles.title}>{post.title}</CustomText>
 
         <View style={styles.separator} />
 
-        {post.videoUrl && (
+        {/* {post.videoUrl && (
           <>
             <YTPlayer videoId={Utils.extractYouTubeVideoId(post.videoUrl as string)} />
             <View style={styles.separator} />
           </>
-        )}
+        )} */}
 
         <CustomText style={styles.subtitle}>Description</CustomText>
         <CustomText style={styles.description}>{post.content}</CustomText>
@@ -69,12 +88,16 @@ const PostDetails = () => {
 };
 
 const styles = StyleSheet.create({
-  image: {
+  imageContainer: {
     width: '100%',
-    height: 200,
-    backgroundColor: COLORS.lightGray,
+    height: 300,
     borderRadius: 12,
     marginBottom: 16,
+    overflow: 'hidden',
+  },
+  image: {
+    width: '100%',
+    height: 300,
   },
   separator: {
     width: '100%',

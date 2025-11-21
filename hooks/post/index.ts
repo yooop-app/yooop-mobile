@@ -7,6 +7,7 @@ import { useRepostPost } from './useRepostPost';
 import { useFetchPostLikes } from './useFetchPostLikes';
 import { useFetchPostReposts } from './useFetchPostReposts';
 import { useFetchPostComments } from './useFetchPostComments';
+import { useDeletePostComment } from './useDeletePostComment';
 
 export {
   useCreatePost,
@@ -18,4 +19,5 @@ export {
   useFetchPostLikes,
   useFetchPostReposts,
   useFetchPostComments,
+  useDeletePostComment,
 };

@@ -249,7 +249,7 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
       }
 
       if (granted === RESULTS.GRANTED) {
-        const response = await launchCamera({ mediaType: 'photo', maxWidth: 200, maxHeight: 200, cameraType: 'front' });
+        const response = await launchCamera({ mediaType: 'photo', maxWidth: 200, maxHeight: 200, cameraType: 'back' });
 
         if (response.errorCode === 'camera_unavailable') {
           // Camera unavailable modal
@@ -286,7 +286,7 @@ const UploadPhoto = ({ initPhoto, onSubmit }: UploadPhotoProps) => {
       }
 
       if (granted === RESULTS.GRANTED) {
-        const response = await launchCamera({ mediaType: 'photo', maxWidth: 600, maxHeight: 600, cameraType: 'front' });
+        const response = await launchCamera({ mediaType: 'photo', maxWidth: 600, maxHeight: 600, cameraType: 'back' });
 
         if (response.errorCode === 'camera_unavailable') {
           // Camera unavailable modal
@@ -369,6 +369,7 @@ const styles = StyleSheet.create({
   },
   picker: {
     display: 'none',
+    backgroundColor: COLORS.white,
     opacity: 0,
     height: 0,
   },

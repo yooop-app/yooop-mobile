@@ -1,33 +1,28 @@
-import { View, ScrollView, Image, StyleSheet } from "react-native";
+import { View, ScrollView, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CustomText, HeaderNavigation } from '../../components';
 import { Layout } from '../../styles';
 import { COLORS, SPACES } from '../../styles/Theme';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../types/navigationTypes';
-import { getTimeAgo } from '../../utils';
+import { getTimeAgo, formatDate, Utils } from '../../utils';
 import jobIcon from '../../assets/images/job_icon.png';
-import { NavigationProps } from '../../types';
+import mapPin from '../../assets/images/event_location.png';
 
-type FundingDetailsRouteProp = RouteProp<RootStackParamList, 'FundingDetails'>;
+type JobDetailsRouteProp = RouteProp<RootStackParamList, 'JobDetails'>;
 
-const FundingDetails = () => {
-  const route = useRoute<FundingDetailsRouteProp>();
+const JobDetails = () => {
+  const route = useRoute<JobDetailsRouteProp>();
   const { post } = route.params;
-  const navigation = useNavigation<NavigationProps<'FundingDetails'>>();
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
-      <HeaderNavigation title="Funding details" />
+      <HeaderNavigation title="Job details" />
 
       <ScrollView style={Layout.safePadding}>
         <View style={[Layout.row, Layout.alignStart, Layout.justifyBetween, SPACES['mBottom-16']]}>
           <View style={[Layout.row, Layout.alignCenter]}>
-            <Image
-              source={post.logoUrl ? { uri: post.logoUrl } : jobIcon}
-              style={styles.image}
-              resizeMode="contain"
-            />
+            <Image source={post.logoUrl ? { uri: post.logoUrl } : jobIcon} style={styles.image} resizeMode="contain" />
 
             <View style={SPACES['mLeft-12']}>
               <CustomText style={styles.name}>{post.companyName}</CustomText>
@@ -36,8 +31,22 @@ const FundingDetails = () => {
           </View>
         </View>
         <CustomText style={styles.name}>{post.title}</CustomText>
+        <View style={[Layout.row, Layout.alignCenter, SPACES['mTop-8']]}>
+          <Image source={mapPin} style={[styles.imageLocation, SPACES['mRight-4']]} />
+          <CustomText style={styles.location}>{post.locationName || 'Location not specified'}</CustomText>
+        </View>
+        <CustomText style={[styles.timestamp, SPACES['mTop-12']]}>
+          {formatDate(post.startDate, 'short')} - {formatDate(post.endDate, 'short')}
+        </CustomText>
         <View style={styles.contentSection}>
+          <CustomText style={styles.contentTitle}>Job Description</CustomText>
           <CustomText style={styles.content}>{post.content}</CustomText>
+
+          {post.urls && post.urls.length > 0 && (
+            <TouchableOpacity style={SPACES['mTop-8']} onPress={() => Utils.openLink(post.urls![0])}>
+              <CustomText style={styles.url}>{post.urls[0]}</CustomText>
+            </TouchableOpacity>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -46,7 +55,7 @@ const FundingDetails = () => {
 
 const styles = StyleSheet.create({
   image: {
-    borderRadius: 16,
+    borderRadius: 8,
     width: 48,
     height: 48,
     alignItems: 'center',
@@ -66,6 +75,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.midGray,
   },
+  location: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 14,
+    color: COLORS.midGray,
+  },
+  imageLocation: {
+    width: 16,
+    height: 16,
+  },
   contentSection: {
     marginVertical: 24,
   },
@@ -81,6 +99,15 @@ const styles = StyleSheet.create({
     color: COLORS.textBlack,
     lineHeight: 20,
   },
+  applications: {
+    fontFamily: 'PlusJakartaSans-Regular',
+    fontSize: 12,
+    color: COLORS.midGray,
+  },
+  url: {
+    color: 'blue',
+    textDecorationLine: 'underline',
+  },
 });
 
-export default FundingDetails;
+export default JobDetails;

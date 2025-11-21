@@ -1,6 +1,6 @@
-import React from 'react';
-import { StyleSheet, View, Image, Dimensions } from 'react-native';
-import { CustomText, FormInput, EmptyState } from '../index';
+import React, { useCallback, useRef, useState } from 'react';
+import { StyleSheet, View, Image, Dimensions, TouchableOpacity } from 'react-native';
+import { ActionButton, BottomActionModal, CustomText, EmptyState, FormInputMultiline } from '../index';
 import { Controller, useForm } from 'react-hook-form';
 import { Layout } from '../../styles';
 import avatar from '../../assets/images/avatar.png';
@@ -8,13 +8,20 @@ import { COLORS, SPACES } from '../../styles/Theme.ts';
 import { getTimeAgo } from '../../utils';
 import { FlatList } from 'react-native-gesture-handler';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useDeletePostComment } from '../../hooks/index.ts';
+import { useAtomValue } from 'jotai';
+import { sessionStore } from '../../store/SessionStore.ts';
+import Toast from 'react-native-toast-message';
+import { Comment } from '../../models';
 
 interface CommentsModalProps {
   comments: any;
   onSend: (value: string) => void;
+  refetchComments: () => void;
 }
 
-const CommentsModal = ({ comments, onSend }: CommentsModalProps) => {
+const CommentsModal = ({ comments, onSend, refetchComments }: CommentsModalProps) => {
   const {
     control,
     handleSubmit,
@@ -26,9 +33,42 @@ const CommentsModal = ({ comments, onSend }: CommentsModalProps) => {
     },
   });
 
+  const currentUser = useAtomValue(sessionStore);
+  const { mutate } = useDeletePostComment();
+  const [selectedComment, setSelectedComment] = useState<Comment>();
+
+  const deleteCommentBottomSheetModalRef = useRef<BottomSheetModal>(null);
+
+  const handleDeleteCommentSheetModal = useCallback((item: any) => {
+    setSelectedComment(item);
+    deleteCommentBottomSheetModalRef.current?.present();
+  }, []);
+
   const onSubmit = async ({ content }: { content: string }) => {
     onSend(content);
     reset();
+  };
+
+  const handleDeletePostComment = () => {
+    const { post: postId, _id: commentId } = selectedComment as Comment;
+    mutate(
+      { postId, commentId },
+      {
+        onSuccess: () => {
+          deleteCommentBottomSheetModalRef.current?.dismiss();
+          refetchComments();
+        },
+        onError: error => {
+          console.log(error);
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Oops! Something went wrong.',
+          });
+          deleteCommentBottomSheetModalRef.current?.dismiss();
+        },
+      }
+    );
   };
 
   // if (isPostCommentsPending || isPostCommentsFetching) {
@@ -51,18 +91,29 @@ const CommentsModal = ({ comments, onSend }: CommentsModalProps) => {
         data={comments}
         ListEmptyComponent={<EmptyState title="No comments yet. Be the first to comment!" />}
         renderItem={({ item, index }: any) => (
-          <View key={item._id || index} style={SPACES['mBottom-24']}>
-            <View style={[Layout.row, Layout.alignCenter]}>
-              <Image source={item.author.avatarUrl ? { uri: item.author.avatarUrl } : avatar} style={styles.image} />
+          <>
+            <TouchableOpacity
+              disabled={currentUser !== null && currentUser?._id !== item.author._id}
+              onLongPress={() => handleDeleteCommentSheetModal(item)}
+              delayLongPress={300}
+              key={item._id || index}
+              style={SPACES['mBottom-24']}>
+              <View style={[Layout.row, Layout.alignCenter]}>
+                <Image source={item?.author?.avatarUrl ? { uri: item.author.avatarUrl } : avatar} style={styles.image} />
 
-              <View style={SPACES['mLeft-12']}>
-                <CustomText style={styles.name}>{item.author.name || ''}</CustomText>
-                <CustomText style={styles.timestamp}>{item.createdAt ? getTimeAgo(item.createdAt) : ''}</CustomText>
+                <View style={SPACES['mLeft-12']}>
+                  <CustomText style={styles.name}>{item?.author?.name || 'Unknown'}</CustomText>
+                  <CustomText style={styles.timestamp}>{item.createdAt ? getTimeAgo(item.createdAt) : ''}</CustomText>
+                </View>
               </View>
-            </View>
 
-            <CustomText style={styles.comment}>{item.content}</CustomText>
-          </View>
+              <CustomText style={styles.comment}>{item.content}</CustomText>
+            </TouchableOpacity>
+
+            <BottomActionModal ref={deleteCommentBottomSheetModalRef}>
+              <ActionButton btnDelete title="Delete" onPress={handleDeletePostComment} />
+            </BottomActionModal>
+          </>
         )}
       />
 
@@ -72,10 +123,12 @@ const CommentsModal = ({ comments, onSend }: CommentsModalProps) => {
             control={control}
             rules={{ required: false }}
             render={({ field: { onChange, value } }) => (
-              <FormInput
+              <FormInputMultiline
                 placeholder="Add a comment ..."
                 value={value}
-                icon={'Send'}
+                send
+                minHeight={1}
+                numberOfLines={5}
                 onIconPress={handleSubmit(onSubmit)} // todo disable submit button if content is empty
                 onChangeText={onChange}
                 isError={errors.content}

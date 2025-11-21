@@ -1,4 +1,4 @@
-import { StyleSheet, View, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { COLORS } from '../../styles/Theme';
 import CustomText from '../CustomText';
 import PostAuthor from './PostAuthor';
@@ -9,15 +9,26 @@ import repost from '../../assets/images/repost.png';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProps } from '../../types';
 import postPlaceholder from '../../assets/images/post_placeholder.png';
+import Video from 'react-native-video';
+import LinearGradient from 'react-native-linear-gradient';
+import { useState } from 'react';
 
 interface PostCardProps {
   post: Post;
   onPress?: () => void;
   onPressMore?: () => void;
+  onRepost?: () => void;
 }
 
-const PostCard = ({ post, onPress, onPressMore }: PostCardProps) => {
+const PostCard = ({ post, onPress, onPressMore, onRepost }: PostCardProps) => {
   const navigation = useNavigation<NavigationProps<'PostDetails'>>();
+
+  const hasVideo = (urls: string[] | undefined) => Array.isArray(urls) && urls.some(url => /\.(mp4|mov)$/i.test(url));
+
+  const [videoLoading, setVideoLoading] = useState<Boolean>(true);
+
+  const postHasVideo = hasVideo(post?.mediaUrls);
+  const repostHasVideo = hasVideo(post?.repost?.mediaUrls);
 
   return (
     <View style={styles.container}>
@@ -58,11 +69,27 @@ const PostCard = ({ post, onPress, onPressMore }: PostCardProps) => {
           <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
             <CustomText style={styles.title}>{post.repost.title}</CustomText>
 
-            <Image
-              source={post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? { uri: post.repost.mediaUrls[0] } : postPlaceholder}
-              style={styles.image}
-              resizeMode="cover"
-            />
+            <LinearGradient start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} colors={[COLORS.pink, COLORS.peach]} style={styles.imageContainer}>
+              {repostHasVideo ? (
+                <View pointerEvents="none">
+                  <Video
+                    source={post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? { uri: post.repost.mediaUrls[0] } : postPlaceholder}
+                    style={styles.image}
+                    resizeMode={post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? 'contain' : 'cover'}
+                    paused={true}
+                    muted={true}
+                    repeat={false}
+                    controls={false}
+                  />
+                </View>
+              ) : (
+                <Image
+                  source={post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? { uri: post.repost.mediaUrls[0] } : postPlaceholder}
+                  style={styles.image}
+                  resizeMode={post.repost.mediaUrls && post.repost.mediaUrls.length > 0 ? 'contain' : 'cover'}
+                />
+              )}
+            </LinearGradient>
 
             <CustomText style={styles.text}>{post.repost.content}</CustomText>
           </TouchableOpacity>
@@ -77,6 +104,7 @@ const PostCard = ({ post, onPress, onPressMore }: PostCardProps) => {
             comments={post.commentCount}
             repostsBy={post.repostsBy}
             shares={post.repostsBy?.length || 0}
+            onRepost={onRepost}
           />
         </>
       )}
@@ -86,11 +114,36 @@ const PostCard = ({ post, onPress, onPressMore }: PostCardProps) => {
           <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
             <CustomText style={styles.title}>{post.title}</CustomText>
 
-            <Image
-              source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
-              style={styles.image}
-              resizeMode="cover"
-            />
+            <LinearGradient start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} colors={[COLORS.pink, COLORS.peach]} style={styles.imageContainer}>
+              {postHasVideo ? (
+                <View pointerEvents="none">
+                  <Video
+                    source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+                    style={styles.image}
+                    resizeMode={post.mediaUrls && post.mediaUrls.length > 0 ? 'contain' : 'cover'}
+                    paused={true}
+                    muted={true}
+                    repeat={false}
+                    controls={false}
+                    onLoadStart={() => setVideoLoading(true)}
+                    onLoad={() => setVideoLoading(false)}
+                    onBuffer={({ isBuffering }) => setVideoLoading(isBuffering)}
+                  />
+
+                  {videoLoading && (
+                    <View style={styles.loaderContainer}>
+                      <ActivityIndicator size="large" color={COLORS.white} />
+                    </View>
+                  )}
+                </View>
+              ) : (
+                <Image
+                  source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+                  style={styles.image}
+                  resizeMode={post.mediaUrls && post.mediaUrls.length > 0 ? 'contain' : 'cover'}
+                />
+              )}
+            </LinearGradient>
 
             <CustomText style={styles.text}>{post.content}</CustomText>
           </TouchableOpacity>
@@ -104,6 +157,7 @@ const PostCard = ({ post, onPress, onPressMore }: PostCardProps) => {
             comments={post.commentCount}
             repostsBy={post.repostsBy}
             shares={post.repostsBy?.length || 0}
+            onRepost={onRepost}
           />
         </>
       )}
@@ -126,11 +180,15 @@ const styles = StyleSheet.create({
     shadowRadius: 8.0,
     elevation: 4,
   },
+  imageContainer: {
+    width: '100%',
+    height: 300,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
   image: {
     width: '100%',
-    height: 175,
-    backgroundColor: COLORS.lightGray,
-    borderRadius: 8,
+    height: 300,
   },
   title: {
     fontFamily: 'PlusJakartaSans-Bold',
@@ -160,6 +218,12 @@ const styles = StyleSheet.create({
   },
   opacity: {
     opacity: 0.5,
+  },
+  loaderContainer: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.2)',
   },
 });
 

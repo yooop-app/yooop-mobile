@@ -15,6 +15,9 @@ import { User } from '../../models';
 import ScreenLoading from '../ScreenLoading';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import postPlaceholder from '../../assets/images/post_placeholder.png';
+import { isBefore, parse } from 'date-fns';
+import LinearGradient from 'react-native-linear-gradient';
+import Video from 'react-native-video';
 
 type EventDetailsRouteProp = RouteProp<RootStackParamList, 'EventDetails'>;
 
@@ -59,44 +62,41 @@ const EventDetails = () => {
 
   const noSeatsAvailable = post.availableSeats && post.availableSeats <= (post?.attendees?.length || 0);
 
-  const isEventStarted = () => {
+  const hasEventStarted = (): boolean => {
     if (!post.startDate || !post.startTime) return false;
 
     try {
-      // Parse the startDate (which is already a full ISO string)
-      const baseDate = new Date(post.startDate);
+      // Example inputs:
+      // startDate = "2025-11-02T23:00:00.000Z"
+      // startTime = "02:00 pm"
 
-      // Extract just the date part (YYYY-MM-DD)
-      const dateOnly = baseDate.toISOString().split('T')[0];
+      // Parse the date part (in UTC)
+      const eventDate = new Date(post.startDate);
 
-      // Convert 12-hour time to 24-hour format
-      const convertTo24Hour = (time12h: string) => {
-        const [time, modifier] = time12h.split(' ');
-        let [hours, minutes] = time.split(':');
+      // Extract local date (ignoring time)
+      // const localDateStr = eventDate.toISOString().split('T')[0]; // "2025-11-02"
 
-        if (hours === '12') {
-          hours = '00';
-        }
+      // Get local date string (yyyy-MM-dd) properly
+      const localYear = eventDate.getFullYear();
+      const localMonth = String(eventDate.getMonth() + 1).padStart(2, '0');
+      const localDay = String(eventDate.getDate()).padStart(2, '0');
+      const localDateStr = `${localYear}-${localMonth}-${localDay}`;
 
-        if (modifier === 'PM') {
-          hours = (parseInt(hours, 10) + 12).toString();
-        }
+      // Combine date + time into one local datetime string
+      const dateTimeStr = `${localDateStr} ${post.startTime}`;
 
-        return `${hours.padStart(2, '0')}:${minutes}`;
-      };
+      // Parse the combined datetime (local time)
+      const eventDateTime = parse(dateTimeStr, 'yyyy-MM-dd hh:mm a', new Date());
 
-      const time24h = convertTo24Hour(post.startTime);
-      const eventDateTime = new Date(`${dateOnly}T${time24h}:00`);
-      const currentDateTime = new Date();
-
-      return !isNaN(eventDateTime.getTime()) && currentDateTime >= eventDateTime;
-    } catch (error) {
-      console.error('Error parsing event date/time:', error);
+      // Compare to current time
+      return isBefore(eventDateTime, new Date());
+    } catch (err) {
+      console.error('Error parsing event date/time:', err);
       return false;
     }
   };
 
-  const eventHasStarted = isEventStarted();
+  const eventHasStarted = hasEventStarted();
 
   const getButtonState = () => {
     if (isAlreadyAttending) {
@@ -131,16 +131,34 @@ const EventDetails = () => {
 
   const buttonState = getButtonState();
 
+  const hasVideo = (urls: string[] | undefined) => Array.isArray(urls) && urls.some(url => /\.(mp4|mov)$/i.test(url));
+
+  const postHasVideo = hasVideo(post?.mediaUrls);
+
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={Layout.flex}>
       <HeaderNavigation title="Event details" />
 
       <ScrollView style={Layout.safePadding}>
-        <Image
-          source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
-          style={styles.image}
-          resizeMode="cover"
-        />
+        <LinearGradient start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} colors={[COLORS.pink, COLORS.peach]} style={styles.imageContainer}>
+          {postHasVideo ? (
+            <Video
+              source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+              style={styles.image}
+              resizeMode={post.mediaUrls && post.mediaUrls.length > 0 ? 'contain' : 'cover'}
+              paused={false}
+              muted={false}
+              repeat={true}
+              controls={true}
+            />
+          ) : (
+            <Image
+              source={post.mediaUrls && post.mediaUrls.length > 0 ? { uri: post.mediaUrls[0] } : postPlaceholder}
+              style={styles.image}
+              resizeMode={post.mediaUrls && post.mediaUrls.length > 0 ? 'contain' : 'cover'}
+            />
+          )}
+        </LinearGradient>
 
         <CustomText style={styles.title}>{post.title}</CustomText>
 
@@ -196,12 +214,15 @@ const EventDetails = () => {
 };
 
 const styles = StyleSheet.create({
-  image: {
+  imageContainer: {
     width: '100%',
-    height: 200,
-    backgroundColor: COLORS.lightGray,
+    height: 300,
     borderRadius: 12,
     marginBottom: 16,
+  },
+  image: {
+    width: '100%',
+    height: 300,
   },
   separator: {
     width: '100%',

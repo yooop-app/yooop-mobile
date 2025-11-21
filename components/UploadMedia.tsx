@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, TouchableOpacity, Image, Platform, ActionSheetIOS, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, Image, Platform, View } from 'react-native';
 
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { launchImageLibrary } from 'react-native-image-picker';
 import close from '../assets/images/close.png';
 import { COLORS } from '../styles/Theme';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
@@ -10,14 +10,18 @@ import { useUploadPhoto } from '../hooks';
 import CustomText from './CustomText';
 import { Layout } from '../styles';
 import upload from '../assets/images/upload.png';
+import Video from 'react-native-video';
+import Toast from 'react-native-toast-message';
 
-const AddMediaStyle = ({
+const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'video/mp4', 'video/quicktime'];
+
+const MediaInput = ({
   inputLabel,
   uploadTitle,
   uploadSubtitle,
   onPress,
   isUploading,
-  selectedImage,
+  selectedMedia,
   onRemove,
 }: {
   inputLabel?: string;
@@ -25,15 +29,39 @@ const AddMediaStyle = ({
   uploadSubtitle?: string;
   onPress: () => void;
   isUploading: boolean;
-  selectedImage?: string;
+  selectedMedia?: { uri: string; type?: string } | null;
   onRemove?: () => void;
 }) => (
   <View style={styles.addMediaContainer}>
     {inputLabel && <CustomText style={styles.addMediaLabel}>{inputLabel}</CustomText>}
     <View style={styles.addMediaUploadArea}>
       <TouchableOpacity style={styles.addMediaTouchable} onPress={onPress} disabled={isUploading}>
-        {selectedImage ? (
-          <Image source={{ uri: selectedImage }} style={styles.addMediaSelectedImage} resizeMode="cover" />
+        {selectedMedia ? (
+          (() => {
+            const isVideo = selectedMedia?.type?.includes('video') || /\.(mp4|mov)$/i.test(selectedMedia?.uri ?? '');
+
+            if (isVideo) {
+              return (
+                <View style={styles.addMediaSelectedContainer}>
+                  <Video
+                    source={{ uri: selectedMedia.uri }}
+                    style={styles.addMediaSelected}
+                    resizeMode="cover"
+                    paused={true}
+                    muted={true}
+                    repeat={false}
+                    controls={false}
+                  />
+                </View>
+              );
+            }
+
+            return (
+              <View style={styles.addMediaSelectedContainer}>
+                <Image source={{ uri: selectedMedia.uri }} style={styles.addMediaSelected} resizeMode="cover" />
+              </View>
+            );
+          })()
         ) : (
           <View style={styles.addMediaContent}>
             <View style={styles.addMediaIcon}>
@@ -44,7 +72,7 @@ const AddMediaStyle = ({
           </View>
         )}
       </TouchableOpacity>
-      {selectedImage && (
+      {selectedMedia && (
         <TouchableOpacity style={styles.addMediaCloseButton} onPress={onRemove}>
           <Image source={close} style={styles.addMediaCloseIcon} />
         </TouchableOpacity>
@@ -54,23 +82,23 @@ const AddMediaStyle = ({
 );
 
 interface UploadMediaProps {
-  initPhoto?: string;
+  initMedia?: string;
   uploadTitle?: string;
   uploadSubtitle?: string;
   inputLabel?: string;
+  mediaType?: 'photo' | 'video' | 'mixed';
   onSubmit?: (value: string) => void;
-  useAddMediaStyle?: boolean;
 }
 
-const UploadMedia = ({ initPhoto, inputLabel, uploadTitle, uploadSubtitle, onSubmit, useAddMediaStyle = false }: UploadMediaProps) => {
-  const [photo, setPhoto] = useState<string>('');
+const UploadMedia = ({ initMedia, inputLabel, uploadTitle, uploadSubtitle, mediaType = 'photo', onSubmit }: UploadMediaProps) => {
+  const [media, setMedia] = useState<{ uri: string; type?: string } | null>(null);
   const { mutate: uploadPhoto, isPending: isUploadPhotoPending } = useUploadPhoto();
 
   useEffect(() => {
-    if (initPhoto) {
-      setPhoto(initPhoto);
+    if (initMedia) {
+      setMedia({ uri: initMedia });
     }
-  }, [initPhoto]);
+  }, [initMedia]);
 
   useEffect(() => {
     const handleIOSGalleryLimitedPermission = async () => {
@@ -86,27 +114,8 @@ const UploadMedia = ({ initPhoto, inputLabel, uploadTitle, uploadSubtitle, onSub
   }, []);
 
   const handleRemoveImage = () => {
-    setPhoto('');
+    setMedia(null);
     onSubmit?.('');
-  };
-
-  const handleSheetOpen = () => {
-    ActionSheetIOS.showActionSheetWithOptions(
-      {
-        options: ['Cancel', 'Take Photo', 'Choose Photo'],
-        cancelButtonIndex: 0,
-        tintColor: COLORS.black,
-        userInterfaceStyle: 'light',
-      },
-      buttonIndex => {
-        if (buttonIndex === 1) {
-          handleChooseCamera();
-        }
-        if (buttonIndex === 2) {
-          handleChooseGallery();
-        }
-      }
-    );
   };
 
   const handleChooseGallery = async () => {
@@ -121,30 +130,12 @@ const UploadMedia = ({ initPhoto, inputLabel, uploadTitle, uploadSubtitle, onSub
       if (granted === RESULTS.LIMITED) {
         const galleryPermission = await SessionService.getStoredItem('IOSGalleryPermission');
         if (galleryPermission === RESULTS.LIMITED) {
-          const response = await launchImageLibrary({ mediaType: 'photo', maxWidth: 600, maxHeight: 600 });
+          const response = await launchImageLibrary({ mediaType, maxWidth: 600, maxHeight: 600 });
 
-          if (response.didCancel !== true) {
-            const asset = response?.assets?.[0];
-            const fileUri = asset?.uri;
-            const fileName = asset?.fileName;
-            const type = asset?.type;
+          if (response.didCancel || !response.assets?.length) return;
 
-            const formData = new FormData();
-            formData.append('file', {
-              uri: fileUri,
-              name: fileName,
-              type,
-            } as any);
-
-            uploadPhoto(formData as any, {
-              onSuccess: res => {
-                if (res?.results) {
-                  setPhoto(res.results);
-                  onSubmit?.(res.results);
-                }
-              },
-            });
-          }
+          const asset = response.assets[0];
+          uploadSelectedMedia(asset);
         }
 
         await SessionService.storeItem('IOSGalleryPermission', granted);
@@ -152,36 +143,12 @@ const UploadMedia = ({ initPhoto, inputLabel, uploadTitle, uploadSubtitle, onSub
 
       if (granted === RESULTS.GRANTED) {
         await SessionService.removeStoredItem('IOSGalleryPermission');
-        const response = await launchImageLibrary({ mediaType: 'photo', maxWidth: 600, maxHeight: 600 });
+        const response = await launchImageLibrary({ mediaType, maxWidth: 600, maxHeight: 600 });
 
-        if (response.didCancel !== true) {
-          // const uploadedImage = await UploadService.upload(response.assets[0]);
-          // if (uploadedImage) {
-          //   setPhoto(() => uploadedImage.results);
-          //   onSubmit(uploadedImage.results);
-          // }
+        if (response.didCancel || !response.assets?.length) return;
 
-          const asset = response?.assets?.[0];
-          const fileUri = asset?.uri;
-          const fileName = asset?.fileName;
-          const type = asset?.type;
-
-          const formData = new FormData();
-          formData.append('file', {
-            uri: fileUri,
-            name: fileName,
-            type,
-          } as any);
-
-          uploadPhoto(formData as any, {
-            onSuccess: res => {
-              if (res?.results) {
-                setPhoto(res.results);
-                onSubmit?.(res.results);
-              }
-            },
-          });
-        }
+        const asset = response.assets[0];
+        uploadSelectedMedia(asset);
       }
     } else {
       const granted = await request(
@@ -193,123 +160,52 @@ const UploadMedia = ({ initPhoto, inputLabel, uploadTitle, uploadSubtitle, onSub
       }
 
       if (granted === RESULTS.GRANTED) {
-        const response = await launchImageLibrary({ mediaType: 'photo', maxWidth: 600, maxHeight: 600 });
+        const response = await launchImageLibrary({ mediaType, maxWidth: 600, maxHeight: 600 });
 
-        if (response.didCancel !== true) {
-          const asset = response?.assets?.[0];
-          const fileUri = asset?.uri;
-          const fileName = asset?.fileName;
-          const type = asset?.type;
+        if (response.didCancel || !response.assets?.length) return;
 
-          const formData = new FormData();
-          formData.append('file', {
-            uri: fileUri,
-            name: fileName,
-            type,
-          } as any);
-
-          uploadPhoto(formData as any, {
-            onSuccess: res => {
-              if (res?.results) {
-                setPhoto(res.results);
-                onSubmit?.(res.results);
-              }
-            },
-          });
-        }
+        const asset = response.assets[0];
+        uploadSelectedMedia(asset);
       }
     }
   };
 
-  const handleChooseCamera = async () => {
-    if (Platform.OS === 'ios') {
-      const granted = await request(PERMISSIONS.IOS.CAMERA);
+  const uploadSelectedMedia = (asset: any) => {
+    const { uri, fileName, type } = asset;
 
-      if (granted === RESULTS.BLOCKED) {
-        // Camera no access modal
-      }
-
-      if (granted === RESULTS.GRANTED) {
-        const response = await launchCamera({ mediaType: 'photo', maxWidth: 600, maxHeight: 600, cameraType: 'front' });
-
-        if (response.errorCode === 'camera_unavailable') {
-          // Camera unavailable modal
-        } else {
-          if (response.didCancel !== true) {
-            const asset = response?.assets?.[0];
-            const fileUri = asset?.uri;
-            const fileName = asset?.fileName;
-            const type = asset?.type;
-
-            const formData = new FormData();
-            formData.append('file', {
-              uri: fileUri,
-              name: fileName,
-              type,
-            } as any);
-
-            uploadPhoto(formData as any, {
-              onSuccess: res => {
-                if (res?.results) {
-                  setPhoto(res.results);
-                  onSubmit?.(res.results);
-                }
-              },
-            });
-          }
-        }
-      }
-    } else {
-      const granted = await request(PERMISSIONS.ANDROID.CAMERA);
-
-      if (granted === RESULTS.BLOCKED) {
-        // Camera no access modal
-      }
-
-      if (granted === RESULTS.GRANTED) {
-        const response = await launchCamera({ mediaType: 'photo', maxWidth: 600, maxHeight: 600, cameraType: 'front' });
-
-        if (response.errorCode === 'camera_unavailable') {
-          // Camera unavailable modal
-        } else {
-          if (response.didCancel !== true) {
-            const asset = response?.assets?.[0];
-            const fileUri = asset?.uri;
-            const fileName = asset?.fileName;
-            const type = asset?.type;
-
-            const formData = new FormData();
-            formData.append('file', {
-              uri: fileUri,
-              name: fileName,
-              type,
-            } as any);
-
-            uploadPhoto(formData as any, {
-              onSuccess: res => {
-                if (res?.results) {
-                  setPhoto(res.results);
-                  onSubmit?.(res.results);
-                }
-              },
-            });
-          }
-        }
-      }
+    // ✅ Validate file type
+    if (!ALLOWED_TYPES.includes(type)) {
+      Toast.show({ type: 'info', text1: 'Info', text2: 'Only JPG, JPEG, PNG, WEBP, HEIC, HEIF, MOV and MP4 files are allowed.' });
+      return;
     }
+
+    const formData = new FormData();
+    formData.append('file', {
+      uri: uri,
+      name: fileName,
+      type: type,
+    } as any);
+
+    uploadPhoto(formData as any, {
+      onSuccess: res => {
+        if (res?.results) {
+          setMedia({ uri: res.results, type });
+          onSubmit?.(res.results);
+        }
+      },
+    });
   };
 
   return (
-    <AddMediaStyle
+    <MediaInput
       inputLabel={inputLabel}
       uploadTitle={uploadTitle}
       uploadSubtitle={uploadSubtitle}
-      onPress={Platform.OS === 'ios' ? handleSheetOpen : handleChooseGallery}
+      onPress={handleChooseGallery}
       isUploading={isUploadPhotoPending}
-      selectedImage={photo}
+      selectedMedia={media}
       onRemove={handleRemoveImage}
-    />
-  );
+    />)
 };
 
 const styles = StyleSheet.create({
@@ -365,10 +261,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     paddingHorizontal: 20,
   },
-  addMediaSelectedImage: {
+  addMediaSelectedContainer: {
     width: '100%',
     height: '100%',
     borderRadius: 16,
+    overflow: 'hidden',
+  },
+  addMediaSelected: {
+    width: '100%',
+    height: '100%',
   },
   addMediaCloseButton: {
     position: 'absolute',

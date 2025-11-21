@@ -20,9 +20,9 @@ const UserCard = ({ user }: { user: User }) => {
         <View style={styles.image}>
           <Image source={user.avatarUrl ? { uri: user.avatarUrl } : avatar} style={styles.image} />
         </View>
-        <View style={SPACES['mLeft-16']}>
+        <View style={[SPACES['mLeft-16'], Layout.flexShrink]}>
           <CustomText style={styles.title}>{user.name || 'No Name'}</CustomText>
-          <CustomText style={[styles.text, styles.black]}>{user.industryRole || 'No Industry Role'}</CustomText>
+          <CustomText style={[styles.text, styles.black]}>{user.industryRoles?.join(', ') || 'No Industry Role'}</CustomText>
           <View style={styles.infoContent}>
             <Image source={eventLocation} style={Layout.icon16} />
 
@@ -38,6 +38,7 @@ const UserCard = ({ user }: { user: User }) => {
 
 const styles = StyleSheet.create({
   container: {
+    // backgroundColor: 'yellow',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

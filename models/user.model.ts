@@ -5,8 +5,9 @@ export interface User {
   bio?: string;
   avatarUrl?: string;
   resetToken?: string;
+  companyName?: string;
   industry?: string;
-  industryRole?: string;
+  industryRoles?: string[];
   locationName?: string;
   createdAt?: string;
   updatedAt?: string;

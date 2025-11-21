@@ -51,27 +51,27 @@ export const useLogin = (setSession: Dispatch<SetStateAction<User | null>>, setE
         }
       }
 
-      // if (error?.response) {
-      //   if (error.response?.data?.errorCode) {
-      //     switch (error?.response?.data?.errorCode) {
-      //       case 4:
-      //         setError('User with this email address does not exist.');
-      //         return;
-      //       default:
-      //         return;
-      //     }
-      //   }
-
-      //   console.log(JSON.stringify(error.response?.data, null, 2));
-      //   return error.response?.data;
-      // }
-
-      if (error?.response?.data) {
-        setError(error.response.data?.message);
+      if (error?.response && error?.response?.data) {
+        if (error.response?.data?.errorCode) {
+          switch (error?.response?.data?.errorCode) {
+            case 4:
+              setError('Unable to log in. Please check your credentials.');
+              return;
+            default:
+              return setError(error.response.data?.message);
+          }
+        }
 
         console.log(JSON.stringify(error.response?.data, null, 2));
         return error.response?.data;
       }
+
+      // if (error?.response?.data) {
+      //   setError(error.response.data?.message);
+
+      //   console.log(JSON.stringify(error.response?.data, null, 2));
+      //   return error.response?.data;
+      // }
 
       setError('Oops! Something went wrong. Please try again.');
       console.log(error?.message);

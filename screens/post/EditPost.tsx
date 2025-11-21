@@ -138,10 +138,10 @@ const EditPost = () => {
                 <UploadMedia
                   inputLabel="Post media (optional)"
                   uploadTitle="Upload file here"
-                  uploadSubtitle="Upload your PNG, JPG, WebP, SVG images here or add Video/Gif"
-                  initPhoto={value?.[0] || ''}
+                  uploadSubtitle="This file has to be up to 20mb in formats: JPG, JPEG, PNG, WEBP, HEIC, HEIF, MOV and MP4"
+                  initMedia={value?.[0] || ''}
+                  mediaType="mixed"
                   onSubmit={mediaUrl => onChange(mediaUrl ? [mediaUrl] : [])}
-                  useAddMediaStyle={true}
                 />
               )}
               name="mediaUrls"
